@@ -367,6 +367,8 @@ export const webEs: WebDictionary = {
     restoreLinksOne: "Tenía 1 enlace compartido. Se desactivó cuando pasó a la papelera.",
     restoreLinksCheck: "Volver a activar esos enlaces",
     restoreLinksHint: "Déjalo sin marcar si prefieres crear enlaces nuevos más tarde.",
+    restoreLinksLimit:
+      "No hay espacio para volver a activar esos enlaces. Restaura sin ellos o desactiva antes otros enlaces.",
     restoreConfirm: "Restaurar",
     restoredLinksToast: "«{title}» volvió, con sus enlaces compartidos.",
   },

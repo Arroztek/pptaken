@@ -230,6 +230,49 @@ describe("trash, restore and purge", () => {
     expect(await t.core.resolveShareLink("default", b.secret)).toBeNull();
   });
 
+  it("restoring links respects the per-presentation limit", async () => {
+    const { t, id } = await setup();
+    const link = () => t.core.createShareLink(owner, { presentationId: id, kind: "view" });
+    // Links from an earlier deletion add up with the ones made after it.
+    await link();
+    await t.core.trashPresentation(owner, { presentationId: id });
+    await t.core.restorePresentation(owner, { presentationId: id });
+    for (let i = 0; i < SHARE_LINK_LIMITS.perDeck; i++) await link();
+    await t.core.trashPresentation(owner, { presentationId: id });
+    await expect(
+      t.core.restorePresentation(owner, { presentationId: id, restoreLinks: true }),
+    ).rejects.toMatchObject({ code: "LIMIT_EXCEEDED" });
+    // Nothing changed: still in the trash, links still off. Restoring without links works.
+    expect((await t.store.decks.get("default", id))?.deletedAt).not.toBeNull();
+    expect(await t.store.shareLinks.countActive("default", t.clock.now(), id)).toBe(0);
+    await t.core.restorePresentation(owner, { presentationId: id });
+  });
+
+  it("restoring links respects the per-server limit", async () => {
+    const { t, id } = await setup();
+    const { perDeck, perWorkspace } = SHARE_LINK_LIMITS;
+    await t.core.createShareLink(owner, { presentationId: id, kind: "view" });
+    await t.core.trashPresentation(owner, { presentationId: id });
+    // Other presentations fill the room while this one is in the trash.
+    for (let i = 0; i < perWorkspace / perDeck; i++) {
+      const other = await t.core.createPresentation(agent, {
+        title: `Deck ${i}`,
+        slides: [{ id: "a", html: "<p>a</p>" }],
+      });
+      for (let j = 0; j < perDeck; j++) {
+        await t.core.createShareLink(owner, {
+          presentationId: other.presentationId,
+          kind: "view",
+        });
+      }
+    }
+    await expect(
+      t.core.restorePresentation(owner, { presentationId: id, restoreLinks: true }),
+    ).rejects.toMatchObject({ code: "LIMIT_EXCEEDED" });
+    expect((await t.store.decks.get("default", id))?.deletedAt).not.toBeNull();
+    expect(await t.store.shareLinks.countActive("default", t.clock.now())).toBe(perWorkspace);
+  });
+
   it("purge removes the links", async () => {
     const { t, id } = await setup();
     const a = await t.core.createShareLink(owner, { presentationId: id, kind: "view" });

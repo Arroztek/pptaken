@@ -8,6 +8,11 @@ changes; they are always listed under "Changed" or "Removed". See [`docs/releasi
 
 ## [Unreleased]
 
+### Fixed
+
+- Restoring a presentation from the trash with its links now checks the active-link limits (50 per presentation,
+  500 per instance). If they would be exceeded, nothing is restored and you can restore without the links.
+
 ### Added
 
 - Public links (ADR-026, `docs/guides/sharing.md`). **Share** on a presentation's page makes a link that opens

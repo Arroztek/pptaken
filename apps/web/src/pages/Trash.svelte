@@ -8,7 +8,7 @@
   import { Button, Dialog, EmptyState, Loader, Notice, toast } from "@pptaken/ui";
   import { onMount } from "svelte";
   import PageLayout from "../components/PageLayout.svelte";
-  import { api, type TrashedDeck } from "../lib/api";
+  import { ApiError, api, type TrashedDeck } from "../lib/api";
   import { errorMessage } from "../lib/errors";
   import { handleAuthError, t } from "../lib/state.svelte";
 
@@ -74,7 +74,10 @@
       );
     } catch (e) {
       restoreOpen = false;
-      if (!handleAuthError(e)) error = errorMessage(e, t);
+      if (!handleAuthError(e)) {
+        error =
+          e instanceof ApiError && e.code === "LIMIT_EXCEEDED" ? t("trash.restoreLinksLimit") : errorMessage(e, t);
+      }
     } finally {
       busy = null;
     }

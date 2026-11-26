@@ -24,6 +24,7 @@ export const ERROR_CODES = [
   "SETUP_REQUIRED",
   "ALREADY_SETUP",
   "RATE_LIMITED",
+  "LIMIT_EXCEEDED",
   "INTERNAL",
 ] as const;
 

@@ -105,6 +105,8 @@ returning `urls.present`/`urls.manage` and reports `public_links: { active_count
   turned off come back (links the owner turned off stay off; expired ones stay expired). The panel's **Undo** right
   after a deletion restores them too: the owner just confirmed "This also turns off N shared links" and is taking
   that action back.
+- Links turned back on count against the limits (§5): if they would exceed them, the whole restore is refused
+  (`LIMIT_EXCEEDED`) and the owner can restore without links.
 - Permanent deletion removes the rows.
 
 ### 7. Counting openings without a side-effecting GET

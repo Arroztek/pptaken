@@ -156,7 +156,8 @@ CSRF header on DELETE and POST; every step is audited by the core (`presentation
   days. `linksOff`: public links the trash turned off (and not expired), which restoring can turn back on.
 - `POST /api/v1/decks/:id/restore` `{ "restoreLinks"?: boolean }` (strict; an empty body is fine) → `200` (the deck
   summary, as in the list). `404` when it is not in the trash. Its links stay off unless `restoreLinks` is `true`:
-  then only the links the trash turned off come back (audited `linksRestored`).
+  then only the links the trash turned off come back (audited `linksRestored`). If they would exceed the active-link
+  limits, `409 LIMIT_EXCEEDED` and nothing is restored.
 - `DELETE /api/v1/trash/:id` → `204`. Permanent deletion of a presentation **in the trash** (its revisions, unused
   assets and blobs, approvals, script errors and public links); `400` for a live presentation, `404` when unknown.
   The panel asks first, naming the presentation and saying it cannot be undone.

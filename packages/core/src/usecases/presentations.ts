@@ -19,7 +19,7 @@ import {
   slideIdAllocator,
   validateDeck,
 } from "../deck.js";
-import { notFound, presentationNotFound, validationError } from "../errors.js";
+import { limitExceeded, notFound, presentationNotFound, validationError } from "../errors.js";
 import type { DeckRecord, Repositories } from "../ports.js";
 import {
   type CallContext,
@@ -47,6 +47,7 @@ import {
   runRead,
   runWrite,
 } from "./context.js";
+import { SHARE_LINK_LIMITS } from "./share-links.js";
 import {
   linkVendoredAssets,
   probeEnvelope,
@@ -752,7 +753,8 @@ export async function trashPresentation(
 
 /**
  * Human only. Restores a presentation from the trash. Its public links stay off (ADR-026) unless `restoreLinks` is
- * true: then the links the trash turned off come back (expired ones stay expired).
+ * true: then the links the trash turned off come back (expired ones stay expired). If they would exceed the
+ * active-link limits, nothing is restored (`LIMIT_EXCEEDED`).
  */
 export async function restorePresentation(
   ctx: Ctx,
@@ -781,6 +783,7 @@ export async function restorePresentation(
         input.restoreLinks === true
           ? await tx.shareLinks.unrevokeForDeck(principal.workspaceId, id, "trash")
           : 0;
+      if (linksRestored > 0) await checkRestoredLinks(ctx, tx, principal.workspaceId, id);
       await audit(
         ctx,
         tx,
@@ -794,6 +797,30 @@ export async function restorePresentation(
       return summaryView({ ...deck, deletedAt: null });
     });
   });
+}
+
+/** Links turned back on count against the limits like new ones; throwing rolls the whole restore back. */
+async function checkRestoredLinks(
+  ctx: Ctx,
+  tx: Repositories,
+  workspaceId: string,
+  deckId: string,
+): Promise<void> {
+  const now = ctx.clock.now();
+  const hint =
+    "Restore the presentation without its links, or turn off links you no longer need and try again.";
+  const perDeck = await tx.shareLinks.countActive(workspaceId, now, deckId);
+  if (perDeck > SHARE_LINK_LIMITS.perDeck) {
+    throw limitExceeded("Active links of this presentation", SHARE_LINK_LIMITS.perDeck, perDeck, {
+      hint,
+    });
+  }
+  const total = await tx.shareLinks.countActive(workspaceId, now);
+  if (total > SHARE_LINK_LIMITS.perWorkspace) {
+    throw limitExceeded("Active links on this server", SHARE_LINK_LIMITS.perWorkspace, total, {
+      hint,
+    });
+  }
 }
 
 /** Human only. Permanently deletes a presentation that is in the trash, its revisions and unused assets. */

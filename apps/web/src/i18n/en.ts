@@ -359,6 +359,8 @@ export const webEn = {
     restoreLinksOne: "It had 1 shared link. It was turned off when it went to the trash.",
     restoreLinksCheck: "Turn those links back on",
     restoreLinksHint: "Leave it off to make new links later instead.",
+    restoreLinksLimit:
+      "There is no room to turn those links back on. Restore without them, or turn off other links first.",
     restoreConfirm: "Restore",
     restoredLinksToast: "“{title}” is back, with its shared links.",
   },
