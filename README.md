@@ -4,22 +4,23 @@
 
 PPTaken is an open-source, self-hosted presentation **player**. An AI agent (such as Claude) creates
 decks through [MCP](https://modelcontextprotocol.io); you present them from a URL, using your phone as
-a clicker, and engage your audience with live Q&A and quizzes.
+a clicker.
 
 PPTaken does not try to be a slide designer. It is the stagehand behind the curtain.
 
 > **Status: early, usable, pre-1.0.** The player, the MCP server, the owner panel, phone remote, offline
 > presenting, export/import, PowerPoint import, interactive decks and public links (watch or present without an
 > account) work today, with Docker or `npx pptaken`. Audience Q&A, quizzes and the hosted cloud are not built yet. Documentation:
-> https://docs.pptaken.com (coming soon). Roadmap:
+> https://docs.pptaken.app. Roadmap:
 > [`docs/foundation/07-roadmap-and-backlog.md`](docs/foundation/07-roadmap-and-backlog.md).
 
 ## What works today
 
 - Self-hosted in one container (Docker), SQLite storage; works behind Dokploy, Coolify or Traefik.
 - Or on your own computer with one command, no Docker: `npx pptaken`.
-- MCP server so Claude (Desktop, web, Code) can create, update, list and delete presentations; sign-in with OAuth.
-- Sandboxed player with speaker notes, timer, overview, print and offline presenting.
+- MCP server so Claude (Desktop, web, Code) can create, update and list presentations, and move them to the trash;
+  sign-in with an access key or with OAuth.
+- Sandboxed player with speaker notes, clock, overview, print and offline presenting.
 - Phone remote (QR pairing with approval, laser pointer) that works on a local network.
 - Export to a single HTML file or a `.pkn` archive; import of `.pkn` and PowerPoint (`.pptx`).
 - Interactive decks (JavaScript) that only run after you allow them, plus fonts and libraries saved from the web.
@@ -43,8 +44,9 @@ npx pptaken
 ```
 
 It prints the address (http://localhost:8080), a one-time install code and where your data is kept; `Ctrl+C` stops
-it. Claude Code on the same computer can connect right away; Claude Desktop and claude.ai need a public `https://`
-address, which is what the Docker setup below is for. Options (`--port`, `--data-dir`, `--host`, `--public-url`,
+it. Claude Code on the same computer can connect right away. Claude Desktop and claude.ai connect from Anthropic's
+cloud, so they need PPTaken on a public `https://` address (a server, a reverse proxy, or a tunnel you run yourself),
+started with `--public-url`; `http://localhost` is not enough. Options (`--port`, `--data-dir`, `--host`, `--public-url`,
 `--scripts off`, `backup`, `reset-password`, ...) and limits: [`docs/guides/npx.md`](docs/guides/npx.md).
 Update with `npx pptaken@latest`.
 
@@ -59,9 +61,10 @@ docker compose -f docker/compose.yaml -f docker/compose.standalone.yaml up -d
 docker compose -f docker/compose.yaml logs pptaken   # prints the install code
 ```
 
-Then open http://localhost:8080. Pin a release with `PPTAKEN_VERSION=0.1.0`, update with
-`docker compose -f docker/compose.yaml pull && docker compose -f docker/compose.yaml up -d`, or build from source
-with the extra `-f docker/compose.build.yaml`. Behind Dokploy or Coolify use `docker/compose.yaml` alone. Details,
+Then open http://localhost:8080. Pin a release with `PPTAKEN_VERSION=0.1.0`. Update with
+`docker compose -f docker/compose.yaml pull && docker compose -f docker/compose.yaml up -d`, and add
+`-f docker/compose.standalone.yaml` to both commands when you started with it. Build from source by adding
+`-f docker/compose.build.yaml` and `--build`. Behind Dokploy or Coolify use `docker/compose.yaml` alone. Details,
 HTTPS and OAuth notes: [`docker/README.md`](docker/README.md). Releases: [`docs/releasing.md`](docs/releasing.md).
 
 ## Development
