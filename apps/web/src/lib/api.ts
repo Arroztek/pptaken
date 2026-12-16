@@ -403,7 +403,8 @@ const oauthRequest = object({
   }),
   redirectUri: str,
   redirectHost: str,
-  redirectKind: oneOf(["claude", "loopback", "web"] as const),
+  redirectKind: oneOf(["provider", "loopback", "web"] as const),
+  provider: nullable(object({ id: str, label: str })),
   scopes: arrayOf(str),
   expiresAt: isoDate,
 });

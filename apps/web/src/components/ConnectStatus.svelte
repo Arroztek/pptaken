@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
-<!-- "Waiting for Claude…" → "Claude is connected." One persistent live region, so screen readers hear the change.
+<!-- "Waiting for {name}…" → "{name} is connected." One persistent live region, so screen readers hear the change.
      The tool name of the last call only with Developer details. -->
 <script lang="ts">
   import { Notice } from "@pptaken/ui";
@@ -7,8 +7,12 @@
   import { describeWhen } from "../lib/format";
   import { prefs, t } from "../lib/state.svelte";
 
-  let { status, pollError = false, now }: { status: ConnectStatus | null; pollError?: boolean; now: number } =
-    $props();
+  let {
+    status,
+    pollError = false,
+    now,
+    name,
+  }: { status: ConnectStatus | null; pollError?: boolean; now: number; name: string } = $props();
 
   const connected = $derived(status?.agentConnected === true);
   const detail = $derived.by(() => {
@@ -23,12 +27,12 @@
 
 <div class="connect-status" aria-live="polite">
   {#if connected}
-    <Notice tone="success" title={t("connect.connectedTitle")} text={detail || undefined} class="ppt-curtain-in" />
+    <Notice tone="success" title={t("connect.connectedTitle", { name })} text={detail || undefined} class="ppt-curtain-in" />
   {:else}
     <div class="waiting">
       <div class="waiting__text">
         <span class="waiting__title"
-          ><span class="ppt-dot" aria-hidden="true"></span><span>{t("connect.waiting")}</span></span
+          ><span class="ppt-dot" aria-hidden="true"></span><span>{t("connect.waiting", { name })}</span></span
         >
         <span class="waiting__hint">{pollError ? t("connect.pollError") : t("connect.waitingHint")}</span>
       </div>

@@ -56,7 +56,6 @@ export {
   type TokenResponse,
 } from "./oauth.js";
 export {
-  CLAUDE_CALLBACK,
   canonicalResource,
   displayClientName,
   generateAccessToken,
@@ -81,6 +80,13 @@ export {
   redirectUriProblem,
   verifyPkceS256,
 } from "./oauth-primitives.js";
+export {
+  CLIENT_PROVIDERS,
+  type ClientProvider,
+  isAllowedPrivateScheme,
+  providerOfRedirect,
+  type RedirectRule,
+} from "./oauth-providers.js";
 export {
   MemoryOAuthStore,
   type OAuthClientKind,

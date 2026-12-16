@@ -163,7 +163,7 @@ try {
   );
   check(
     "no Claude badge for a non-claude.ai redirect",
-    (await page.getByTestId("consent-claude").count()) === 0,
+    (await page.getByTestId("consent-provider").count()) === 0,
   );
   check(
     "the client name is only what it calls itself",

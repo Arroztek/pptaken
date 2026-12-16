@@ -73,27 +73,36 @@ export const webEs: WebDictionary = {
   },
   connect: {
     pageTitle: "Conectar Claude",
-    title: "Conecta Claude.",
-    lead: "Tres pasos, más o menos un minuto. Después pídele a Claude una presentación y aparecerá aquí.",
+    title: "Conecta {name}.",
+    lead: "Tres pasos, más o menos un minuto. Después pídele a {name} una presentación y aparecerá aquí.",
+    providerLabel: "Elige tu app de IA",
     step1Title: "Copia la dirección de tu PPTaken.",
-    step1Text: "La pegas en Claude en el siguiente paso.",
+    step1Text: "La pegas en {name} en el siguiente paso.",
     addressLabel: "La dirección de tu PPTaken",
-    step2Title: "Agrégala en Claude.",
+    step2Title: "Agrégala en {name}.",
     step2Desktop:
       "En Claude Desktop: Configuración → Personalizar → Conectores → Agregar → Agregar conector personalizado.",
     step2Web:
       "En Claude en la web: Plugins en la barra lateral → Agregar → Agregar conector personalizado.",
     step2Name: "Ponle de nombre PPTaken, pega la dirección y continúa.",
+    step2ChatgptMode:
+      "En ChatGPT: Configuración → Apps → Configuración avanzada y activa el modo Desarrollador. Los nombres de los menús pueden cambiar según tu plan.",
+    step2ChatgptCreate:
+      "Presiona Crear, ponle de nombre PPTaken, pega la dirección y elige inicio de sesión (OAuth) como autenticación.",
+    step2CursorOpen:
+      "En Cursor: Configuración → Herramientas y agrega un servidor personalizado. Se abre un archivo de configuración.",
+    step2CursorPaste: "Pega esta configuración, guarda el archivo y continúa.",
+    configLabel: "Configuración para {name}",
     step3Title: "Permite el acceso.",
     step3Text:
-      "Claude abre una página de PPTaken en tu navegador. Presiona Permitir y vuelve aquí.",
+      "{name} abre una página de PPTaken en tu navegador. Presiona Permitir y vuelve aquí.",
     publicOk: "Claude puede llegar a este PPTaken desde internet.",
-    publicMissingTitle: "Claude en la web y Desktop todavía no pueden llegar a este PPTaken.",
+    publicMissingTitle: "{name} todavía no puede llegar a este PPTaken.",
     publicMissingText:
-      "Solo se puede abrir desde esta computadora o esta red. Usa Claude Code (en Desarrolladores) o pide a quien instaló PPTaken que lo publique con una dirección segura (https).",
-    waiting: "Esperando a Claude…",
+      "Solo se puede abrir desde esta computadora o esta red. Usa una app que corra en esta computadora, como Cursor o Claude Code (en Desarrolladores), o pide a quien instaló PPTaken que lo publique con una dirección segura (https).",
+    waiting: "Esperando a {name}…",
     waitingHint: "Puedes dejar esta pestaña abierta. Se actualiza sola.",
-    connectedTitle: "Claude está conectado.",
+    connectedTitle: "{name} está conectado.",
     connectedText: "{client} se conectó {ago}.",
     yourAgent: "Claude",
     pollError: "No se puede llegar a PPTaken. Lo intentamos de nuevo en un momento.",
@@ -102,7 +111,7 @@ export const webEs: WebDictionary = {
     developerTitle: "Desarrolladores",
     developerText: "Claude Code, otras herramientas de IA y detalles de la conexión.",
     nextTitle: "Pide tu primera presentación.",
-    nextText: "Copia un ejemplo, pégalo en Claude y mira cómo aparece en tu lista.",
+    nextText: "Copia un ejemplo, pégalo en {name} y mira cómo aparece en tu lista.",
     copyExample: "Copiar un pedido de ejemplo",
     examplePrompt:
       "Crea una presentación de 5 diapositivas sobre la historia de la imprenta. Usa PPTaken.",
@@ -430,7 +439,7 @@ export const webEs: WebDictionary = {
     pageTitle: "Conectar una app",
     title: "¿Conectar {host} a tu PPTaken?",
     lead: "Una app pidió usar este PPTaken. Revisa a dónde te devuelve antes de permitirlo.",
-    claudeBadge: "Claude (claude.ai)",
+    providerBadge: "{name} (dirección oficial)",
     redirectLabel: "Te devuelve a",
     publishedBy: "Sus datos los publica {host}.",
     callsItself:

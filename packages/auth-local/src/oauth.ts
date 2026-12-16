@@ -33,12 +33,18 @@ import {
   verifyPkceS256,
   withQuery,
 } from "./oauth-primitives.js";
+import { providerOfRedirect } from "./oauth-providers.js";
 import type {
   OAuthClientKind,
   OAuthGrantRecord,
   OAuthStore,
   OAuthTokenRecord,
 } from "./oauth-store.js";
+
+function providerView(redirectUri: string): { id: string; label: string } | null {
+  const provider = providerOfRedirect(redirectUri);
+  return provider === null ? null : { id: provider.id, label: provider.label };
+}
 
 const SECOND = 1000;
 const MINUTE = 60 * SECOND;
@@ -141,6 +147,8 @@ export interface PendingRequestView {
   redirectUri: string;
   redirectHost: string;
   redirectKind: RedirectKind;
+  /** The known provider (Claude, ChatGPT, Cursor, …) that publishes exactly this redirect URI; else null. */
+  provider: { id: string; label: string } | null;
   scopes: OAuthScope[];
   expiresAt: number;
 }
@@ -526,6 +534,7 @@ export class OAuthService {
       redirectUri: p.redirectUri,
       redirectHost: hostOf(p.redirectUri),
       redirectKind: redirectKind(p.redirectUri),
+      provider: providerView(p.redirectUri),
       scopes: [...p.scopes],
       expiresAt: p.expiresAt,
     };

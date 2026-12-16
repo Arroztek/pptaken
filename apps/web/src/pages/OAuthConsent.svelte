@@ -107,8 +107,8 @@
           <dt>{t("consent.redirectLabel")}</dt>
           <dd>
             <code class="consent__uri" data-testid="consent-redirect">{request.redirectUri}</code>
-            {#if request.redirectKind === "claude"}
-              <span class="consent__badge" data-testid="consent-claude">{t("consent.claudeBadge")}</span>
+            {#if request.provider}
+              <span class="consent__badge" data-testid="consent-provider">{t("consent.providerBadge", { name: request.provider.label })}</span>
             {/if}
           </dd>
         </dl>

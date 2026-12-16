@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
 <!--
-  /welcome (signed in): "Connect Claude". The shortest path first: three steps for Claude Desktop and Claude on the
-  web (copy the address, add it as a connector, allow access), with the live connection status. Claude Code and
+  /welcome (signed in): "Connect {app}". The shortest path first: three steps (copy the address, add it to the chosen AI
+  app, allow access), with the live connection status. The apps come from lib/connectors.ts (Claude by default). Claude Code and
   other MCP clients (setup prompt, access keys, client configuration) are tucked under "Developer".
 -->
 <script lang="ts">
@@ -13,11 +13,13 @@
   import SecretBlock from "../components/SecretBlock.svelte";
   import { api, type ConnectStatus as Status, SCOPES } from "../lib/api";
   import { errorMessage } from "../lib/errors";
+  import { CONNECTORS, connectorById, DEFAULT_CONNECTOR } from "../lib/connectors";
   import { buildClientConfig, buildSetupPrompt, MASKED_SECRET, mcpUrlFrom } from "../lib/prompts";
   import { handleAuthError, prefs, secrets, session, t } from "../lib/state.svelte";
 
   const POLL_MS = 2000;
 
+  let provider = $state(DEFAULT_CONNECTOR);
   let tab = $state("code");
   let status = $state<Status | null>(null);
   let pollError = $state(false);
@@ -31,6 +33,8 @@
   const mcpUrl = $derived(status?.mcpUrl ?? mcpUrlFrom(session.status?.publicUrl ?? location.origin));
   const https = $derived(session.status?.https ?? false);
   const connected = $derived(status?.agentConnected === true);
+  const app = $derived(connectorById(provider));
+  const providerTabs = $derived(CONNECTORS.map((c) => ({ id: c.id, label: c.name, icon: c.icon })));
   const codeScopes = $derived((secrets.code?.token.scopes ?? SCOPES).join(" "));
 
   const tabs = $derived([
@@ -120,31 +124,38 @@
 </script>
 
 <PageLayout
-  title={t("connect.title")}
-  subtitle={t("connect.lead")}
+  title={t("connect.title", { name: app.name })}
+  subtitle={t("connect.lead", { name: app.name })}
   eyebrow={session.justInstalled ? t("welcome.step", { current: 2, total: 2 }) : undefined}
   width="column"
 >
-  {#if !https}
-    <Notice title={t("connect.publicMissingTitle")} text={t("connect.publicMissingText")} />
+  <Tabs tabs={providerTabs} bind:selected={provider} label={t("connect.providerLabel")}>
+    {#snippet panel()}{/snippet}
+  </Tabs>
+
+  {#if !https && app.needsPublicAddress}
+    <Notice title={t("connect.publicMissingTitle", { name: app.name })} text={t("connect.publicMissingText")} />
   {/if}
 
   <ol class="steps steps--spaced" data-testid="connect-steps">
     <li class="step">
       <h2 class="step__title">{t("connect.step1Title")}</h2>
-      <p class="step__text">{t("connect.step1Text")}</p>
+      <p class="step__text">{t("connect.step1Text", { name: app.name })}</p>
       <CopyField label={t("connect.addressLabel")} value={mcpUrl} primary />
     </li>
     <li class="step">
-      <h2 class="step__title">{t("connect.step2Title")}</h2>
-      <p class="step__text">{t("connect.step2Desktop")}</p>
-      <p class="step__text">{t("connect.step2Web")}</p>
-      <p class="step__text">{t("connect.step2Name")}</p>
+      <h2 class="step__title">{t("connect.step2Title", { name: app.name })}</h2>
+      {#each app.steps as step (step)}
+        <p class="step__text">{t(step)}</p>
+      {/each}
+      {#if app.config}
+        <CopyField label={t("connect.configLabel", { name: app.name })} value={app.config(mcpUrl)} multiline />
+      {/if}
     </li>
     <li class="step">
       <h2 class="step__title">{t("connect.step3Title")}</h2>
-      <p class="step__text">{t("connect.step3Text")}</p>
-      <ConnectStatus {status} {pollError} {now} />
+      <p class="step__text">{t("connect.step3Text", { name: app.name })}</p>
+      <ConnectStatus {status} {pollError} {now} name={app.name} />
     </li>
   </ol>
 
@@ -184,7 +195,7 @@
       >
       <div class="stack stack--tight">
         <h2 class="ppt-h2" id="next-title">{t("connect.nextTitle")}</h2>
-        <p class="ppt-muted ppt-small">{t("connect.nextText")}</p>
+        <p class="ppt-muted ppt-small">{t("connect.nextText", { name: app.name })}</p>
         <div class="row">
           <CopyButton label={t("connect.copyExample")} text={t("connect.examplePrompt")} />
           <Button variant="ghost" href="/decks" iconEnd="arrow-right">{t("welcome.goToDecks")}</Button>

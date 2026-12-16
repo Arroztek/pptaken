@@ -3,6 +3,7 @@
 // scopes, resource indicators and the display of client-supplied names. Pure functions, no I/O.
 import { createHash } from "node:crypto";
 import { constantTimeEqual, randomBase64Url } from "./crypto.js";
+import { isAllowedPrivateScheme, providerOfRedirect } from "./oauth-providers.js";
 
 // ---------------------------------------------------------------------------------------------------------------
 // Token formats. Access `ppto_` and refresh `pptr_` + 43 base64url characters (256 bits): the prefixes let the
@@ -55,16 +56,16 @@ export function verifyPkceS256(verifier: unknown, challenge: string): boolean {
 
 // ---------------------------------------------------------------------------------------------------------------
 // Redirect URIs. Accepted at registration: `https` without fragment or userinfo, or `http` to a loopback host
-// (localhost, 127.0.0.1, [::1]) where the port is ignored when matching (RFC 8252 §7.3, Claude Code). No custom
-// schemes. Matching is otherwise exact (string equality).
+// (localhost, 127.0.0.1, [::1]) where the port is ignored when matching (RFC 8252 §7.3, Claude Code). Custom
+// schemes only when a listed provider uses them (oauth-providers.ts: Cursor). Matching is otherwise exact.
 
 export const MAX_REDIRECT_URI_LENGTH = 255;
 export const MAX_REDIRECT_URIS = 5;
-export const CLAUDE_CALLBACK = "https://claude.ai/api/mcp/auth_callback";
 
 const LOOPBACK_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]"]);
 
-export type RedirectKind = "claude" | "loopback" | "web";
+/** `provider`: exactly a redirect URI a known provider publishes (see `providerOfRedirect`). */
+export type RedirectKind = "provider" | "loopback" | "web";
 
 /** `null` when the URI is acceptable as a registered redirect URI, otherwise the reason. */
 export function redirectUriProblem(value: unknown): string | null {
@@ -85,6 +86,11 @@ export function redirectUriProblem(value: unknown): string | null {
     return LOOPBACK_HOSTS.has(url.hostname.toLowerCase())
       ? null
       : "http is only allowed for localhost, 127.0.0.1 and [::1]";
+  }
+  if (isAllowedPrivateScheme(url.protocol)) {
+    return providerOfRedirect(value) === null
+      ? `${url.protocol}// is only allowed for the redirect addresses its client publishes`
+      : null;
   }
   return "must use https (or http to a loopback address)";
 }
@@ -114,7 +120,7 @@ export function redirectUriMatches(registered: string, requested: string): boole
 }
 
 export function redirectKind(uri: string): RedirectKind {
-  if (uri === CLAUDE_CALLBACK) return "claude";
+  if (providerOfRedirect(uri) !== null) return "provider";
   try {
     return isLoopbackUrl(new URL(uri)) ? "loopback" : "web";
   } catch {

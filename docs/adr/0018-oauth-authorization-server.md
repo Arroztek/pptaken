@@ -42,7 +42,7 @@ and Claude's connector documentation by the Fable advisor and signed off by the 
      most 255 characters. Clients that never got a grant are purged after 24 hours; dead grants (revoked or expired)
      are deleted after 30 days, and their client with them once it has no grant left.
    - **Redirect URIs**: exact string match; https without fragment or userinfo, or http to `localhost`,
-     `127.0.0.1` or `[::1]` where only the port may differ (RFC 8252 §7.3, Claude Code). **No custom schemes.**
+     `127.0.0.1` or `[::1]` where only the port may differ (RFC 8252 §7.3, Claude Code). **Custom schemes only for a listed provider** (`oauth-providers.ts`: today `cursor://anysphere.cursor-retrieval/oauth/…`); any other private-use scheme is refused because any local app can claim it.
 5. **Authorization request validation order.** Client and redirect URI are validated **before** anything is sent to
    the redirect URI; if either is wrong PPTaken shows an error page and never redirects. After that, errors go back
    to the client with `error`, `state` and `iss`. A valid request becomes a pending request (memory, 10 minutes, at
@@ -50,8 +50,8 @@ and Claude's connector documentation by the Fable advisor and signed off by the 
 6. **Consent lives in the panel** (Svelte), not in a server-rendered form. `/connect/<id>` requires the owner session
    (signing in returns there through an internal-only `next`), shows the request and posts approve/deny to
    `/api/v1/oauth/requests/:id` with the usual CSRF check (`Origin` + `X-PPTaken-CSRF`), then navigates to the
-   returned URL. **Never auto-approved.** The headline is the **redirect host**; a "Claude (claude.ai)" badge
-   appears only when the redirect is exactly `https://claude.ai/api/mcp/auth_callback`; for CIMD the `client_id`
+   returned URL. **Never auto-approved.** The headline is the **redirect host**; an official-address badge (Claude, ChatGPT, Cursor, VS Code)
+   appears only when the redirect is exactly one the provider publishes in `oauth-providers.ts`; for CIMD the `client_id`
    host is shown; the client-supplied `client_name` is shown only as "calls itself …", with control and
    bidirectional characters stripped and capped at 60 characters; `logo_uri` is never fetched; loopback redirects
    get a stronger warning; scopes are checkboxes the owner can untick, and the token response returns the scope

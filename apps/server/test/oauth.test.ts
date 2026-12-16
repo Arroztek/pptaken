@@ -946,7 +946,8 @@ describe("CIMD", () => {
     };
     const exact = await view(claude);
     expect(exact).toMatchObject({
-      redirectKind: "claude",
+      redirectKind: "provider",
+      provider: { id: "claude", label: "Claude" },
       redirectHost: "claude.ai",
       client: { kind: "cimd", idHost: "client.example" },
     });

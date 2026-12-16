@@ -19,6 +19,7 @@ import {
   OAUTH_REFRESH_PATTERN,
   parseScopeRequest,
   pkceChallengeOf,
+  providerOfRedirect,
   redirectKind,
   redirectUriMatches,
   redirectUriProblem,
@@ -87,9 +88,52 @@ describe("redirect URIs", () => {
     expect(redirectUriMatches("http://127.0.0.1/cb", "http://127.0.0.1:5/other")).toBe(false);
     expect(redirectUriMatches("http://127.0.0.1/cb", "http://localhost:5/cb")).toBe(false);
     expect(redirectUriMatches("http://127.0.0.1/cb?a=1", "http://127.0.0.1:5/cb?a=2")).toBe(false);
-    expect(redirectKind(claude)).toBe("claude");
+    expect(redirectKind(claude)).toBe("provider");
     expect(redirectKind(`${claude}?x=1`)).toBe("web");
     expect(redirectKind("http://localhost:9/cb")).toBe("loopback");
+  });
+});
+
+describe("known providers", () => {
+  const chatgpt = "https://chatgpt.com/connector_platform_oauth_redirect";
+  const cursor = "cursor://anysphere.cursor-retrieval/oauth/pptaken/callback";
+
+  it("recognises only the exact redirect addresses a provider publishes", () => {
+    expect(providerOfRedirect("https://claude.ai/api/mcp/auth_callback")?.id).toBe("claude");
+    expect(providerOfRedirect(chatgpt)?.id).toBe("chatgpt");
+    expect(providerOfRedirect("https://chatgpt.com/connector/oauth/abc123")?.id).toBe("chatgpt");
+    expect(providerOfRedirect(cursor)?.id).toBe("cursor");
+    for (const other of [
+      "https://chatgpt.com.evil.example/connector_platform_oauth_redirect",
+      "https://chatgpt.com:8443/connector_platform_oauth_redirect",
+      `${chatgpt}?x=1`,
+      "https://chatgpt.com/connector/oauth/",
+      "https://chatgpt.com/other",
+      "cursor://evil/oauth/x",
+      "cursor://anysphere.cursor-retrieval/other",
+      "http://localhost:3000/cb",
+    ]) {
+      expect(providerOfRedirect(other), other).toBeNull();
+    }
+    expect(redirectKind(chatgpt)).toBe("provider");
+    expect(redirectKind(`${chatgpt}?x=1`)).toBe("web");
+  });
+
+  it("allows a private-use scheme only for the provider that uses it", () => {
+    expect(redirectUriProblem(cursor)).toBeNull();
+    expect(redirectUriProblem("cursor://anysphere.cursor-retrieval/oauth/x#f")).not.toBeNull();
+    for (const bad of [
+      "cursor://evil.example/oauth/x",
+      "cursor://anysphere.cursor-retrieval/steal",
+      "myapp://cb",
+      "vscode://anything/cb",
+      "file:///etc/passwd",
+      "data:text/html,x",
+    ]) {
+      expect(redirectUriProblem(bad), bad).not.toBeNull();
+    }
+    expect(redirectUriMatches(cursor, cursor)).toBe(true);
+    expect(redirectUriMatches(cursor, `${cursor}2`)).toBe(false);
   });
 });
 
