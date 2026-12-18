@@ -8,11 +8,13 @@
 // - Sized in viewport units to be read from the back of a room. Never focusable, never clickable
 //   (pointer-events: none), so the clicker and the keyboard keep driving the slides.
 // - Styles are set through the CSSOM (element.style), which the panel's strict style-src allows.
+// - Audience text is drawn through `softBreaks`: a very long word breaks with a hyphen instead of leaving the band.
 
 import { h } from "./dom.js";
 import { qrSvg } from "./panel.js";
 import type { QaLabels } from "./qa-i18n.js";
 import type { QaScreenState } from "./qa-protocol.js";
+import { softBreaks } from "./qa-text.js";
 
 export interface ScreenViewOptions {
   doc: Document;
@@ -40,6 +42,10 @@ const CARD_CSS =
 const BAND_CSS =
   "position:absolute;left:3vmin;right:3vmin;bottom:3vmin;box-sizing:border-box;display:flex;align-items:center;gap:4vmin;" +
   "padding:3.2vmin 4vmin;border-radius:2vmin;background:rgba(22,24,29,.95);box-shadow:0 2vmin 6vmin rgba(0,0,0,.55)";
+
+/** Long words break (with a hyphen where softBreaks put one) and never widen their box. */
+const WRAP_CSS =
+  "min-width:0;overflow-wrap:anywhere;word-break:normal;hyphens:manual;-webkit-hyphens:manual";
 
 const shortUrl = (url: string): string => url.replace(/^https?:\/\//, "");
 
@@ -97,7 +103,8 @@ export function createScreenView(
       qrBox(state.joinUrl, "min(36vmin,38vw)"),
       styled(
         "p",
-        `margin:0;font:600 2.8vmin/1.25 ${MONO};color:${PAPER};overflow-wrap:normal;word-break:normal`,
+        // Breaks after a slash first; anywhere only if one part alone is wider than the card.
+        `margin:0;max-width:100%;font:600 2.8vmin/1.25 ${MONO};color:${PAPER};overflow-wrap:anywhere;word-break:normal`,
         ...urlNodes(doc, state.joinUrl),
       ),
       styled(
@@ -115,14 +122,18 @@ export function createScreenView(
     const votes = q.votes === 1 ? t.oneVote : t.votes.replace("{count}", String(q.votes));
     const text = styled(
       "p",
-      `margin:0;font-size:${size}vmin;line-height:1.25;font-weight:650;overflow-wrap:anywhere;text-wrap:pretty;` +
+      `margin:0;font-size:${size}vmin;line-height:1.25;font-weight:650;${WRAP_CSS};text-wrap:pretty;` +
         "display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden",
-      q.text,
+      softBreaks(q.text),
     );
     const meta = styled(
       "p",
-      `margin:1.6vmin 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:1vmin 3vmin;font-size:2.8vmin;color:${MUTED}`,
-      styled("span", "", q.name ? t.askedBy.replace("{name}", q.name) : t.anonymous),
+      `margin:1.6vmin 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:1vmin 3vmin;font-size:2.8vmin;color:${MUTED};${WRAP_CSS}`,
+      styled(
+        "span",
+        WRAP_CSS,
+        q.name ? t.askedBy.replace("{name}", softBreaks(q.name)) : t.anonymous,
+      ),
       styled(
         "span",
         `color:${ACCENT};font-weight:800;font-variant-numeric:tabular-nums`,

@@ -135,10 +135,101 @@ for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
     await player.locator('[data-pptaken-qa-screen="question"]').waitFor();
     await player.getByText("Will the slides be shared?").waitFor();
 
+    step = "a very long word breaks instead of widening the page";
+    const long = `Is ${"x".repeat(40)} a word?`;
+    await bo.locator("textarea").fill(long);
+    await bo.locator("textarea").press("Enter");
+    // The drawn text carries soft hyphens; the text itself is intact. Nothing scrolls sideways.
+    const drawnIntact = ([selector, text]) =>
+      [...document.querySelectorAll(selector)].some(
+        (el) =>
+          el.textContent.includes("\u00ad") && el.textContent.replaceAll("\u00ad", "") === text,
+      );
+    const noSideScroll = () => document.documentElement.scrollWidth <= window.innerWidth;
+    for (const page of [ana, bo]) {
+      await page.waitForFunction(drawnIntact, [".qa-text", long]);
+      if (!(await page.evaluate(noSideScroll))) throw new Error("audience page scrolls sideways");
+    }
+    await presenter.waitForFunction(drawnIntact, [".pqh-text", long]);
+    const drawerFits = await presenter.evaluate(() => {
+      const body = document.querySelector(".pqh-body");
+      return body.scrollWidth <= body.clientWidth;
+    });
+    if (!drawerFits) throw new Error("presenter drawer scrolls sideways");
+
+    step = "a reorder waits for a pressed pointer, then slides";
+    const order = (page) =>
+      page.evaluate(() =>
+        [...document.querySelectorAll(".qa-item .qa-text")].map((el) =>
+          el.textContent.replaceAll("\u00ad", ""),
+        ),
+      );
+    // ana votes the long question too: 1 vote each, the older first.
+    await ana.locator(".qa-item", { hasText: "a word?" }).locator(".qa-vote").click();
+    await bo
+      .locator(".qa-item", { hasText: "a word?" })
+      .locator(".qa-vote", { hasText: "1" })
+      .waitFor();
+    const firstButton = ana.locator(".qa-item").first().locator(".qa-vote");
+    const box = await firstButton.boundingBox();
+    await ana.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await ana.mouse.down();
+    // bo's vote makes the long question overtake: ana holds it while her pointer is down.
+    await bo.locator(".qa-item", { hasText: "a word?" }).locator(".qa-vote").click();
+    await bo.waitForFunction(
+      (text) =>
+        document.querySelector(".qa-item .qa-text")?.textContent.replaceAll("\u00ad", "") === text,
+      long,
+    );
+    await ana.waitForTimeout(600);
+    if ((await order(ana))[0] !== "Will the slides be shared?")
+      throw new Error("the list moved under a pressed pointer");
+    // Released away from the button (no click): the reorder applies and slides.
+    await ana.mouse.move(5, 5);
+    await ana.mouse.up();
+    // Mid-slide: the risen row is drawn with a running animation (the DOM order is already the true one).
+    const animations = await ana.evaluate(async (text) => {
+      const frame = () => new Promise((resolve) => requestAnimationFrame(resolve));
+      const first = () => document.querySelector(".qa-item");
+      for (let i = 0; i < 300; i++) {
+        if (first()?.querySelector(".qa-text").textContent.replaceAll("\u00ad", "") === text) break;
+        await frame();
+      }
+      await frame();
+      return first().getAnimations({ subtree: false }).length;
+    }, long);
+    if (animations === 0) throw new Error("the reorder did not animate");
+    if ((await order(ana))[1] !== "Will the slides be shared?") throw new Error("wrong order");
+    // The vote was not cast by the release.
+    if (
+      !(await ana
+        .locator(".qa-item", { hasText: "Will the slides" })
+        .locator(".qa-vote", { hasText: "1" })
+        .count())
+    )
+      throw new Error("the release voted");
+
+    step = "the room screen shows the long question inside the band";
+    await drawer
+      .locator(".pqh-item", { hasText: "a word?" })
+      .getByRole("button", { name: "Show on screen" })
+      .click();
+    await player.waitForFunction(drawnIntact, ['[data-pptaken-qa-screen="question"] p', long]);
+    const bandFits = await player.evaluate(() => {
+      const band = document.querySelector('[data-pptaken-qa-screen="question"] > div');
+      const r = band.getBoundingClientRect();
+      return (
+        r.left >= 0 && r.right <= window.innerWidth && band.scrollWidth <= band.clientWidth + 1
+      );
+    });
+    if (!bandFits) throw new Error("the question band overflows");
+
     step = "panel page ends everything";
     const panel = await owner.newPage();
     await panel.goto(`${app}/questions/${qa.id}`);
     await panel.getByText("Will the slides be shared?").waitFor();
+    await panel.waitForFunction(drawnIntact, [".qa-q__text", long]);
+    if (!(await panel.evaluate(noSideScroll))) throw new Error("panel page scrolls sideways");
     await panel.getByRole("button", { name: "End and delete" }).first().click();
     await panel.getByRole("dialog").getByRole("button", { name: "End and delete" }).click();
     await ana.getByText("Questions are not open").waitFor();

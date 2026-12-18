@@ -3,12 +3,17 @@
   /questions/<id>: one questions page (ADR-027), kept live by startHost (the presenter window uses the same logic).
   Left: how people join (QR, code, link), what the room screen shows, the switches, the download and "End and
   delete" (asked once, cannot be undone). Right: the questions, to review first, hidden last, each with its actions.
-  Audience text is untrusted: text interpolation only.
+  Audience text is untrusted: text interpolation only, drawn through softBreaks (a very long word breaks with a
+  hyphen instead of widening the page). A reorder slides into place (qa-motion), and waits while a pointer is pressed
+  on one of the list's buttons.
 -->
 <script lang="ts">
   import { startHost, type HostActions, type HostState } from "@pptaken/realtime/qa-host";
   import { qaLabels } from "@pptaken/realtime/qa-i18n";
+  import { createReorderMotion } from "@pptaken/realtime/qa-motion";
+  import { softBreaks } from "@pptaken/realtime/qa-text";
   import { BigCode, Button, CopyField, Dialog, EmptyState, FramedQR, Loader, Notice, toast } from "@pptaken/ui";
+  import { tick } from "svelte";
   import PageLayout from "../components/PageLayout.svelte";
   import { loadQr, qrPath, shortUrl } from "../lib/questions";
   import { questionsIdOf } from "../lib/router";
@@ -23,24 +28,50 @@
   let busy = $state<string | null>(null);
   let endOpen = $state(false);
   let qr = $state<{ size: number; d: string } | null>(null);
+  /** The question list (rows are `.qa-q`, keyed by id). Not reactive on purpose: only the motion reads it. */
+  const refs: { list?: HTMLElement } = {};
 
   $effect(() => {
     const sessionId = id;
     host = null;
     hostActions = null;
     let toastShown = false;
+    let sort: HostState["sort"] | null = null;
+    const motion = createReorderMotion({
+      doc: document,
+      list: () => refs.list ?? null,
+      row: ".qa-q",
+      mark: ".qa-q__votes",
+      color: "--ppt-accent",
+    });
+    const apply = (state: HostState, next: HostActions) => {
+      if (state.phase === "ended" && host?.phase === "ready" && !toastShown) {
+        toastShown = true;
+        toast.show(t("questions.endedToast"), { icon: "trash" });
+      }
+      // Slides a reorder (not the first list, not a switch of the sort); keeps focus on the control that had it.
+      motion.before(sort !== null && state.sort === sort);
+      sort = state.sort;
+      const active = document.activeElement;
+      const keep = active instanceof HTMLElement && refs.list?.contains(active) ? active : null;
+      host = state;
+      hostActions = next;
+      if (keep)
+        void tick().then(() => {
+          if (keep.isConnected && document.activeElement !== keep) keep.focus({ preventScroll: true });
+        });
+    };
     const controller = startHost({
       sessionId,
+      // A pointer pressed on a button of the list: the change waits for the release, so nothing moves under it.
       render: (state, next) => {
-        if (state.phase === "ended" && host?.phase === "ready" && !toastShown) {
-          toastShown = true;
-          toast.show(t("questions.endedToast"), { icon: "trash" });
-        }
-        host = state;
-        hostActions = next;
+        if (!motion.hold(() => apply(state, next))) apply(state, next);
       },
     });
-    return () => controller.stop();
+    return () => {
+      controller.stop();
+      motion.stop();
+    };
   });
 
   // The QR follows the join link (a new code changes it).
@@ -96,11 +127,11 @@
 </script>
 
 {#snippet item(q: Question)}
-  <li class="qa-q ppt-card" data-id={q.id} data-status={q.status} data-answered={q.answered} data-screen={onScreen(q)}>
-    <p class="qa-q__text">{q.text}</p>
+  <li class="qa-q ppt-card" data-id={q.id} data-votes={q.votes} data-status={q.status} data-answered={q.answered} data-screen={onScreen(q)}>
+    <p class="qa-q__text">{softBreaks(q.text)}</p>
     <p class="qa-q__meta">
       <span class="qa-q__votes">{votesText(q)}</span>
-      <span>{q.name ?? qa.anonymous}</span>
+      <span>{q.name === null ? qa.anonymous : softBreaks(q.name)}</span>
       {#if q.answered}<span class="ppt-badge badge-ok"><span class="ppt-badge__dot" aria-hidden="true"></span>{qa.answered}</span>{/if}
       {#if onScreen(q)}<span class="ppt-badge qa-q__screen"><span class="ppt-badge__dot" aria-hidden="true"></span>{qa.onScreen}</span>{/if}
     </p>
@@ -172,8 +203,8 @@
   {@const a = hostActions}
   <PageLayout
     back={{ href: "/questions", label: t("questions.back") }}
-    title={heading}
-    subtitle={session.deckTitle && session.title !== session.deckTitle ? t("questions.forDeck", { title: session.deckTitle }) : undefined}
+    title={softBreaks(heading)}
+    subtitle={session.deckTitle && session.title !== session.deckTitle ? softBreaks(t("questions.forDeck", { title: session.deckTitle })) : undefined}
   >
     {#if host.failed}
       <Notice tone="danger" title={qa.failed} />
@@ -242,7 +273,7 @@
         </section>
       </div>
 
-      <section class="qa-main" aria-labelledby="qa-list-title" data-testid="qa-list">
+      <section class="qa-main" aria-labelledby="qa-list-title" data-testid="qa-list" bind:this={refs.list}>
         <div class="qa-main__head">
           <h2 class="ppt-h2" id="qa-list-title">{qa.questions}</h2>
           {#if a && host.questions.length > 1}

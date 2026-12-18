@@ -53,6 +53,16 @@ export { AUDIENCE_CSS } from "./qa-audience-view.js";
 export { QA_MAX_BUFFERED, QA_VOTES_FLUSH_MS, QaHub, type QaMember, type QaSink } from "./qa-hub.js";
 export { QA_LABELS, type QaLabels, type QaLocale, qaLabels } from "./qa-i18n.js";
 export {
+  createReorderMotion,
+  planMoves,
+  QA_LIFT_MAX,
+  QA_MOVE_MS,
+  type ReorderMotion,
+  type ReorderMotionOptions,
+  type RowBox,
+  type RowMove,
+} from "./qa-motion.js";
+export {
   decodeQaFrame,
   parseQaClientFrame,
   parseQaServerFrame,
@@ -65,6 +75,7 @@ export {
   type QaScreenState,
   type QaServerFrame,
 } from "./qa-protocol.js";
+export { QA_WORD_CHUNK, softBreaks } from "./qa-text.js";
 export {
   type Connection,
   type DeviceInfo,
@@ -91,9 +102,11 @@ export const BROWSER_FILES = [
   "qa-host.js",
   "qa-host-view.js",
   "qa-i18n.js",
+  "qa-motion.js",
   "qa-protocol.js",
   "qa-screen.js",
   "qa-screen-view.js",
+  "qa-text.js",
   "qa-sort.js",
   "screen.js",
 ] as const;

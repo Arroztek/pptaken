@@ -9,11 +9,15 @@
 // - The drawer is redrawn only when something it shows changed; focus and the list's scroll position are kept.
 //   Keys pressed inside it never reach the slides. Escape closes it.
 // - Dark presenter theme. Styles go in one constructable stylesheet (CSSOM), never in markup.
+// - Audience text is drawn through `softBreaks` (a very long word breaks instead of widening the drawer). A reorder
+//   slides into place (qa-motion.ts); a redraw waits while a pointer is pressed on one of the drawer's buttons.
 
 import { h } from "./dom.js";
 import type { HostActions, HostState } from "./qa-host.js";
 import type { QaLabels } from "./qa-i18n.js";
+import { createReorderMotion } from "./qa-motion.js";
 import type { QaHostQuestion } from "./qa-protocol.js";
+import { softBreaks } from "./qa-text.js";
 
 export interface HostViewOptions {
   doc: Document;
@@ -31,8 +35,9 @@ const CSS = `
 .pqh-drawer{position:fixed;top:0;right:0;bottom:0;z-index:19;box-sizing:border-box;display:flex;flex-direction:column;width:min(420px,100vw);background:#16181D;color:#F2EFE9;border-left:1px solid #2A2F3A;box-shadow:-16px 0 40px -12px rgba(0,0,0,.7);font:14px/1.45 Inter,system-ui,sans-serif}
 .pqh-drawer *{box-sizing:border-box}
 .pqh-head{display:flex;align-items:center;gap:8px;padding:12px 12px 12px 16px;border-bottom:1px solid #2A2F3A}
-.pqh-head h2{flex:1;margin:0;font-size:16px;font-weight:700}
-.pqh-body{flex:1;overflow:auto;padding:12px 16px 24px;overscroll-behavior:contain}
+.pqh-head h2{flex:1;min-width:0;margin:0;font-size:16px;font-weight:700}
+.pqh-body{flex:1;min-width:0;overflow:auto;overflow-x:hidden;padding:12px 16px 24px;overscroll-behavior:contain}
+.pqh-head h2,.pqh-text,.pqh-meta{overflow-wrap:anywhere;word-break:normal;hyphens:manual;-webkit-hyphens:manual}
 .pqh-drawer button,.pqh-drawer a.pqh-btn{font:inherit;min-height:32px;padding:5px 12px;border-radius:6px;border:1px solid #3A3F4B;background:#22252D;color:#F2EFE9;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
 .pqh-drawer button:hover,.pqh-drawer a.pqh-btn:hover{background:#2A2F3A}
 .pqh-drawer button[data-tone="primary"]{background:#FFB224;border-color:#FFB224;color:#16181D;font-weight:600}
@@ -56,14 +61,15 @@ const CSS = `
 .pqh-seg{display:inline-flex;gap:2px;padding:2px;border:1px solid #2A2F3A;border-radius:999px}
 .pqh-seg button{min-height:28px!important;padding:2px 10px!important;border:0!important;border-radius:999px!important;background:none!important;color:#A3A9B8!important;font-size:12px!important;text-transform:none;letter-spacing:0}
 .pqh-seg button[aria-pressed="true"]{background:#2A2F3A!important;color:#F2EFE9!important}
-.pqh-list{display:grid;gap:8px;margin:0;padding:0;list-style:none}
-.pqh-item{padding:10px 12px;border:1px solid #2A2F3A;border-radius:8px;background:#181B22}
+.pqh-list{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:0;padding:0;list-style:none}
+.pqh-item{min-width:0;padding:10px 12px;border:1px solid #2A2F3A;border-radius:8px;background:#181B22}
 .pqh-item[data-status="held"]{border-color:#AA500A}
 .pqh-item[data-status="hidden"]{opacity:.7}
 .pqh-item[data-answered="true"] .pqh-text{color:#A3A9B8}
 .pqh-item[data-screen="true"]{border-color:#FFB224;box-shadow:inset 3px 0 0 #FFB224}
-.pqh-text{margin:0;font-size:15px;overflow-wrap:anywhere;white-space:pre-wrap}
+.pqh-text{margin:0;font-size:15px;white-space:pre-wrap}
 .pqh-meta{display:flex;flex-wrap:wrap;gap:4px 8px;margin:4px 0 0;font-size:12px;color:#A3A9B8}
+.pqh-meta>span{min-width:0}
 .pqh-tag{padding:0 6px;border-radius:999px;background:#2A2F3A;color:#F2EFE9}
 .pqh-tag[data-kind="screen"]{background:#FFB224;color:#16181D;font-weight:600}
 .pqh-tag[data-kind="answered"]{color:#3DD68C}
@@ -130,6 +136,9 @@ export function createHostView(
   let copied = false;
   let copyTimer: ReturnType<typeof setTimeout> | undefined;
   let painted = "";
+  /** The drawer was just opened: its rows appear in place. */
+  let fresh = true;
+  let paintedSort: HostState["sort"] | null = null;
 
   const badge = h(doc, "span", { class: "pqh-badge", "aria-hidden": "true" });
   badge.hidden = true;
@@ -180,6 +189,13 @@ export function createHostView(
   );
   drawer.hidden = true;
   mount.append(toggle, drawer);
+  const motion = createReorderMotion({
+    doc,
+    list: () => body,
+    row: ".pqh-item",
+    mark: ".pqh-votes",
+    color: "#FFB224",
+  });
 
   const setOpen = (next: boolean): void => {
     open = next;
@@ -187,6 +203,7 @@ export function createHostView(
     toggle.setAttribute("aria-expanded", String(next));
     if (next) {
       painted = "";
+      fresh = true;
       paint();
       close.focus({ preventScroll: true });
     } else {
@@ -257,7 +274,7 @@ export function createHostView(
         { class: "pqh-votes" },
         q.votes === 1 ? t.oneVote : fill(t.votes, { count: q.votes }),
       ),
-      h(doc, "span", {}, q.name ?? t.anonymous),
+      h(doc, "span", {}, q.name === null ? t.anonymous : softBreaks(q.name)),
       q.answered ? h(doc, "span", { class: "pqh-tag", "data-kind": "answered" }, t.answered) : null,
       onScreen ? h(doc, "span", { class: "pqh-tag", "data-kind": "screen" }, t.onScreen) : null,
     );
@@ -289,11 +306,12 @@ export function createHostView(
       {
         class: "pqh-item",
         "data-id": q.id,
+        "data-votes": String(q.votes),
         "data-status": q.status,
         "data-answered": String(q.answered),
         "data-screen": String(onScreen),
       },
-      h(doc, "p", { class: "pqh-text" }, q.text),
+      h(doc, "p", { class: "pqh-text" }, softBreaks(q.text)),
       meta,
       row,
     );
@@ -493,12 +511,16 @@ export function createHostView(
   function paint(): void {
     if (!state || !actions) return;
     paintToggle(state);
-    const heading = state.qa?.title || state.qa?.deckTitle || t.questions;
+    const heading = softBreaks(state.qa?.title || state.qa?.deckTitle || t.questions);
     if (title.textContent !== heading) title.textContent = heading;
     if (!open) return;
     const signature = JSON.stringify([state, confirmEnd, copied]);
     if (signature === painted) return;
     painted = signature;
+    // A reorder slides, except right after opening and when the sort was switched.
+    motion.before(!fresh && state.sort === paintedSort);
+    fresh = false;
+    paintedSort = state.sort;
     // Keep focus on "the same" control and the scroll position across the redraw.
     const active = doc.activeElement;
     const key =
@@ -518,10 +540,15 @@ export function createHostView(
     }
   }
 
-  return (next, nextActions) => {
+  const commit = (next: HostState, nextActions: HostActions): void => {
     state = next;
     actions = nextActions;
     if (next.phase !== "ready") confirmEnd = false;
     paint();
+  };
+  // Changes from elsewhere wait while a pointer is pressed on a button of the drawer (the drawer's own redraws, after
+  // a click, do not).
+  return (next, nextActions) => {
+    if (!motion.hold(() => commit(next, nextActions))) commit(next, nextActions);
   };
 }

@@ -7,11 +7,15 @@
 //   written by a render; it is only cleared after a question was accepted (and only if it still holds that text).
 // - Phone first, one thumb: the vote button sits at the right of each row, at least 56 px; the ask box sticks to the
 //   bottom of the screen. Light and dark follow the system. Text is set with textContent only.
+// - Audience text is drawn through `softBreaks`, so a very long word breaks (with a hyphen) instead of stretching
+//   the page. A reorder slides into place (qa-motion.ts), and waits while a finger is pressed on a vote button.
 
 import { h } from "./dom.js";
 import type { AudienceActions, AudienceNotice, AudienceState } from "./qa-audience.js";
 import type { QaLabels } from "./qa-i18n.js";
+import { createReorderMotion } from "./qa-motion.js";
 import type { QaAudienceQuestion } from "./qa-protocol.js";
+import { softBreaks } from "./qa-text.js";
 
 /** Characters of a question (code points, like the server). */
 export const QA_TEXT_MIN = 3;
@@ -39,7 +43,9 @@ button,input,textarea{font:inherit;color:inherit}
 .qa{display:flex;flex-direction:column;max-width:40rem;min-height:100vh;min-height:100dvh;margin:0 auto}
 .qa-head{padding:20px 16px 8px;padding-top:calc(20px + env(safe-area-inset-top))}
 .qa-eyebrow{margin:0 0 2px;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.qa-title{margin:0;font-size:1.375rem;line-height:1.25;font-weight:700;letter-spacing:-.01em;overflow-wrap:anywhere;text-wrap:balance}
+.qa-head,.qa-main,.qa-body,.qa-title,.qa-text,.qa-meta{min-width:0}
+.qa-title,.qa-text,.qa-meta{overflow-wrap:anywhere;word-break:normal;hyphens:manual;-webkit-hyphens:manual}
+.qa-title{margin:0;font-size:1.375rem;line-height:1.25;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
 .qa-conn{margin:6px 0 0;font-size:.8125rem;color:var(--muted)}
 .qa-banner{margin:8px 16px 0;padding:10px 14px;border-radius:10px;background:var(--surface-2);font-size:.9375rem}
 .qa-tools{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 16px;background:var(--bg)}
@@ -49,13 +55,13 @@ button,input,textarea{font:inherit;color:inherit}
 .qa-new{min-height:40px;padding:0 14px;border:0;border-radius:999px;background:var(--accent);color:var(--on-accent);font-size:.875rem;font-weight:700;cursor:pointer;touch-action:manipulation}
 .qa-main{flex:1;padding:0 12px 16px}
 .qa-loading,.qa-empty{margin:32px 8px;text-align:center;color:var(--muted)}
-.qa-list{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.qa-list{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:0;padding:0;list-style:none}
 .qa-item{display:flex;align-items:flex-start;gap:12px;padding:14px 12px 14px 16px;border:1px solid var(--border);border-radius:14px;background:var(--surface)}
 .qa-item[data-mine="true"]{border-color:color-mix(in srgb,var(--accent) 55%,var(--border))}
 .qa-item[data-answered="true"]{background:var(--surface-2)}
 .qa-item[data-answered="true"] .qa-text{color:var(--muted)}
 .qa-body{flex:1;min-width:0}
-.qa-text{margin:0;font-size:1.0625rem;line-height:1.4;overflow-wrap:anywhere;white-space:pre-wrap}
+.qa-text{margin:0;font-size:1.0625rem;line-height:1.4;white-space:pre-wrap}
 .qa-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:6px 0 0;font-size:.8125rem;color:var(--muted)}
 .qa-tag{display:inline-flex;align-items:center;min-height:22px;padding:0 8px;border-radius:999px;background:var(--surface-2);color:var(--text);font-size:.75rem;font-weight:600}
 .qa-tag[data-kind="answered"]{color:var(--ok)}
@@ -119,6 +125,7 @@ export function createAudienceView(
   let noticeTimer: ReturnType<typeof setTimeout> | undefined;
   let nameFilled = false;
   const rows = new Map<string, Row>();
+  let paintedSort: AudienceState["sort"] | null = null;
 
   // Skeleton, built once.
   const message = h(doc, "div", { class: "qa-message" });
@@ -206,6 +213,13 @@ export function createAudienceView(
 
   app.append(head, paused, tools, main, form);
   mount.replaceChildren(message, app);
+  const motion = createReorderMotion({
+    doc,
+    list: () => list,
+    row: ".qa-item",
+    mark: ".qa-vote",
+    color: "--accent",
+  });
 
   // Events.
   const updateCounter = (): void => {
@@ -312,8 +326,8 @@ export function createAudienceView(
     const key = rowKey(q, voted);
     if (row.key === key) return;
     row.key = key;
-    row.text.textContent = q.text;
-    const tags: Node[] = [doc.createTextNode(q.name ?? t.anonymous)];
+    row.text.textContent = softBreaks(q.text);
+    const tags: Node[] = [doc.createTextNode(q.name === null ? t.anonymous : softBreaks(q.name))];
     const tag = (kind: string, label: string) =>
       h(doc, "span", { class: "qa-tag", "data-kind": kind }, label);
     if (q.mine) tags.push(tag("mine", t.mine));
@@ -322,6 +336,7 @@ export function createAudienceView(
     row.meta.replaceChildren(...tags);
     row.li.dataset.mine = String(q.mine);
     row.li.dataset.answered = String(q.answered);
+    row.li.dataset.votes = String(q.votes);
     row.count.textContent = String(q.votes);
     const votes = q.votes === 1 ? t.oneVote : fill(t.votes, q.votes);
     row.vote.setAttribute("aria-label", `${t.vote}, ${votes}`);
@@ -359,6 +374,16 @@ export function createAudienceView(
     }
   }
 
+  /** Draws the list of the latest state, with the reorder motion (instant when the sort was switched). */
+  function paintQuestions(): void {
+    const state = current;
+    if (!state || state.phase !== "ready") return;
+    motion.before(state.sort === paintedSort);
+    paintedSort = state.sort;
+    paintList(state);
+    empty.hidden = state.questions.length > 0;
+  }
+
   return (state, nextActions) => {
     actions = nextActions;
     current = state;
@@ -376,7 +401,8 @@ export function createAudienceView(
 
     const ready = state.phase === "ready";
     const heading = state.title.trim() || t.questions;
-    if (title.textContent !== heading) title.textContent = heading;
+    const drawn = softBreaks(heading);
+    if (title.textContent !== drawn) title.textContent = drawn;
     eyebrow.hidden = heading === t.questions;
     if (ready && doc.title !== heading) doc.title = heading;
 
@@ -395,8 +421,9 @@ export function createAudienceView(
     showNew.hidden = state.newCount === 0;
     if (state.newCount > 0) showNew.textContent = fill(t.newQuestions, state.newCount);
 
-    if (ready) paintList(state);
-    empty.hidden = !ready || state.questions.length > 0;
+    // A finger pressed on a vote button: the list waits for the release, so nothing moves under it.
+    if (!ready) empty.hidden = true;
+    else if (!motion.hold(paintQuestions)) paintQuestions();
 
     // The name typed last time comes back once; afterwards the field belongs to the person.
     if (!nameFilled && ready) {

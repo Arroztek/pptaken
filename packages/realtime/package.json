@@ -25,6 +25,14 @@
       "types": "./dist/qa-screen-view.d.ts",
       "default": "./dist/qa-screen-view.js"
     },
+    "./qa-motion": {
+      "types": "./dist/qa-motion.d.ts",
+      "default": "./dist/qa-motion.js"
+    },
+    "./qa-text": {
+      "types": "./dist/qa-text.d.ts",
+      "default": "./dist/qa-text.js"
+    },
     "./protocol": {
       "types": "./dist/protocol.d.ts",
       "default": "./dist/protocol.js"

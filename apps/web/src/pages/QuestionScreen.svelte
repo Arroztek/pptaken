@@ -8,6 +8,7 @@
   import { startScreen } from "@pptaken/realtime/qa-screen";
   import { qaLabels } from "@pptaken/realtime/qa-i18n";
   import { createScreenView } from "@pptaken/realtime/qa-screen-view";
+  import { softBreaks } from "@pptaken/realtime/qa-text";
   import { Button } from "@pptaken/ui";
   import { listQuestions, loadQr } from "../lib/questions";
   import { questionsIdOf } from "../lib/router";
@@ -71,7 +72,7 @@
 <div class="qa-room" data-testid="qa-room" data-showing={showing}>
   <div class="qa-room__idle" aria-hidden={showing}>
     <p class="qa-room__eyebrow">{labels.questions}</p>
-    {#if title}<h1 class="qa-room__title">{title}</h1>{:else}<h1 class="ppt-sr-only">{t("questions.pageTitle")}</h1>{/if}
+    {#if title}<h1 class="qa-room__title">{softBreaks(title)}</h1>{:else}<h1 class="ppt-sr-only">{t("questions.pageTitle")}</h1>{/if}
     {#if !showing}
       <p class="qa-room__text">{gone ? t("questions.screenNotOpen") : t("questions.screenIdleTitle")}</p>
     {/if}

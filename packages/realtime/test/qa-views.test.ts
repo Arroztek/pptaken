@@ -34,6 +34,8 @@ describe("audience page", () => {
       ]),
     ];
     expect(files).toContain("qa-audience-view.js");
+    expect(files).toContain("qa-text.js");
+    expect(files).toContain("qa-motion.js");
     const js = files.reduce((n, f) => n + gzipSync(readFileSync(join(dist, f))).length, 0);
     const css = gzipSync(AUDIENCE_CSS).length;
     expect(js + css).toBeLessThan(60 * 1024);
@@ -45,8 +47,25 @@ describe("audience page", () => {
     expect(AUDIENCE_CSS).toContain("prefers-reduced-motion");
   });
 
-  it("views never set markup", () => {
+  it("views draw audience text through softBreaks and keep long words inside their boxes", () => {
     for (const file of ["qa-audience-view.js", "qa-host-view.js", "qa-screen-view.js"]) {
+      const source = readFileSync(join(dist, file), "utf8");
+      expect(source, file).toMatch(/softBreaks\(q\.text\)/);
+      expect(source, file).toMatch(/softBreaks\(q\.name\)/);
+      expect(source, file).toContain("overflow-wrap:anywhere");
+      expect(source, file).toContain("hyphens:manual");
+    }
+    expect(AUDIENCE_CSS).toContain("grid-template-columns:minmax(0,1fr)");
+  });
+
+  it("views never set markup", () => {
+    for (const file of [
+      "qa-audience-view.js",
+      "qa-host-view.js",
+      "qa-screen-view.js",
+      "qa-motion.js",
+      "qa-text.js",
+    ]) {
       const source = readFileSync(join(dist, file), "utf8");
       expect(source, file).not.toMatch(/innerHTML|outerHTML|insertAdjacentHTML|document\.write/);
     }

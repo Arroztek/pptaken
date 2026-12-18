@@ -2,9 +2,11 @@
 <!--
   /questions: audience questions pages (ADR-027). The open ones (for a presentation, or on their own) with their
   count and what waits for review, each linking to its page; then "Open a questions page" with an optional title, for
-  talks given with another tool. Empty: what the feature does, in plain words.
+  talks given with another tool. Empty: what the feature does, in plain words. Titles are drawn through softBreaks,
+  so a very long word breaks with a hyphen instead of widening the list.
 -->
 <script lang="ts">
+  import { softBreaks } from "@pptaken/realtime/qa-text";
   import { Button, EmptyState, Icon, Loader, Notice } from "@pptaken/ui";
   import { onMount } from "svelte";
   import PageLayout from "../components/PageLayout.svelte";
@@ -84,9 +86,9 @@
           <li class="trash-item ppt-card" data-id={qa.id}>
             <div class="trash-item__text">
               <p class="trash-item__title">
-                <a class="qa-row-link" href="/questions/{encodeURIComponent(qa.id)}">{heading(qa)}</a>
+                <a class="qa-row-link" href="/questions/{encodeURIComponent(qa.id)}">{softBreaks(heading(qa))}</a>
               </p>
-              <p class="trash-item__meta">{meta(qa)}</p>
+              <p class="trash-item__meta">{softBreaks(meta(qa))}</p>
             </div>
             <div class="qa-row-tags">
               {#if qa.counts.held > 0}
