@@ -317,8 +317,15 @@ renders it itself: it frames a **cover document** (cover mode, `docs/spec/player
 `apps/server` serves the built web app. Routes handled by the web app (client-side): `/` (redirects to `/welcome`
 before setup, to the presentation list after), `/welcome` (setup wizard and "Connect your agent"), `/login`,
 `/decks`, `/decks/:id` (a presentation and its approval screen), `/tokens` ("Access & connections": agent tokens and connected applications), `/security` (password
-change) and `/connect/<id>` (OAuth consent,
+change), `/questions`, `/questions/:id` and `/questions/:id/screen` (audience questions) and `/connect/<id>` (OAuth consent,
 ADR-0018). Unknown non-API paths fall back to the web app's `index.html`.
+
+## Audience questions (ADR-027)
+
+Owner routes under `/api/v1/questions` (owner session + CSRF, never an API token), the public page `GET /q/:code` and
+the anonymous routes under `/api/v1/q/*` (a signed participant ticket in `Authorization: Participant <ticket>`, no
+cookies) are specified in [`questions.md`](questions.md), with the `/ws/q` socket. `PPTAKEN_QUESTIONS=off` turns them
+all off. The audience routes have their own rate limits and a 4 KB body limit.
 
 ## MCP endpoint
 

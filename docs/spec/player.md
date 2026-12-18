@@ -162,7 +162,7 @@ Keys are matched on `KeyboardEvent.key` (layout aware). Keys with Ctrl, Alt or M
 Shift+Space, Shift+R and `?` (which needs Shift on most layouts), as are keys typed in inputs, text areas, selects
 and `contenteditable` elements of the parent page.
 
-**Gated keys.** `o`, `s`, `p`, `?`, `r` and `k` change the mode, open windows or act on remotes. When they arrive from the iframe (a `key`
+**Gated keys.** `o`, `s`, `p`, `?`, `r`, `k` and `q` change the mode, open windows or act on remotes. When they arrive from the iframe (a `key`
 message), the shell acts only if `navigator.userActivation.isActive` is true in its own page: a real key press in
 the iframe propagates the user gesture to its ancestors, a message posted by a script does not. Without the API
 the shell fails closed (the keys then work only with focus on the parent page).
@@ -171,7 +171,9 @@ the shell fails closed (the keys then work only with focus on the parent page).
 `Escape` fade it out (no transition under `prefers-reduced-motion`). Nothing is shown otherwise: no persistent
 chrome. Texts come from `i18n.ts` (English, Spanish; option `locale`). The rows are `keyHelpRows(labels,
 presenter, remote)`; with a presenter window (`presenterUrl`) they also list its keys: `T` (clock), `Shift+R`
-(reset) and `Esc` (finish, on the last slide).
+(reset) and `Esc` (finish, on the last slide). On the owner's page (not with a public link or an offline copy) `Q` shows or
+hides the audience-questions join code over the slides ([ADR-027](../adr/0027-audience-questions.md)); it is listed in
+the help with `R` and `K`.
 
 ## URL state
 

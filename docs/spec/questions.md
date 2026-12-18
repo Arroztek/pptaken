@@ -58,3 +58,11 @@ First frame: `{ "v": 1, "type": "auth", "role": "audience" | "host" | "screen", 
 | `screen { show, code, joinUrl, question }` | screen, host |
 
 A client that sees a gap in `seq`, or a new `boot`, fetches a fresh snapshot.
+
+## Limits
+
+Per person (participant id): 3 questions and 30 votes a minute, 30 snapshot reads a minute. Per network address: 60
+questions, 1200 votes, 6000 snapshot reads and 300 joins or page loads a minute (a room shares one address), 400
+sockets. Per page: 120 questions and 3000 votes a minute, 500 questions in total, 20 open pages per instance. Wrong
+codes: 100 in 10 minutes per address and 600 for the instance, then `429` with `Retry-After`. Audience bodies are at
+most 4 KB. Audience routes never use the panel's 300 requests a minute limit.

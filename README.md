@@ -26,10 +26,13 @@ PPTaken does not try to be a slide designer. It is the stagehand behind the curt
 - Interactive decks (JavaScript) that only run after you allow them, plus fonts and libraries saved from the web.
 - Public links: a read-only link anyone can watch, and a presenter link for presenting from another computer, with
   expiry, freezing a version and one-click turn-off (no account needed to open them).
+- Audience questions: people scan a QR code, ask (with an optional name) and vote from their phones, live and with no
+  account; you moderate, show one on the big screen, and it all deletes itself. Guide:
+  [`docs/guides/audience-questions.md`](docs/guides/audience-questions.md).
 
 ## Coming next
 
-- Audience tools: anonymous Q&A with votes, and a Kahoot-style quiz (draft until the owner approves it).
+- Audience quiz, Kahoot-style (draft until the owner approves it).
 - Background service, auto-update and a tunnel helper for the `npx` version.
 
 A hosted cloud service is planned for people who do not want to self-host. The open-source core stays

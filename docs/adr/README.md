@@ -30,3 +30,4 @@ An **ADR** (*Architecture Decision Record*) is a short note that records **what 
 | 0024 | [Approval bound to a trust lineage (automatic interactive updates)](0024-approval-trust-lineage.md) | accepted |
 | 0025 | [npx distribution: one bundled npm package `pptaken`](0025-npx-distribution.md) | accepted |
 | 0026 | [Public links](0026-public-links.md) | accepted |
+| 0027 | [Audience questions](0027-audience-questions.md) | accepted |
