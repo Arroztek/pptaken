@@ -6,8 +6,8 @@ import type {
   SignInThrottle,
   TokenBucketLimiter,
 } from "@pptaken/auth-local";
-import type { Core, LiveSessions } from "@pptaken/core";
-import type { RealtimeHub } from "@pptaken/realtime";
+import type { Core, LiveSessions, Questions } from "@pptaken/core";
+import type { QaHub, RealtimeHub } from "@pptaken/realtime";
 import type { SqliteStorage } from "@pptaken/storage-sqlite";
 import type { ServerConfig } from "./config.js";
 import type { Logger } from "./logger.js";
@@ -48,7 +48,25 @@ export interface Services {
   live: LiveSessions;
   /** In-memory pub/sub of the live sessions (remote control). */
   hub: RealtimeHub;
+  /** Audience questions (ADR-027): core use cases, their fan-out and the participant-ticket subkey. */
+  qa: Questions;
+  qaHub: QaHub;
+  audienceKey: Buffer;
   limits: {
+    /** Audience questions: per participant is the real control; per IP fits a room; per page caps the worst case. */
+    qaPagesPerIp: TokenBucketLimiter;
+    qaJoinPerIp: TokenBucketLimiter;
+    qaReadPerParticipant: TokenBucketLimiter;
+    qaReadPerIp: TokenBucketLimiter;
+    qaAskPerParticipant: TokenBucketLimiter;
+    qaAskPerIp: TokenBucketLimiter;
+    qaAskPerSession: TokenBucketLimiter;
+    qaVotePerParticipant: TokenBucketLimiter;
+    qaVotePerIp: TokenBucketLimiter;
+    qaVotePerSession: TokenBucketLimiter;
+    /** Failed code lookups: 20 per 10 minutes per IP, 600 instance-wide. */
+    qaFailuresPerIp: TokenBucketLimiter;
+    qaFailures: TokenBucketLimiter;
     signIn: SignInThrottle;
     /** Every /api request per IP (DoS guard). */
     apiPerIp: TokenBucketLimiter;

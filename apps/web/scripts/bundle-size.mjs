@@ -50,6 +50,9 @@ const pages = {
   "/apps": [entry, page("Apps")],
   "/security": [entry, page("Security")],
   "/settings": [entry, page("Settings")],
+  "/questions": [entry, page("Questions")],
+  "/questions/:id": [entry, page("QuestionSession")],
+  "/questions/:id/screen": [entry, page("QuestionScreen")],
 };
 
 const kb = (n) => `${(n / 1024).toFixed(1)} KB`;

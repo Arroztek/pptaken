@@ -12,6 +12,9 @@ export type Page =
   | "apps"
   | "security"
   | "settings"
+  | "questions"
+  | "questionsSession"
+  | "questionsScreen"
   | "oauthConsent"
   | "notFound";
 
@@ -30,6 +33,8 @@ const SHELL_PAGES: readonly Page[] = [
   "apps",
   "security",
   "settings",
+  "questions",
+  "questionsSession",
   "notFound",
 ];
 
@@ -55,6 +60,7 @@ export const APP_PATHS = [
   "/tokens",
   "/security",
   "/settings",
+  "/questions",
 ] as const;
 
 /** Pages that need a session; `next` may only point at one of these (no open redirects). */
@@ -65,6 +71,7 @@ const PROTECTED: readonly string[] = [
   "/tokens",
   "/security",
   "/settings",
+  "/questions",
   "/welcome",
 ];
 
@@ -76,6 +83,7 @@ const SIGNED_IN_PAGES: Readonly<Record<string, Page>> = {
   "/tokens": "apps",
   "/security": "security",
   "/settings": "settings",
+  "/questions": "questions",
 };
 
 /**
@@ -92,6 +100,18 @@ export const DECK_PATH = /^\/decks\/[A-Za-z0-9_-]{1,64}$/;
 
 /** The one-click approval screen (the agents' `approve_url`, ADR-024): `/decks/<id>/approve`. */
 export const APPROVE_PATH = /^\/decks\/[A-Za-z0-9_-]{1,64}\/approve$/;
+
+/** One audience questions page (ADR-027): `/questions/<id>`, and `/questions/<id>/screen` for the projector. */
+export const QUESTIONS_PATH = /^\/questions\/[0-9A-Za-z]{1,64}$/;
+export const QUESTIONS_SCREEN_PATH = /^\/questions\/[0-9A-Za-z]{1,64}\/screen$/;
+
+/** The id of a questions page or its projector view, or null. */
+export function questionsIdOf(path: string): string | null {
+  const clean = normalizePath(path);
+  return QUESTIONS_PATH.test(clean) || QUESTIONS_SCREEN_PATH.test(clean)
+    ? (clean.split("/")[2] ?? null)
+    : null;
+}
 
 /** The deck id of a deck page or approval path, or null. */
 export function deckIdOf(path: string): string | null {
@@ -117,7 +137,9 @@ export function isAppPath(path: string): boolean {
     (APP_PATHS as readonly string[]).includes(clean) ||
     CONSENT_PATH.test(clean) ||
     DECK_PATH.test(clean) ||
-    APPROVE_PATH.test(clean)
+    APPROVE_PATH.test(clean) ||
+    QUESTIONS_PATH.test(clean) ||
+    QUESTIONS_SCREEN_PATH.test(clean)
   );
 }
 
@@ -127,7 +149,9 @@ export function safeNext(next: string | null | undefined): string {
   return PROTECTED.includes(next) ||
     CONSENT_PATH.test(next) ||
     DECK_PATH.test(next) ||
-    APPROVE_PATH.test(next)
+    APPROVE_PATH.test(next) ||
+    QUESTIONS_PATH.test(next) ||
+    QUESTIONS_SCREEN_PATH.test(next)
     ? next
     : "/decks";
 }
@@ -165,6 +189,8 @@ export function decide(rawPath: string, search: string, ctx: RouteContext): Deci
       if (APPROVE_PATH.test(path)) return guarded("approve");
       if (DECK_PATH.test(path)) return guarded("deck");
       if (CONSENT_PATH.test(path)) return guarded("oauthConsent");
+      if (QUESTIONS_PATH.test(path)) return guarded("questionsSession");
+      if (QUESTIONS_SCREEN_PATH.test(path)) return guarded("questionsScreen");
       return render("notFound");
     }
   }

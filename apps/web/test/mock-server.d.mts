@@ -130,6 +130,8 @@ export interface MockStateOptions {
   /** PPTAKEN_PUBLIC_LINKS (default "on") and the owner's Settings switch (default true). */
   publicLinksInstance?: "on" | "off";
   publicLinks?: boolean;
+  /** Audience questions pages (ADR-027) to open: the first for deck_001 with sample questions. */
+  questions?: number;
 }
 
 /** A public link as the mock stores it (the secret is what the URL carries). */
@@ -188,6 +190,31 @@ export interface MockState {
   publicLinks: boolean;
   /** The last restore asked to turn the links back on. */
   restoredLinks?: boolean;
+  /** Open audience questions pages (ADR-027). */
+  qaSessions: MockQaSession[];
+}
+
+/** An audience questions page as the mock stores it. */
+export interface MockQaSession {
+  id: string;
+  code: string;
+  deckId: string | null;
+  deckTitle: string | null;
+  title: string;
+  accepting: boolean;
+  review: boolean;
+  screen: { show: "none" | "code" | "question"; questionId: string | null };
+  createdAt: string;
+  version: number;
+  questions: {
+    id: string;
+    text: string;
+    name: string | null;
+    votes: number;
+    status: "visible" | "held" | "hidden";
+    answered: boolean;
+    createdAt: string;
+  }[];
 }
 
 export interface MockServer {
@@ -209,6 +236,12 @@ export function startMockServer(
   options?: MockStateOptions & { port?: number; dist?: string },
 ): Promise<MockServer>;
 export function vendoredSample(now?: number): unknown[];
+export function makeQaSession(
+  state: MockState,
+  input?: { deckId?: string; title?: string; samples?: number },
+  now?: number,
+): MockQaSession;
+export function seedQuestions(state: MockState, n: number): MockQaSession[];
 /** An agent edit of a deck's interactive code, through the mock's mirror of the trust-lineage rule. */
 export function agentEdit(
   state: MockState,

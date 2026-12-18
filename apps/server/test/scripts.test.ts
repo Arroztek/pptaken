@@ -287,6 +287,14 @@ describe("player page CSP", () => {
  * until it is reviewed and listed here. `ALL` entries are middleware or 404 catch-alls.
  */
 const REVIEWED_GET_ROUTES: Record<string, string> = {
+  "ALL /api/v1/questions": "session, CSRF and rate-limit middleware",
+  "ALL /api/v1/questions/*": "session, CSRF and rate-limit middleware",
+  "ALL /api/v1/q/*": "same-origin check and the audience 404",
+  "GET /api/v1/questions": "read: open question pages (owner)",
+  "GET /api/v1/questions/:id": "read: one page and its questions (owner)",
+  "GET /api/v1/questions/:id/export.csv": "read: CSV download (owner)",
+  "GET /api/v1/q/:sid": "read: audience snapshot (participant ticket)",
+  "GET /q/:code": "audience page: no state change",
   "ALL /*": "middleware: request id, security headers, Host check",
   "ALL /api/*": "middleware (body limit) and the 404 catch-all",
   "ALL /api/v1/*": "middleware: rate limit, CSRF on unsafe methods, JSON only; 404 catch-all",

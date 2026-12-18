@@ -22,6 +22,9 @@
     apps: () => import("./pages/Apps.svelte"),
     security: () => import("./pages/Security.svelte"),
     settings: () => import("./pages/Settings.svelte"),
+    questions: () => import("./pages/Questions.svelte"),
+    questionsSession: () => import("./pages/QuestionSession.svelte"),
+    questionsScreen: () => import("./pages/QuestionScreen.svelte"),
     oauthConsent: () => import("./pages/OAuthConsent.svelte"),
     notFound: () => import("./pages/NotFound.svelte"),
   };
@@ -36,6 +39,9 @@
     apps: "apps.title",
     security: "security.title",
     settings: "settings.pageTitle",
+    questions: "questions.pageTitle",
+    questionsSession: "questions.pageTitle",
+    questionsScreen: "questions.pageTitle",
     oauthConsent: "consent.pageTitle",
     notFound: "notFound.pageTitle",
   };

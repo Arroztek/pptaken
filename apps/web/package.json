@@ -14,6 +14,7 @@
     "test:browser": "pnpm run build && playwright test"
   },
   "dependencies": {
+    "@pptaken/realtime": "workspace:*",
     "@pptaken/ui": "workspace:*"
   },
   "devDependencies": {

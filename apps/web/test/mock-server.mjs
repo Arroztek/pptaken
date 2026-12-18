@@ -4,6 +4,7 @@
 //
 //   node test/mock-server.mjs            → http://127.0.0.1:4173, fresh instance (install code 7K2M-9QXD)
 //   MOCK_INSTALLED=1 MOCK_DECKS=14 MOCK_CONNECT_DELAY_MS=3000 MOCK_HTTPS=1 PORT=4173 node test/mock-server.mjs
+//   MOCK_QUESTIONS=2 opens audience questions pages (the first for deck_001, with sample questions).
 //   MOCK_APPS=3 adds connected applications; MOCK_OAUTH_REQUESTS=3 adds consent requests at
 //   /connect/req00000000000000000000000000000 (…1, …2: Claude, a loopback client, a website).
 //
@@ -474,7 +475,25 @@ export function createState(options = {}) {
     publicLinks: options.publicLinks ?? true,
     /** Trashed decks' links turned off by the trash, by deck id. */
     trashLinks: new Map(),
+    /** Open audience questions pages (ADR-027); see seedQuestions. */
+    qaSessions: [],
   };
+}
+
+/** Opens `n` sample questions pages: the first one for deck_001 (when it exists) with sample questions. */
+export function seedQuestions(state, n) {
+  for (let i = 0; i < n; i++) {
+    const deckId = i === 0 && state.decks[0] ? state.decks[0].id : undefined;
+    state.qaSessions.push(
+      makeQaSession(
+        state,
+        deckId
+          ? { deckId, samples: QA_SAMPLES.length }
+          : { title: `Town hall ${i + 1}`, samples: 2 },
+      ),
+    );
+  }
+  return state.qaSessions;
 }
 
 /** Sample public links: a view link, a presenter link frozen on a version, an expired one, then more views. */
@@ -1279,6 +1298,185 @@ async function handleApi(state, req, res, url) {
     }
   }
 
+  // Audience questions (ADR-027, docs/spec/questions.md): the owner's side. No live socket here; the panel polls.
+  if (path === "/questions" || path.startsWith("/questions/")) {
+    return handleQuestions(state, req, res, url, path, method);
+  }
+
+  return fail(res, 404, "NOT_FOUND", "No such route.");
+}
+
+const QA_ALPHABET = "23456789abcdefghjkmnpqrstuvwxyz";
+const QA_SAMPLES = [
+  { text: "How do you decide what goes into the first release?", name: "Ana", votes: 14 },
+  { text: "Will the slides be shared after the talk?", name: null, votes: 9 },
+  {
+    text: "What was the hardest part of moving the whole team to the new process, and would you do it again the same way?",
+    name: "Kenji",
+    votes: 6,
+  },
+  { text: "Is there a version for schools?", name: null, votes: 3, answered: true },
+  {
+    text: "Check my site https://example.org for a discount",
+    name: null,
+    votes: 0,
+    status: "held",
+  },
+  { text: "Can we see the numbers per region?", name: "Lucía", votes: 1 },
+  { text: "Off-topic question about lunch", name: null, votes: 0, status: "hidden" },
+];
+
+function qaCode() {
+  return Array.from({ length: 4 }, () => QA_ALPHABET[randomBytes(1)[0] % QA_ALPHABET.length]).join(
+    "",
+  );
+}
+
+function qaId() {
+  return `01JQA${randomBytes(10).toString("hex").toUpperCase().slice(0, 21)}`;
+}
+
+/** A questions page as the mock stores it: the presenter's view plus its questions. */
+export function makeQaSession(state, input = {}, now = Date.now()) {
+  const deck = input.deckId ? state.decks.find((d) => d.id === input.deckId) : null;
+  const n = input.samples ?? 0;
+  return {
+    id: qaId(),
+    code: qaCode(),
+    deckId: deck?.id ?? null,
+    deckTitle: deck?.title ?? null,
+    title: typeof input.title === "string" ? input.title.trim().slice(0, 80) : (deck?.title ?? ""),
+    accepting: true,
+    review: false,
+    screen: { show: "none", questionId: null },
+    createdAt: new Date(now - (n > 0 ? 25 * 60_000 : 0)).toISOString(),
+    version: 1,
+    questions: QA_SAMPLES.slice(0, n).map((s, i) => ({
+      id: `01JQQ${String(i + 1).padStart(21, "0")}`,
+      text: s.text,
+      name: s.name,
+      votes: s.votes,
+      status: s.status ?? "visible",
+      answered: s.answered === true,
+      createdAt: new Date(now - (n - i) * 3 * 60_000).toISOString(),
+    })),
+  };
+}
+
+function qaView(state, req, s) {
+  const { questions, version: _v, ...rest } = s;
+  return {
+    ...rest,
+    joinUrl: `${publicUrl(state, req)}/q/${s.code}`,
+    expiresAt: new Date(Date.parse(s.createdAt) + 12 * 3_600_000).toISOString(),
+    counts: {
+      questions: questions.filter((q) => q.status !== "hidden").length,
+      held: questions.filter((q) => q.status === "held").length,
+    },
+  };
+}
+
+async function handleQuestions(state, req, res, url, path, method) {
+  const list = state.qaSessions;
+  if (path === "/questions") {
+    if (method === "GET") {
+      const deck = url.searchParams.get("deck");
+      const found = deck === null ? list : list.filter((s) => s.deckId === deck);
+      return send(res, 200, { sessions: found.map((s) => qaView(state, req, s)) });
+    }
+    if (method === "POST") {
+      const body = (await readJson(req)) ?? {};
+      if (body.deckId !== undefined && !state.decks.some((d) => d.id === body.deckId)) {
+        return fail(res, 404, "NOT_FOUND", "Presentation not found");
+      }
+      const open = body.deckId ? list.find((s) => s.deckId === body.deckId) : undefined;
+      if (open) return send(res, 200, { qa: qaView(state, req, open) });
+      if (list.length >= 20) return fail(res, 400, "LIMIT_EXCEEDED", "Too many open pages");
+      const session = makeQaSession(state, body);
+      list.unshift(session);
+      return send(res, 201, { qa: qaView(state, req, session) });
+    }
+  }
+  const m = path.match(
+    /^\/questions\/([^/]+)(\/code|\/screen|\/ticket|\/export\.csv|\/items\/([^/]+))?$/,
+  );
+  const session = m ? list.find((s) => s.id === decodeURIComponent(m[1])) : undefined;
+  if (!m || !session) return fail(res, 404, "NOT_FOUND", "This questions page has ended");
+  const sub = m[2] ?? "";
+  const changed = () => {
+    session.version += 1;
+  };
+  if (sub === "" && method === "GET") {
+    return send(res, 200, {
+      qa: qaView(state, req, session),
+      version: session.version,
+      questions: session.questions,
+    });
+  }
+  if (sub === "" && method === "PATCH") {
+    const body = (await readJson(req)) ?? {};
+    if (typeof body.accepting === "boolean") session.accepting = body.accepting;
+    if (typeof body.review === "boolean") session.review = body.review;
+    if (typeof body.title === "string") session.title = body.title.trim().slice(0, 80);
+    changed();
+    return send(res, 200, { qa: qaView(state, req, session) });
+  }
+  if (sub === "" && method === "DELETE") {
+    state.qaSessions = list.filter((s) => s !== session);
+    return send(res, 204);
+  }
+  if (sub === "/code" && method === "POST") {
+    session.code = qaCode();
+    changed();
+    return send(res, 200, { qa: qaView(state, req, session) });
+  }
+  if (sub === "/screen" && method === "PUT") {
+    const body = (await readJson(req)) ?? {};
+    if (!["none", "code", "question"].includes(body.show)) {
+      return fail(res, 400, "VALIDATION_ERROR", "show: invalid");
+    }
+    const q = session.questions.find((x) => x.id === body.questionId && x.status === "visible");
+    if (body.show === "question" && !q)
+      return fail(res, 400, "VALIDATION_ERROR", "questionId: invalid");
+    session.screen = { show: body.show, questionId: body.show === "question" ? q.id : null };
+    changed();
+    return send(res, 200, { qa: qaView(state, req, session) });
+  }
+  if (sub === "/ticket" && method === "POST") {
+    return send(res, 200, { ticket: randomBytes(24).toString("base64url") });
+  }
+  if (sub === "/export.csv" && method === "GET") {
+    const cell = (v) => `"${String(v).replace(/"/g, '""')}"`;
+    const rows = [
+      ["text", "name", "votes", "status", "answered", "createdAt"],
+      ...session.questions.map((q) => [
+        q.text,
+        q.name ?? "",
+        q.votes,
+        q.status,
+        q.answered,
+        q.createdAt,
+      ]),
+    ];
+    res.writeHead(200, {
+      "Content-Type": "text/csv; charset=utf-8",
+      "Content-Disposition": 'attachment; filename="questions.csv"',
+      "Cache-Control": "no-store",
+    });
+    return res.end(rows.map((r) => r.map(cell).join(",")).join("\r\n"));
+  }
+  if (sub.startsWith("/items/") && method === "PATCH") {
+    const q = session.questions.find((x) => x.id === decodeURIComponent(m[3] ?? ""));
+    if (!q) return fail(res, 404, "NOT_FOUND", "Question not found");
+    const body = (await readJson(req)) ?? {};
+    if (body.status === "visible" || body.status === "hidden") q.status = body.status;
+    if (typeof body.answered === "boolean") q.answered = body.answered;
+    if (q.status !== "visible" && session.screen.questionId === q.id) {
+      session.screen = { show: "none", questionId: null };
+    }
+    changed();
+    return send(res, 200, { question: q });
+  }
   return fail(res, 404, "NOT_FOUND", "No such route.");
 }
 
@@ -1300,6 +1498,7 @@ async function serveFile(res, file, csp) {
  */
 export async function startMockServer(options = {}) {
   const state = createState(options);
+  if (options.questions) seedQuestions(state, options.questions);
   const dist = resolve(options.dist ?? join(here, "..", "dist"));
   const index = join(dist, "index.html");
   await stat(index).catch(() => {
@@ -1398,6 +1597,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     apps: Number(env.MOCK_APPS ?? 0),
     oauthRequests: Number(env.MOCK_OAUTH_REQUESTS ?? 0),
     connectDelayMs: Number(env.MOCK_CONNECT_DELAY_MS ?? 3000),
+    questions: Number(env.MOCK_QUESTIONS ?? 0),
   });
   console.log(`PPTaken mock ready at ${mock.url} · Install code: ${INSTALL_CODE}`);
   if (env.MOCK_INSTALLED === "1") console.log(`Owner password: ${OWNER_PASSWORD}`);

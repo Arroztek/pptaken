@@ -6,11 +6,13 @@ import {
   createTestIdGenerator,
   MemoryBlobStore,
   MemoryLiveSessionStore,
+  MemoryQaStore,
   MemoryUnitOfWork,
   runBlobStoreContract,
   runClockContract,
   runIdGeneratorContract,
   runLiveSessionContract,
+  runQaStoreContract,
   runStorageContract,
 } from "../src/index.js";
 
@@ -22,3 +24,5 @@ runIdGeneratorContract("ulid generator", (clock) =>
   createUlidGenerator((n) => webcrypto.getRandomValues(new Uint8Array(n)), clock),
 );
 runClockContract("system clock", () => systemClock);
+
+runQaStoreContract("memory", () => ({ store: new MemoryQaStore() }));

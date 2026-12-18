@@ -97,6 +97,7 @@ const KEY_SET: Readonly<Record<KeyCode, true>> = {
   KeyT: true,
   KeyR: true,
   KeyK: true,
+  KeyQ: true,
   ShiftKeyR: true,
   Escape: true,
   Question: true,

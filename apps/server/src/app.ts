@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Composition root: opens the data directory (secret key, SQLite, blobs), wires core + auth + MCP and builds the
 // Hono app with the cross-cutting controls (Host validation, security headers, body limits, rate limits, logs).
+
 import { randomBytes, randomUUID } from "node:crypto";
 import { chmodSync, existsSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
@@ -18,16 +19,18 @@ import { openFsBlobStore } from "@pptaken/blob-fs";
 import {
   createCore,
   createLiveSessions,
+  createQuestions,
   createUlidGenerator,
   type PptxConverter,
   systemClock,
   type VendorFetcher,
 } from "@pptaken/core";
-import { RealtimeHub } from "@pptaken/realtime";
+import { QaHub, RealtimeHub } from "@pptaken/realtime";
 import {
   createSqliteAuthStore,
   createSqliteLiveStore,
   createSqliteOAuthStore,
+  createSqliteQaStore,
   openSqliteStorage,
 } from "@pptaken/storage-sqlite";
 import { Hono } from "hono";
@@ -49,14 +52,17 @@ import {
 import { createLogger, type Logger, type LogSink } from "./logger.js";
 import { createPptxConverter } from "./pptx.js";
 import { guestPlayerPage } from "./presenter-unlock.js";
+import { sweepQuestions } from "./questions.js";
 import { createRealtime, type RealtimeServer } from "./realtime.js";
 import { apiRoutes } from "./routes-api.js";
+import { audienceRoutes, QA_MAX_BODY_BYTES } from "./routes-audience.js";
 import { contentRoutes, playerRoutes } from "./routes-content.js";
 import { exportRoutes } from "./routes-export.js";
 import { liveRoutes } from "./routes-live.js";
 import { mcpRoutes } from "./routes-mcp.js";
 import { isOAuthPopupPath, OAUTH_MAX_BODY_BYTES, oauthRoutes } from "./routes-oauth.js";
 import { presenterRoutes } from "./routes-present.js";
+import { questionRoutes } from "./routes-questions.js";
 import { remotePageRoutes } from "./routes-remote.js";
 import { shareRoutes } from "./routes-share.js";
 import { type CimdFetcherOverride, fetchClientMetadataDocument } from "./safe-fetch.js";
@@ -100,7 +106,10 @@ export interface CreateServerOptions {
  * and the path is capped at 200 characters.
  */
 export function loggablePath(path: string): string {
-  return path.replace(/^\/s\/[^/]*/i, "/s/<link>").slice(0, 200);
+  return path
+    .replace(/^\/s\/[^/]*/i, "/s/<link>")
+    .replace(/^\/q\/[^/]*/i, "/q/<code>")
+    .slice(0, 200);
 }
 
 /** Largest body of `POST /api/v1/decks/:id/script-errors` (20 bounded entries fit with room for JSON escapes). */
@@ -257,6 +266,8 @@ export async function createServer(
   }
 
   const minute = 60_000;
+  const bucket = (capacity: number, intervalMs = minute) =>
+    new TokenBucketLimiter({ capacity, refill: capacity, intervalMs, clock });
   const services: Services = {
     config,
     core,
@@ -278,7 +289,29 @@ export async function createServer(
       audit: storage.audit,
     }),
     hub: new RealtimeHub(),
+    qa: createQuestions({
+      store: createSqliteQaStore(storage),
+      clock,
+      ids,
+      random: (n) => new Uint8Array(randomBytes(n)),
+      audit: storage.audit,
+    }),
+    qaHub: new QaHub(),
+    audienceKey: deriveKey(secret.key, "audience-identity"),
     limits: {
+      qaPagesPerIp: bucket(300),
+      qaJoinPerIp: bucket(300),
+      qaReadPerParticipant: bucket(30),
+      // A full room of phones polling every 5 s because WebSockets are blocked.
+      qaReadPerIp: bucket(6000),
+      qaAskPerParticipant: bucket(3),
+      qaAskPerIp: bucket(60),
+      qaAskPerSession: bucket(120),
+      qaVotePerParticipant: bucket(30),
+      qaVotePerIp: bucket(1200),
+      qaVotePerSession: bucket(3000),
+      qaFailuresPerIp: bucket(100, 10 * minute),
+      qaFailures: bucket(600, 10 * minute),
       signIn: new SignInThrottle({ clock }),
       apiPerIp: new TokenBucketLimiter({ capacity: 300, refill: 300, intervalMs: minute, clock }),
       mcpAuthFailuresPerIp: new TokenBucketLimiter({
@@ -463,6 +496,8 @@ export async function createServer(
     "/api/v1/decks/:id/script-errors",
     bodyLimit({ maxSize: SCRIPT_ERRORS_MAX_BODY_BYTES, onError: tooLarge }),
   );
+  // Audience questions: anonymous writes are tiny.
+  app.use("/api/v1/q/*", bodyLimit({ maxSize: QA_MAX_BODY_BYTES, onError: tooLarge }));
   app.use("/api/*", bodyLimit({ maxSize: config.maxApiBodyBytes, onError: tooLarge }));
   app.use("/mcp", bodyLimit({ maxSize: config.maxMcpBodyBytes, onError: tooLarge }));
   app.use(
@@ -497,6 +532,8 @@ export async function createServer(
   app.route("/", presenterRoutes(services)); // before the API router's catch-all
   app.route("/", liveRoutes(services));
   app.route("/", remotePageRoutes(services));
+  app.route("/", questionRoutes(services)); // ADR-027, before the API router's catch-all
+  app.route("/", audienceRoutes(services));
   app.route("/api/v1", apiRoutes(services));
   app.all("/api/*", (c) => apiError(c, "NOT_FOUND", "No such API route"));
   app.route("/mcp", mcpRoutes(services));
@@ -562,6 +599,15 @@ export async function createServer(
       : null;
   cleanup?.unref();
 
+  // ADR-027: expired question pages are destroyed at start-up (downtime counts as inactivity) and every minute.
+  const sweep = () =>
+    sweepQuestions(services).catch((error: unknown) =>
+      logger.warn("questions clean-up failed", { error: String(error) }),
+    );
+  void sweep();
+  const sweeper = setInterval(() => void sweep(), minute);
+  sweeper.unref();
+
   const realtime = createRealtime(services);
   return {
     app,
@@ -573,6 +619,7 @@ export async function createServer(
     async close() {
       closing = true;
       if (cleanup !== null) clearInterval(cleanup);
+      clearInterval(sweeper);
       realtime.close();
       await storage.close();
     },

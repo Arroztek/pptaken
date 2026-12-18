@@ -26,12 +26,16 @@ import {
 import { type WebSocket, WebSocketServer } from "ws";
 import type { Services } from "./context.js";
 import { clientIpFrom, isAllowedHost, isSameOrigin, protoFrom } from "./http.js";
+import { onQuestionsConnection } from "./realtime-questions.js";
 import { deviceInfos, verifyScreenTicket } from "./routes-live.js";
 
 /** Sockets per client IP (security §7). */
 export const MAX_SOCKETS_PER_IP = 20;
 /** Sockets in total (a single-presenter instance needs a handful). */
 export const MAX_SOCKETS = 500;
+/** Audience questions (`/ws/q`, ADR-027): sized for a whole room behind one IP, apart from `/ws`. */
+export const MAX_QA_SOCKETS_PER_IP = 400;
+export const MAX_QA_SOCKETS = 1500;
 /** Invalid frames tolerated on one socket before it is closed (1008). */
 const MAX_INVALID = 20;
 /** No frame at all for this long (clients ping every 10 s): the socket is dead. */
@@ -69,6 +73,13 @@ export function createRealtime(s: Services, options: RealtimeOptions = {}): Real
     clientTracking: true,
   });
   const perIp = new Map<string, number>();
+  const qaPerIp = new Map<string, number>();
+  const qaWss = new WebSocketServer({
+    noServer: true,
+    maxPayload: MAX_FRAME_BYTES,
+    perMessageDeflate: false,
+    clientTracking: true,
+  });
   let closing = false;
   const contentHost =
     s.config.contentUrl === null ? null : new URL(s.config.contentUrl).host.toLowerCase();
@@ -86,29 +97,38 @@ export function createRealtime(s: Services, options: RealtimeOptions = {}): Real
       reject(socket, status, text);
     };
     if (closing) return deny(503, "Service Unavailable", "shutting down");
-    if (path !== "/ws") return deny(404, "Not Found", "path");
+    const questions = path === "/ws/q" && s.config.questions;
+    if (path !== "/ws" && !questions) return deny(404, "Not Found", "path");
     const host = (header("host") ?? "").toLowerCase();
     if (!isAllowedHost(host, s.config)) return deny(403, "Forbidden", "host");
     if (contentHost !== null && host === contentHost) return deny(404, "Not Found", "content host");
     const encrypted = (req.socket as { encrypted?: boolean }).encrypted === true;
     const own = `${protoFrom(header, encrypted, s.config)}://${host}`;
     if (!isSameOrigin(header("origin"), own, s.config)) return deny(403, "Forbidden", "origin");
-    const count = perIp.get(ip) ?? 0;
-    if (count >= MAX_SOCKETS_PER_IP || wss.clients.size >= MAX_SOCKETS) {
+    const counts = questions ? qaPerIp : perIp;
+    const server = questions ? qaWss : wss;
+    const count = counts.get(ip) ?? 0;
+    const full = questions
+      ? count >= MAX_QA_SOCKETS_PER_IP || qaWss.clients.size >= MAX_QA_SOCKETS
+      : count >= MAX_SOCKETS_PER_IP || wss.clients.size >= MAX_SOCKETS;
+    if (full) {
       return deny(429, "Too Many Requests", "connection cap");
     }
-    perIp.set(ip, count + 1);
+    counts.set(ip, count + 1);
     let counted = true;
     const release = (): void => {
       if (!counted) return;
       counted = false;
-      const n = (perIp.get(ip) ?? 1) - 1;
-      if (n <= 0) perIp.delete(ip);
-      else perIp.set(ip, n);
+      const n = (counts.get(ip) ?? 1) - 1;
+      if (n <= 0) counts.delete(ip);
+      else counts.set(ip, n);
     };
     socket.once("close", release);
     try {
-      wss.handleUpgrade(req, socket, head, (ws) => onConnection(ws, ip, release));
+      server.handleUpgrade(req, socket, head, (ws) => {
+        if (questions) onQuestionsConnection(s, ws, release, own);
+        else onConnection(ws, ip, release);
+      });
     } catch {
       release();
       socket.destroy();
@@ -293,7 +313,8 @@ export function createRealtime(s: Services, options: RealtimeOptions = {}): Real
     close() {
       closing = true;
       s.hub.closeAll(CLOSE.goingAway, "going away");
-      for (const ws of wss.clients) {
+      s.qaHub.close(CLOSE.goingAway, "going away");
+      for (const ws of [...wss.clients, ...qaWss.clients]) {
         try {
           ws.close(CLOSE.goingAway, "going away");
         } catch {
@@ -301,9 +322,10 @@ export function createRealtime(s: Services, options: RealtimeOptions = {}): Real
         }
       }
       setTimeout(() => {
-        for (const ws of wss.clients) ws.terminate();
+        for (const ws of [...wss.clients, ...qaWss.clients]) ws.terminate();
       }, 1000).unref();
       wss.close();
+      qaWss.close();
     },
     get sockets() {
       return wss.clients.size;

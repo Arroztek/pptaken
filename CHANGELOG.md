@@ -15,6 +15,12 @@ changes; they are always listed under "Changed" or "Removed". See [`docs/releasi
 
 ### Added
 
+- Audience questions (ADR-027, `docs/spec/questions.md`). The presenter opens a questions page, for a presentation
+  or on its own (**Tools › Questions**); people scan a QR code or open `/q/<code>` and ask and vote with no account,
+  with an optional name, live on every screen. The presenter moderates (hide, mark answered, show on screen, review
+  before publishing) from the panel or the presenter window, and **Q** in the player shows the join code. Ending the
+  page deletes every question and vote; so do two hours without activity.
+- `PPTAKEN_QUESTIONS=on|off` (default `on`) and migration `0009_questions`.
 - Public links (ADR-026, `docs/guides/sharing.md`). **Share** on a presentation's page makes a link that opens
   without an account: "Anyone with the link can watch" (the simple version, no notes, no printing or download) or
   "For the person who will present" (the presenter window with notes; interactive parts after the presenter

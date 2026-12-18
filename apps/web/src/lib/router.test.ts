@@ -199,11 +199,12 @@ describe("one-click approval screen (/decks/:id/approve)", () => {
     expect(labels).toEqual([
       "nav.decks",
       "nav.connect",
+      "nav.questions",
       "nav.apps",
       "nav.security",
       "nav.settings",
     ]);
-    const apps = NAV_GROUPS[1]?.items[0];
+    const apps = NAV_GROUPS[2]?.items[0];
     if (!apps) throw new Error("no apps item");
     expect(isActive(apps, "/tokens")).toBe(true);
   });

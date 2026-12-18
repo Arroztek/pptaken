@@ -8,7 +8,7 @@
   Error text is untrusted: text interpolation only, never {@html}.
 -->
 <script lang="ts">
-  import { Button, Dialog, EmptyState, Loader, Notice, toast } from "@pptaken/ui";
+  import { Button, Dialog, EmptyState, Icon, Loader, Notice, toast } from "@pptaken/ui";
   import { tick } from "svelte";
   import ActionMenu from "../components/ActionMenu.svelte";
   import CopyButton from "../components/CopyButton.svelte";
@@ -26,6 +26,7 @@
     type VendoredResource,
   } from "../lib/api";
   import { codeChanges, deckStatus } from "../lib/deck-status";
+  import { listQuestions, openQuestions, type QaSessionView } from "../lib/questions";
   import { errorMessage } from "../lib/errors";
   import { describeWhen, formatBytes, shortDigest } from "../lib/format";
   import { deckIdOf } from "../lib/router";
@@ -59,6 +60,10 @@
   // ADR-026: the Share panel (a dialog, not a page) and how many links are active right now.
   let shareOpen = $state(false);
   let sharedLinks = $state(0);
+  // ADR-027: this presentation's open questions page, if any (null: none; the line is hidden until known).
+  let qaSession = $state<QaSessionView | null>(null);
+  let qaKnown = $state(false);
+  let qaBusy = $state(false);
 
   async function load(deckId: string, quiet = false) {
     if (!quiet) loading = true;
@@ -77,6 +82,31 @@
       else loadError = errorMessage(e, t);
     } finally {
       loading = false;
+    }
+  }
+
+  /** The questions line is extra: if the list cannot load (or questions are off), it is simply not shown. */
+  async function loadQuestions(deckId: string) {
+    try {
+      const open = await listQuestions(deckId);
+      if (deckId !== id) return;
+      qaSession = open[0] ?? null;
+      qaKnown = true;
+    } catch {
+      qaKnown = false;
+    }
+  }
+
+  async function startQuestions() {
+    qaBusy = true;
+    actionError = "";
+    try {
+      const qa = await openQuestions({ deckId: id });
+      navigate(`/questions/${encodeURIComponent(qa.id)}`);
+    } catch {
+      actionError = t("questions.createError");
+    } finally {
+      qaBusy = false;
     }
   }
 
@@ -105,6 +135,9 @@
     showChanges = false;
     actionError = "";
     shareOpen = false;
+    qaSession = null;
+    qaKnown = false;
+    void loadQuestions(deckId);
     void load(deckId).then(async () => {
       // The list's "Shared" chip points at #share: open the Share panel.
       if (location.hash === "#share" && deck !== null) shareOpen = true;
@@ -343,6 +376,26 @@
         </div>
       {/if}
     </section>
+
+    {#if qaKnown}
+      {@const n = qaSession?.counts.questions ?? 0}
+      <section class="qa-deck-line ppt-card" aria-labelledby="qa-deck-title" data-testid="deck-questions" data-open={qaSession !== null}>
+        <span class="qa-deck-line__icon" aria-hidden="true"><Icon name="chats" size={20} /></span>
+        <div class="qa-deck-line__text">
+          <h2 class="qa-deck-line__title" id="qa-deck-title">{t("questions.deckLabel")}</h2>
+          <p class="qa-deck-line__meta">
+            {qaSession
+              ? t("questions.deckOpen", { count: n === 1 ? t("questions.countOne") : t("questions.count", { n }) })
+              : t("questions.deckClosed")}
+          </p>
+        </div>
+        {#if qaSession}
+          <Button size="sm" variant="secondary" iconEnd="arrow-right" href="/questions/{encodeURIComponent(qaSession.id)}">{t("questions.deckGo")}</Button>
+        {:else}
+          <Button size="sm" variant="secondary" icon="chats" loading={qaBusy} onclick={startQuestions}>{t("questions.deckStart")}</Button>
+        {/if}
+      </section>
+    {/if}
 
     {#if showChanges && changes.length > 0 && r.previous}
       <PageSection id="changes" title={t("deck.changesTitle")} description={t("deck.changesText")}>

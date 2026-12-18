@@ -20,13 +20,14 @@ export type KeyAction =
   | "clockReset"
   | "remote"
   | "kick"
+  | "questions"
   | "close"
   | "help";
 
 /**
  * What each key does in present mode. HID clickers send PageDown/PageUp, and `b` or `.` for a black screen.
  * `clock` and `clockReset` act in the presenter view only; `remote` (the phone pairing panel) and `kick`
- * (disconnect every remote) are handled by the page through `onKey` (remote control, F4); the overview remaps
+ * (disconnect every remote) and `questions` (ADR-027, the join code) are handled by the page through `onKey` (remote control, F4); the overview remaps
  * arrows, Enter and Escape.
  */
 export const KEY_ACTIONS: Readonly<Record<KeyCode, KeyAction>> = {
@@ -52,6 +53,7 @@ export const KEY_ACTIONS: Readonly<Record<KeyCode, KeyAction>> = {
   ShiftKeyR: "clockReset",
   KeyR: "remote",
   KeyK: "kick",
+  KeyQ: "questions",
   Escape: "close",
   Question: "help",
 };

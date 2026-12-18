@@ -4,7 +4,7 @@
 // modules under `/_rt/` (the @pptaken/realtime ES modules, the phone stylesheet and the pinned QR encoder).
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { BROWSER_FILES, PHONE_CSS } from "@pptaken/realtime";
+import { AUDIENCE_CSS, BROWSER_FILES, PHONE_CSS } from "@pptaken/realtime";
 import { Hono } from "hono";
 import type { AppEnv, Services } from "./context.js";
 import { playerPagePolicy } from "./routes-content.js";
@@ -26,6 +26,19 @@ import { setNotesHtml } from "/_player/presenter.js";
 const locale = pickRemoteLocale(navigator.languages);
 document.documentElement.lang = locale;
 startPhone({ root: document.getElementById("app"), locale, deps: { createPlayer, next, setNotesHtml, pace } });
+`;
+
+/** The audience page script (`/q/<code>`, ADR-027). */
+export const AUDIENCE_PAGE_SCRIPT = `// PPTaken audience questions.
+import { startAudience } from "./qa-audience.js";
+import { createAudienceView } from "./qa-audience-view.js";
+import { qaLabels } from "./qa-i18n.js";
+const locale = /^es/i.test(navigator.language || "") ? "es" : "en";
+document.documentElement.lang = locale;
+const root = document.getElementById("app");
+let storage;
+try { storage = localStorage; } catch { storage = undefined; }
+startAudience({ code: root.dataset.code, storage, render: createAudienceView({ doc: document, mount: root, labels: qaLabels(locale) }) });
 `;
 
 function phonePage(): string {
@@ -63,6 +76,10 @@ export function remotePageRoutes(s: Services): Hono<AppEnv> {
     if (file === "phone-page.js") return c.body(PHONE_PAGE_SCRIPT, 200, js);
     if (file === "phone.css") {
       return c.body(PHONE_CSS, 200, { ...headers, "Content-Type": "text/css; charset=utf-8" });
+    }
+    if (file === "audience-page.js") return c.body(AUDIENCE_PAGE_SCRIPT, 200, js);
+    if (file === "audience.css") {
+      return c.body(AUDIENCE_CSS, 200, { ...headers, "Content-Type": "text/css; charset=utf-8" });
     }
     if (file === "qr.js") {
       qrSource ??= readFileSync(QR_FILE, "utf8");

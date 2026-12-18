@@ -100,6 +100,8 @@ export class SqliteStorage implements UnitOfWork {
       raw.pragma("journal_mode = WAL");
       raw.pragma("synchronous = NORMAL");
       raw.pragma("foreign_keys = ON");
+      // Deleted rows are overwritten: ending an audience-questions page really removes its text (ADR-027).
+      raw.pragma("secure_delete = ON");
       const migration = migrate(raw, options.migrations ?? loadMigrations(), {
         ...(options.backupDir === undefined ? {} : { backupDir: options.backupDir }),
       });

@@ -96,6 +96,8 @@ Done when:
 
 ### F6 · Audience → **0.5** (questions) and **0.6** (quiz)
 
+> Anonymous questions are built: [ADR-027](../adr/0027-audience-questions.md) and [the spec](../spec/questions.md). The quiz is pending.
+
 Deliverables: `audience-kit` (contract, ephemeral identity, limits), audience page, `module-qa`, `module-quiz` with draft→approval flow, projector views, results export.
 
 Done when:

@@ -9,6 +9,22 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
+    "./qa-host": {
+      "types": "./dist/qa-host.d.ts",
+      "default": "./dist/qa-host.js"
+    },
+    "./qa-screen": {
+      "types": "./dist/qa-screen.d.ts",
+      "default": "./dist/qa-screen.js"
+    },
+    "./qa-i18n": {
+      "types": "./dist/qa-i18n.d.ts",
+      "default": "./dist/qa-i18n.js"
+    },
+    "./qa-screen-view": {
+      "types": "./dist/qa-screen-view.d.ts",
+      "default": "./dist/qa-screen-view.js"
+    },
     "./protocol": {
       "types": "./dist/protocol.d.ts",
       "default": "./dist/protocol.js"

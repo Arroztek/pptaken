@@ -132,11 +132,12 @@ export async function freePort(): Promise<number> {
 export async function listen(
   server: PPTakenServer,
   port = 0,
-): Promise<{ base: string; close: () => Promise<void> }> {
+): Promise<{ base: string; node: unknown; close: () => Promise<void> }> {
   return new Promise((resolve) => {
     const s = serve({ fetch: server.fetch, port, hostname: "127.0.0.1" }, (info: AddressInfo) => {
       resolve({
         base: `http://127.0.0.1:${info.port}`,
+        node: s,
         close: () =>
           new Promise<void>((done) => {
             (s as unknown as { closeAllConnections?: () => void }).closeAllConnections?.();

@@ -222,7 +222,7 @@ const CHROME = "#8B8FA0";
 const CHROME_BG = "rgba(0,0,0,.86)";
 const MONO = "'JetBrains Mono',ui-monospace,monospace";
 /** Keys that change the mode or open windows: from the iframe they need a real user gesture (see `activated`). */
-const GATED = new Set<KeyCode>(["KeyO", "KeyS", "KeyP", "Question", "KeyR", "KeyK"]);
+const GATED = new Set<KeyCode>(["KeyO", "KeyS", "KeyP", "Question", "KeyR", "KeyK", "KeyQ"]);
 /**
  * Script mode: the only keys accepted from the frame (navigation, black screen, Escape). Everything that opens
  * windows, changes the mode, prints, toggles full screen, or answers a remote-control prompt (`Enter`, `R`, `K`)
@@ -295,7 +295,7 @@ export function keyHelpRows(
       ["Shift+R", t.helpClockReset],
       ["Esc", t.helpFinish],
     );
-  if (remote) rows.push(["R", t.helpRemote], ["K", t.helpKick]);
+  if (remote) rows.push(["R", t.helpRemote], ["K", t.helpKick], ["Q", t.helpQuestions]);
   if (unlock) rows.push(["U", t.helpUnlock]);
   if (print) rows.push(["P", t.helpPrint]);
   rows.push(["?", t.helpHelp], ["Esc", t.helpClose]);

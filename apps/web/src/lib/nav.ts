@@ -34,6 +34,11 @@ export const NAV_GROUPS: readonly NavGroup[] = [
     ],
   },
   {
+    id: "tools",
+    label: "nav.groupTools",
+    items: [{ href: "/questions", label: "nav.questions", icon: "chats" }],
+  },
+  {
     id: "account",
     label: "nav.groupAccount",
     items: [
@@ -50,6 +55,6 @@ export function isActive(item: NavItem, path: string): boolean {
   return (
     clean === item.href ||
     (item.also ?? []).includes(clean) ||
-    (item.href === "/decks" && clean.startsWith("/decks/"))
+    ((item.href === "/decks" || item.href === "/questions") && clean.startsWith(`${item.href}/`))
   );
 }

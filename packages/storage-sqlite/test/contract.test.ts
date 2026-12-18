@@ -10,11 +10,17 @@ import {
   ownerPrincipal,
   pngBytes,
   runLiveSessionContract,
+  runQaStoreContract,
   runStorageContract,
 } from "@pptaken/testing";
 import { sql } from "kysely";
 import { afterAll, afterEach, describe, expect, it } from "vitest";
-import { createSqliteLiveStore, openSqliteStorage, type SqliteStorage } from "../src/index.js";
+import {
+  createSqliteLiveStore,
+  createSqliteQaStore,
+  openSqliteStorage,
+  type SqliteStorage,
+} from "../src/index.js";
 import { tempDir } from "./helpers.js";
 
 runStorageContract("sqlite :memory:", () => {
@@ -44,6 +50,23 @@ runLiveSessionContract("sqlite file (WAL)", () => {
   const storage = openSqliteStorage({ filename: join(tmp.dir, "pptaken.db") });
   return {
     store: createSqliteLiveStore(storage),
+    cleanup: async () => {
+      await storage.close();
+      tmp.remove();
+    },
+  };
+});
+
+runQaStoreContract("sqlite :memory:", () => {
+  const storage = openSqliteStorage({ filename: ":memory:" });
+  return { store: createSqliteQaStore(storage), cleanup: () => storage.close() };
+});
+
+runQaStoreContract("sqlite file (WAL)", () => {
+  const tmp = tempDir();
+  const storage = openSqliteStorage({ filename: join(tmp.dir, "pptaken.db") });
+  return {
+    store: createSqliteQaStore(storage),
     cleanup: async () => {
       await storage.close();
       tmp.remove();

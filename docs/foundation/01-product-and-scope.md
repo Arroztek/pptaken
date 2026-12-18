@@ -76,6 +76,7 @@ Key concept for the founder: **owner and agent are the same "legal person" but n
 - H13. *As an owner, I want to review the quiz before the audience sees it.* ✔ A quiz created by the agent stays as `draft` and cannot be launched until a human with a session approves it.
 - H14. *As an attendee, I want to take part without installing anything or registering.* ✔ Scan QR → (nickname for the quiz) → participate; the page weighs < 60 KB compressed.
 - H15. *As a presenter, I want offensive questions not to reach the projector.* ✔ The projector only shows questions when the presenter opens the view; they can hide/delete; there are rate limits and a basic filter.
+  (As built, see [ADR-027](../adr/0027-audience-questions.md) and [the spec](../spec/questions.md): no word filter in v1; links are held and review before publishing is optional.)
 
 ## 5. v1 scope: validated and adjusted
 

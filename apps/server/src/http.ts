@@ -12,6 +12,8 @@ export type ApiErrorCode =
   | "SETUP_REQUIRED"
   | "ALREADY_SETUP"
   | "RATE_LIMITED"
+  | "PAUSED"
+  | "LIMIT_EXCEEDED"
   | "INTERNAL";
 
 const STATUS: Record<ApiErrorCode, 400 | 401 | 403 | 404 | 409 | 429 | 500> = {
@@ -22,6 +24,8 @@ const STATUS: Record<ApiErrorCode, 400 | 401 | 403 | 404 | 409 | 429 | 500> = {
   SETUP_REQUIRED: 409,
   ALREADY_SETUP: 409,
   RATE_LIMITED: 429,
+  PAUSED: 409,
+  LIMIT_EXCEEDED: 409,
   INTERNAL: 500,
 };
 

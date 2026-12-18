@@ -29,6 +29,7 @@ export type KeyCode =
   | "KeyT"
   | "KeyR"
   | "KeyK"
+  | "KeyQ"
   | "ShiftKeyR"
   | "Escape"
   | "Question";
@@ -84,4 +85,5 @@ const LETTERS = new Map<string, KeyCode>([
   ["t", "KeyT"],
   ["r", "KeyR"],
   ["k", "KeyK"],
+  ["q", "KeyQ"],
 ]);

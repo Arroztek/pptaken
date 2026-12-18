@@ -48,6 +48,8 @@ export interface ServerConfig {
    * references once and stores them; `off` refuses writes that reference external resources.
    */
   vendorFetch: boolean;
+  /** Audience questions (ADR-027, PPTAKEN_QUESTIONS): on by default. */
+  questions: boolean;
   /** PPTAKEN_VENDOR_ALLOW_HOSTS: when non-empty, only these hosts (and subdomains) are fetched. */
   vendorAllowHosts: string[];
   /** PPTAKEN_VENDOR_DENY_HOSTS: these hosts (and subdomains) are never fetched. */
@@ -220,6 +222,10 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
   if (publicLinks !== "on" && publicLinks !== "off") {
     throw new ConfigError('PPTAKEN_PUBLIC_LINKS must be "on" (default) or "off"');
   }
+  const questions = (env.PPTAKEN_QUESTIONS || "on").toLowerCase();
+  if (questions !== "on" && questions !== "off") {
+    throw new ConfigError('PPTAKEN_QUESTIONS must be "on" (default) or "off"');
+  }
   const hostList = (name: string): string[] => {
     const list = (env[name] ?? "")
       .split(",")
@@ -234,6 +240,7 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
   return {
     version: packageVersion(),
     vendorFetch: vendor === "on",
+    questions: questions === "on",
     vendorAllowHosts: hostList("PPTAKEN_VENDOR_ALLOW_HOSTS"),
     vendorDenyHosts: hostList("PPTAKEN_VENDOR_DENY_HOSTS"),
     publicUrl,

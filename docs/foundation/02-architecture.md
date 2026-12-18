@@ -387,6 +387,8 @@ Why a pure reducer: it is tested with plain data, a session can be replayed from
 
 ### 8.2 Anonymous questions (`module-qa`)
 
+> **As built (0.2):** [ADR-027](../adr/0027-audience-questions.md) and [the spec](../spec/questions.md) replace this section where they differ: no module package, `/q/<code>`, `/ws/q`, and no word-list filter in v1 (links are held, and the presenter can review before publishing).
+
 - Submit a question (≤ 280 characters), vote (+1, one vote per participant and question, can be withdrawn).
 - The audience sees the list on their phone sorted by votes or recency. **The projector only shows questions when the presenter opens the view**, and only the ones they highlight.
 - Minimal moderation: hide, delete, mark as answered, pause submissions. Optional "review before publishing" mode.

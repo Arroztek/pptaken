@@ -172,6 +172,18 @@ export const CONFIG_VARS: readonly ConfigVar[] = [
     description: "Path of a file that holds the instance secret (for example a Docker secret).",
   },
   {
+    name: "PPTAKEN_QUESTIONS",
+    type: "enum",
+    default: "on",
+    allowed: ["on", "off"],
+    required: false,
+    example: "on",
+    since: "0.2.0",
+    group: "interactive",
+    description:
+      "on: the presenter can open an anonymous questions page for the audience. off: no questions pages, and /q/ addresses answer not found.",
+  },
+  {
     name: "PPTAKEN_VENDOR_FETCH",
     type: "enum",
     default: "on",

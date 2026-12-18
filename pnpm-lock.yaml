@@ -96,6 +96,9 @@ importers:
 
   apps/web:
     dependencies:
+      '@pptaken/realtime':
+        specifier: workspace:*
+        version: link:../../packages/realtime
       '@pptaken/ui':
         specifier: workspace:*
         version: link:../../packages/ui

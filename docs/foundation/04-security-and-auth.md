@@ -181,6 +181,8 @@ Behind a reverse proxy, the real IP is taken from `X-Forwarded-For` **only** if 
 
 **Audience privacy**: no accounts, no third-party cookies, no external resources; the participant identifier is random and per session; IPs are used in memory for limits and are not stored with questions or answers; a session's data can be deleted from the panel and expires (by default 90 days).
 
+For audience questions, [ADR-027](../adr/0027-audience-questions.md) and [the spec](../spec/questions.md) set the limits and retention: they are deleted when the presenter ends them, after 2 hours without activity, or 12 hours after creation.
+
 ## 8. Secrets and container hardening
 
 **Secrets**

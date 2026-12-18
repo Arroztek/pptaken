@@ -49,6 +49,22 @@ export {
   type ToRemote,
   type ToScreen,
 } from "./protocol.js";
+export { AUDIENCE_CSS } from "./qa-audience-view.js";
+export { QA_MAX_BUFFERED, QA_VOTES_FLUSH_MS, QaHub, type QaMember, type QaSink } from "./qa-hub.js";
+export { QA_LABELS, type QaLabels, type QaLocale, qaLabels } from "./qa-i18n.js";
+export {
+  decodeQaFrame,
+  parseQaClientFrame,
+  parseQaServerFrame,
+  QA_MAX_SERVER_FRAME,
+  QA_ROLES,
+  type QaAudienceQuestion,
+  type QaClientFrame,
+  type QaHostQuestion,
+  type QaRole,
+  type QaScreenState,
+  type QaServerFrame,
+} from "./qa-protocol.js";
 export {
   type Connection,
   type DeviceInfo,
@@ -70,5 +86,14 @@ export const BROWSER_FILES = [
   "panel.js",
   "phone.js",
   "protocol.js",
+  "qa-audience.js",
+  "qa-audience-view.js",
+  "qa-host.js",
+  "qa-host-view.js",
+  "qa-i18n.js",
+  "qa-protocol.js",
+  "qa-screen.js",
+  "qa-screen-view.js",
+  "qa-sort.js",
   "screen.js",
 ] as const;

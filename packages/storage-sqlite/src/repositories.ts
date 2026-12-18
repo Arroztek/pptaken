@@ -276,7 +276,48 @@ export interface ShareLinkTable {
 }
 
 /** Typed view of the database for Kysely. */
+export interface QaSessionTable {
+  workspace_id: string;
+  id: string;
+  code: string;
+  deck_id: string | null;
+  title: string;
+  accepting: number;
+  review: number;
+  screen: string;
+  screen_question: string | null;
+  created_at: number;
+  last_activity_at: number;
+  idle_ms: number;
+  hard_expires_at: number;
+  version: number;
+}
+
+export interface QaQuestionTable {
+  workspace_id: string;
+  id: string;
+  session_id: string;
+  author: string;
+  name: string | null;
+  text: string;
+  text_key: string;
+  status: string;
+  answered_at: number | null;
+  votes: number;
+  created_at: number;
+}
+
+export interface QaVoteTable {
+  workspace_id: string;
+  question_id: string;
+  participant: string;
+  created_at: number;
+}
+
 export interface Database {
+  qa_session: QaSessionTable;
+  qa_question: QaQuestionTable;
+  qa_vote: QaVoteTable;
   share_link: ShareLinkTable;
   deck_scripts_approval: DeckScriptsApprovalTable;
   deck_script_error: DeckScriptErrorTable;

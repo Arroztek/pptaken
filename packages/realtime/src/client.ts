@@ -14,6 +14,7 @@
 
 import { BACKOFF_MAX_MS, backoffDelay, PING_INTERVAL_MS, PING_MISSES } from "./limits.js";
 import { CLOSE, type ClientFrame, decodeFrame, encodeFrame, type Role } from "./protocol.js";
+import type { QaRole } from "./qa-protocol.js";
 
 export type SocketStatus =
   /** Connecting or waiting to reconnect. */
@@ -40,11 +41,13 @@ export interface SocketLike {
 export interface SocketClientOptions<F> {
   /** Absolute `ws:`/`wss:` URL of `/ws`. */
   url: string;
-  role: Role;
+  role: Role | QaRole;
   /** Returns the credential for the next attempt, or `null` to stop (no credential any more). May reject. */
   credential(): Promise<string | null>;
   /** Validator of incoming frames for this role (`parseToRemote` / `parseToScreen`). */
   parse(data: unknown): F | null;
+  /** Turns a raw message into data (default: the 1 KB decoder of `/ws`). */
+  decode?(data: unknown): unknown;
   onFrame(frame: F): void;
   onStatus?(status: SocketStatus, reason?: TerminalReason): void;
   /** Close codes after which the client stops. Default: revoked, replaced, ended (+ unauthorized for remotes). */
@@ -219,14 +222,14 @@ export function createSocketClient<F extends { type: string }>(
     missed = 0;
     socket.onopen = () => {
       try {
-        socket.send(encodeFrame({ v: 1, type: "auth", role: options.role, credential }));
+        socket.send(JSON.stringify({ v: 1, type: "auth", role: options.role, credential }));
       } catch {
         // onclose follows
       }
     };
     socket.onmessage = (ev) => {
       if (ws !== socket) return;
-      const frame = options.parse(decodeFrame(ev.data));
+      const frame = options.parse((options.decode ?? decodeFrame)(ev.data));
       if (!frame) return;
       if (frame.type === "pong") {
         missed = 0;

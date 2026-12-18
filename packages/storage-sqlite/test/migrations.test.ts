@@ -74,6 +74,9 @@ describe("migrations", () => {
         "oauth_tokens",
         "revision",
         "schema_migrations",
+        "qa_question",
+        "qa_session",
+        "qa_vote",
         "share_link",
       ].sort(),
     );

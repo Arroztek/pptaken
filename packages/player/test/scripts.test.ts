@@ -291,6 +291,7 @@ describe("shell key policy in script mode", () => {
         "KeyK",
         "KeyO",
         "KeyP",
+        "KeyQ",
         "KeyR",
         "KeyS",
         "KeyT",

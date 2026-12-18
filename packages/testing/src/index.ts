@@ -9,6 +9,7 @@ export {
 } from "./contracts/blob.js";
 export { runClockContract, runIdGeneratorContract } from "./contracts/ids.js";
 export { type LiveStoreHarness, runLiveSessionContract } from "./contracts/live.js";
+export { type QaStoreHarness, runQaStoreContract } from "./contracts/qa.js";
 export {
   runAssetRepositoryContract,
   runAuditLogContract,
@@ -58,3 +59,4 @@ export {
   seededRandom,
 } from "./memory.js";
 export { MemoryLiveSessionStore } from "./memory-live.js";
+export { MemoryQaStore } from "./memory-qa.js";

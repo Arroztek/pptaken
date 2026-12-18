@@ -98,6 +98,15 @@ let source = null;
 let player = null;
 let remote = null;
 let unlock = null;
+let questions = null;
+// Audience questions (ADR-027): the room overlay, loaded after the deck; a failure never reaches the player.
+function startQuestions() {
+  return Promise.all([import("/_rt/qa-screen.js"), import("/_rt/qa-screen-view.js"), import("/_rt/qa-i18n.js"), import("/_rt/qr.js")]).then(([m, v, l, q]) =>
+    m.startScreen({
+      deckId: id,
+      render: v.createScreenView({ doc: document, mount: body, labels: l.qaLabels(locale), qr: (text) => q.encodeQR(text, "raw", { ecc: "medium", border: 4 }) }),
+    }));
+}
 function load(options) {
   if (!guest) return loadContent(id, fetch, options);
   const headers = { "X-PPTaken-View": view };
@@ -128,6 +137,7 @@ function mount(src) {
     onKey: (code, from) => {
       // A guest's static frame: Esc gives the keyboard back to the trusted page (where U works).
       if (guest && from === "frame" && code === "Escape") stage.focus({ preventScroll: true });
+      if (code === "KeyQ" && !guest) { questions?.then((c) => c.toggle()).catch(() => {}); return true; }
       return remote ? remote.onKey(code, from) : false;
     },
     ...(guest
@@ -244,6 +254,8 @@ async function start() {
     }
   }
   if (!guest && !source.fromCopy) {
+    questions = startQuestions();
+    questions.catch(() => {});
     Promise.all([import("/_rt/screen.js"), import("/_rt/qr.js")]).then(([m, q]) => {
       remote = m.startRemoteScreen({
         deckId: id,
@@ -338,7 +350,13 @@ async function start() {
   status.hidden = true;
   body.dataset.state = "ready";
   if (!source.fromCopy && !guest) mountRemote(locale).catch(() => {});
+  if (!source.fromCopy && !guest) mountQuestions(locale).catch(() => {});
   if (!source.fromCopy && !guest) offlineCopyStatus(id).then((r) => presenter.setOfflineCopy(r.kept));
+}
+// Audience questions (ADR-027): the moderation drawer of the presenter window.
+async function mountQuestions(locale) {
+  const [m, v, l] = await Promise.all([import("/_rt/qa-host.js"), import("/_rt/qa-host-view.js"), import("/_rt/qa-i18n.js")]);
+  m.startHost({ deckId: id, render: v.createHostView({ doc: document, mount: document.body, labels: l.qaLabels(locale) }) });
 }
 // Remote control panel (pairing QR, approvals, kick): a button here, over HTTP only (no socket in this window).
 async function mountRemote(locale) {
