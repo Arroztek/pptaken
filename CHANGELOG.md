@@ -8,6 +8,12 @@ changes; they are always listed under "Changed" or "Removed". See [`docs/releasi
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-19
+
+### Changed
+
+- The npm package homepage now points to `https://pptaken.app`.
+
 ## [0.2.0] - 2026-12-18
 
 ### Fixed
@@ -80,5 +86,6 @@ import (including PowerPoint), interactive decks, the published Docker image and
   of an uncaught exception. Runtime file locations live in one module (`runtime-paths.ts`).
 - `scripts/bump-version.mjs` also sets the version of `packages/pptaken`.
 
-[Unreleased]: https://github.com/Arroztek/pptaken/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/Arroztek/pptaken/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/Arroztek/pptaken/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/Arroztek/pptaken/compare/v0.1.0...v0.2.0
