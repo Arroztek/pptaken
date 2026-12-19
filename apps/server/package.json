@@ -1,6 +1,6 @@
 {
   "name": "@pptaken/server",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "PPTaken server: composes Hono, the panel API, the MCP endpoint, the content routes and the adapters.",
   "license": "AGPL-3.0-or-later",

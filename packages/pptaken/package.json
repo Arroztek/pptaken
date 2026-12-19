@@ -1,6 +1,6 @@
 {
   "name": "pptaken",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "PPTaken in one command: a self-hosted presentation player your AI agent (Claude) drives over MCP. Runs locally with Node.js, no Docker needed.",
   "license": "AGPL-3.0-or-later",
   "type": "module",

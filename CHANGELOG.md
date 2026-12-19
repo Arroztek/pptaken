@@ -8,6 +8,8 @@ changes; they are always listed under "Changed" or "Removed". See [`docs/releasi
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-18
+
 ### Fixed
 
 - Restoring a presentation from the trash with its links now checks the active-link limits (50 per presentation,
@@ -78,4 +80,5 @@ import (including PowerPoint), interactive decks, the published Docker image and
   of an uncaught exception. Runtime file locations live in one module (`runtime-paths.ts`).
 - `scripts/bump-version.mjs` also sets the version of `packages/pptaken`.
 
-[Unreleased]: https://github.com/Arroztek/pptaken/commits/main
+[Unreleased]: https://github.com/Arroztek/pptaken/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/Arroztek/pptaken/compare/v0.1.0...v0.2.0
