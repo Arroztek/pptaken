@@ -47,8 +47,8 @@ export const CONFIG_VARS: readonly ConfigVar[] = [
     since: "0.3.0",
     group: "data",
     description:
-      "Blob backend. S3 requires a private bucket; migrate existing blobs before switching.",
-    allowed: ["filesystem", "s3"],
+      "Compose defaults to garage (local S3). Use filesystem for disk or s3 for an external private bucket.",
+    allowed: ["garage", "filesystem", "s3"],
   },
   {
     name: "PPTAKEN_S3_BUCKET",

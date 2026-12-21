@@ -1,11 +1,32 @@
-# PPTaken, one service, BUILT FROM THIS REPOSITORY instead of pulling the published image.
+# PPTaken, with local Garage, BUILT FROM THIS REPOSITORY instead of pulling the published image.
 # Use it as the compose file of a platform that deploys on every push to a branch (Dokploy, Coolify): each deployment
 # rebuilds the image from the commit it checked out. Same settings, same volume and same variables as compose.yaml.
 # Like compose.yaml it publishes NO host port: the platform routes to container port 8080.
 #
 # Without a platform: docker compose -f docker/compose.source.yaml -f docker/compose.standalone.yaml up -d --build
 services:
+  garage:
+    build: ./garage
+    restart: unless-stopped
+    volumes:
+      - garage-data:/state
+      - garage-key:/credentials
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: ["CMD-SHELL", "test -f /tmp/ready && garage -c /tmp/garage.toml status >/dev/null"]
+      interval: 10s
+      start_interval: 2s
+      timeout: 5s
+      retries: 6
+      start_period: 30s
   pptaken:
+    depends_on:
+      garage:
+        condition: service_healthy
     build:
       context: ..
       dockerfile: docker/Dockerfile
@@ -29,7 +50,7 @@ services:
       # Optional: creates the owner at first start so no install code is needed (min. 12 characters).
       PPTAKEN_ADMIN_PASSWORD: ${PPTAKEN_ADMIN_PASSWORD:-}
       # Files saved from the web when a presentation is written (fonts, libraries, images): see the docs.
-      PPTAKEN_STORAGE_DRIVER: ${PPTAKEN_STORAGE_DRIVER:-}
+      PPTAKEN_STORAGE_DRIVER: ${PPTAKEN_STORAGE_DRIVER:-garage}
       PPTAKEN_S3_BUCKET: ${PPTAKEN_S3_BUCKET:-}
       PPTAKEN_S3_ENDPOINT: ${PPTAKEN_S3_ENDPOINT:-}
       PPTAKEN_S3_REGION: ${PPTAKEN_S3_REGION:-}
@@ -46,6 +67,7 @@ services:
       - "8080"
     volumes:
       - pptaken-data:/data
+      - garage-key:/run/pptaken-garage:ro
     read_only: true
     tmpfs:
       - /tmp
@@ -55,4 +77,6 @@ services:
       - no-new-privileges:true
 
 volumes:
+  garage-data:
+  garage-key:
   pptaken-data:

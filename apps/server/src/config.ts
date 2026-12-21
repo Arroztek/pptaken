@@ -20,6 +20,7 @@ function packageVersion(): string {
 export interface ServerConfig {
   version: string;
   s3?: S3Options;
+  garage?: boolean;
   /** Public origin, e.g. `https://slides.example.com` (no path, no trailing slash); null: derived per request. */
   publicUrl: string | null;
   /**
@@ -217,8 +218,8 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
       throw new ConfigError(`PPTAKEN_ALLOWED_HOSTS: invalid host name "${h}"`);
   }
   const driver = (env.PPTAKEN_STORAGE_DRIVER || "filesystem").toLowerCase();
-  if (driver !== "filesystem" && driver !== "s3")
-    throw new ConfigError("PPTAKEN_STORAGE_DRIVER must be filesystem or s3");
+  if (driver !== "filesystem" && driver !== "s3" && driver !== "garage")
+    throw new ConfigError("PPTAKEN_STORAGE_DRIVER must be garage, filesystem or s3");
   let s3: S3Options | undefined;
   if (driver === "s3") {
     const bucket = env.PPTAKEN_S3_BUCKET;
@@ -269,6 +270,7 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
   return {
     version: packageVersion(),
     ...(s3 ? { s3 } : {}),
+    ...(driver === "garage" ? { garage: true } : {}),
     vendorFetch: vendor === "on",
     questions: questions === "on",
     vendorAllowHosts: hostList("PPTAKEN_VENDOR_ALLOW_HOSTS"),

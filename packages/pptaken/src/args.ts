@@ -260,8 +260,11 @@ export function parseArgs(argv: readonly string[]): ParsedArgs {
     apply(flags, name, value);
   }
   if (resolved === "migrate-blobs") {
-    if (positionals.length !== 1 || !["to-s3", "from-s3"].includes(positionals[0] ?? ""))
-      throw new UsageError("migrate-blobs needs to-s3 or from-s3");
+    if (
+      positionals.length !== 1 ||
+      !["to-s3", "from-s3", "garage-to-s3", "s3-to-garage"].includes(positionals[0] ?? "")
+    )
+      throw new UsageError("migrate-blobs needs to-s3, from-s3, garage-to-s3 or s3-to-garage");
   } else if (resolved === "backup") {
     if (positionals.length !== 1) {
       throw new UsageError(
@@ -278,7 +281,7 @@ export const USAGE = `Usage: npx pptaken [command] [options]
 
 Commands:
   start (default)            start PPTaken
-  migrate-blobs to-s3|from-s3   copy and verify blobs with the server stopped
+  migrate-blobs to-s3|from-s3|garage-to-s3|s3-to-garage   copy and verify blobs with the server stopped
   backup <new folder>        write a consistent copy of the database and files to a new folder
   reset-password             set a new owner password (signs out every session)
     --clear-presenter-password   also remove the presenter password

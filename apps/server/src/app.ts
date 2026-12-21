@@ -34,7 +34,7 @@ import {
 } from "@pptaken/storage-sqlite";
 import { Hono } from "hono";
 import { bodyLimit } from "hono/body-limit";
-import { openBlobs } from "./blobs.js";
+import { openBlobs, prepareGarage } from "./blobs.js";
 import { ConfigError, type ServerConfig } from "./config.js";
 import type { AppEnv, Clock, Services } from "./context.js";
 import {
@@ -159,6 +159,7 @@ export async function createServer(
   if (secret.source === "generated")
     logger.info("generated a new instance secret", { file: "secret.key" });
 
+  await prepareGarage(config);
   const storage = openSqliteStorage({ filename: join(config.dataDir, "pptaken.db") });
   if (storage.migration.applied.length > 0) {
     logger.info("database migrated", {

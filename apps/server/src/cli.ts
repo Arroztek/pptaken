@@ -152,7 +152,7 @@ export async function backup(config: ServerConfig, target: string | undefined): 
     await storage.close();
   }
   const blobs = join(config.dataDir, "blobs");
-  if (config.s3) {
+  if (config.s3 || config.garage) {
     const source = await openBlobs(config);
     try {
       await copyBlobs(source.store, await localBlobs(dir));

@@ -1,7 +1,7 @@
 # Running PPTaken with Docker
 
 The image is published at `ghcr.io/arroztek/pptaken` (`linux/amd64` and `linux/arm64`, public, no login needed).
-The compose files pull it; nothing is built unless you ask for it.
+Compose defaults to **Garage local S3**. Use the repository checkout (including `docker/garage/`) and Docker Compose 2.24.4+. Until a Garage-aware image is published, use `compose.source.yaml` with `--build`. Before upgrading an existing filesystem instance, back up and allow space for the automatic verified copy. [Switch storage or migrate to an external S3 bucket](../docs/guides/images-and-storage.md).
 
 Just trying PPTaken on your own computer, without Docker? `npx pptaken` runs the same server with Node.js 22+; see
 [`docs/guides/npx.md`](../docs/guides/npx.md). Its data folder has the same layout as the `/data` volume, so you can
@@ -9,7 +9,7 @@ move to Docker later by copying it.
 
 | File                             | What it does                                                                                                 |
 | -------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `docker/compose.yaml`            | The service: published image, one volume, hardened container, **no host port** (Dokploy, Coolify, Traefik). |
+| `docker/compose.yaml`            | The service: published app plus a locally built Garage service, hardened container, **no host port** (Dokploy, Coolify, Traefik). |
 | `docker/compose.standalone.yaml` | Override that publishes `127.0.0.1:8080` (change with `PPTAKEN_BIND` / `PPTAKEN_PORT`) for use without a proxy. |
 | `docker/compose.build.yaml`      | Override that builds the image from this checkout (tag `pptaken:local`) instead of pulling it.               |
 | `docker/compose.source.yaml`     | Same as `compose.yaml` but built from this repository: for platforms that deploy on every push (Dokploy, Coolify). |
@@ -20,12 +20,10 @@ docker compose -f docker/compose.yaml -f docker/compose.standalone.yaml up -d
 docker compose -f docker/compose.yaml logs pptaken   # "PPTaken ready at … · Install code: XXXX-XXXX"
 ```
 
-In Dokploy or Coolify point the application at `docker/compose.yaml` alone (or use the image
-`ghcr.io/arroztek/pptaken` directly) and route your domain to container port 8080.
+In Dokploy or Coolify deploy the repository with `docker/compose.source.yaml` and route your domain to port 8080 of `pptaken`.
 
 **Pin a version.** The default tag is `latest` (the newest stable release). In production pin one: set
-`PPTAKEN_VERSION=0.1.0` in the environment or in a `.env` file next to where you run compose. `0.1` follows patch
-releases only. Pre-releases (`0.2.0-rc.1`) are never `latest`.
+`PPTAKEN_VERSION` to a release supporting your storage driver. Pre-releases (`0.2.0-rc.1`) are never `latest`.
 
 **Update.** `docker compose -f docker/compose.yaml pull && docker compose -f docker/compose.yaml up -d` (add the
 standalone file if you use it). Migrations run at start after a backup copy of the database. Read the
@@ -56,7 +54,7 @@ default; set `PPTAKEN_SCRIPTS=off` to disable them.
 - **Image**: multi-stage `node:22-alpine`, production dependencies only, no npm/corepack/yarn in the final layer,
   runs as `node` (uid 1000), `HEALTHCHECK` on `/healthz`, includes the built web app when `apps/web` exists.
   Measured on 2026-11-15: 208 MB (of which the Node binary is 124 MB), about 40 MiB of RAM when idle.
-- **Data**: everything lives in the `/data` volume (`secret.key`, `pptaken.db`, `blobs/`). The container runs with
+- **Data**: `/data` holds SQLite and the instance secret. Garage uses `garage-data` for its objects and metadata. The container runs with
   `read_only: true` (plus a `tmpfs` on `/tmp`), `cap_drop: [ALL]` and `no-new-privileges`.
 - **Maintenance** (inside the container):
   - `docker compose -f docker/compose.yaml exec pptaken pptaken reset-password` (asks twice; or pipe it on stdin)

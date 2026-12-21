@@ -11,7 +11,7 @@ const USAGE = `Usage:
   pptaken                    start the server
   pptaken reset-password     set a new owner password (reads it from the terminal or stdin)
     --clear-presenter-password   also remove the presenter password (ends every presenter unlock)
-  pptaken migrate-blobs to-s3|from-s3   copy and verify blobs with the server stopped
+  pptaken migrate-blobs to-s3|from-s3|garage-to-s3|s3-to-garage   copy and verify blobs with the server stopped
   pptaken backup <dir>       write a consistent copy of the database and the blobs to a new directory
 
 Configuration (environment): PPTAKEN_PUBLIC_URL, PPTAKEN_PORT (8080), PPTAKEN_DATA_DIR (./data),

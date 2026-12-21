@@ -1,0 +1,10 @@
+# Optional override after moving all objects to filesystem or external S3.
+services:
+  garage:
+    profiles: ["disabled"]
+  pptaken:
+    depends_on: !reset {}
+    environment:
+      PPTAKEN_STORAGE_DRIVER: ${PPTAKEN_STORAGE_DRIVER:-filesystem}
+    volumes: !override
+      - pptaken-data:/data

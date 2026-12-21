@@ -1,15 +1,36 @@
-# PPTaken, one service. This file publishes NO host port, so it is safe behind Dokploy, Coolify or Traefik
+# PPTaken, with local Garage. This file publishes NO host port, so it is safe behind Dokploy, Coolify or Traefik
 # (the platform routes to container port 8080 over the internal Docker network).
 #
-# The image is pulled from the public registry (ghcr.io/arroztek/pptaken); nothing is built on your machine.
-# Pin a release with PPTAKEN_VERSION (for example 0.1.0, 0.1 or 0; the default is the newest stable release).
+# The image is pulled from the public registry (ghcr.io/arroztek/pptaken); the Garage sidecar is built locally.
+# Pin a release with PPTAKEN_VERSION (use compose.source.yaml until a Garage-aware release is available).
 #
 # Standalone, with plain commands (publishes 127.0.0.1:8080 by default):
 #   docker compose -f docker/compose.yaml -f docker/compose.standalone.yaml up -d
 # Build from source instead of pulling: add -f docker/compose.build.yaml and --build (see docker/README.md).
 # Then read the install code: docker compose -f docker/compose.yaml logs pptaken
 services:
+  garage:
+    build: ./garage
+    restart: unless-stopped
+    volumes:
+      - garage-data:/state
+      - garage-key:/credentials
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: ["CMD-SHELL", "test -f /tmp/ready && garage -c /tmp/garage.toml status >/dev/null"]
+      interval: 10s
+      start_interval: 2s
+      timeout: 5s
+      retries: 6
+      start_period: 30s
   pptaken:
+    depends_on:
+      garage:
+        condition: service_healthy
     image: ghcr.io/arroztek/pptaken:${PPTAKEN_VERSION:-latest}
     restart: unless-stopped
     environment:
@@ -30,7 +51,7 @@ services:
       # Optional: creates the owner at first start so no install code is needed (min. 12 characters).
       PPTAKEN_ADMIN_PASSWORD: ${PPTAKEN_ADMIN_PASSWORD:-}
       # Files saved from the web when a presentation is written (fonts, libraries, images): see the docs.
-      PPTAKEN_STORAGE_DRIVER: ${PPTAKEN_STORAGE_DRIVER:-}
+      PPTAKEN_STORAGE_DRIVER: ${PPTAKEN_STORAGE_DRIVER:-garage}
       PPTAKEN_S3_BUCKET: ${PPTAKEN_S3_BUCKET:-}
       PPTAKEN_S3_ENDPOINT: ${PPTAKEN_S3_ENDPOINT:-}
       PPTAKEN_S3_REGION: ${PPTAKEN_S3_REGION:-}
@@ -47,6 +68,7 @@ services:
       - "8080"
     volumes:
       - pptaken-data:/data
+      - garage-key:/run/pptaken-garage:ro
     read_only: true
     tmpfs:
       - /tmp
@@ -56,4 +78,6 @@ services:
       - no-new-privileges:true
 
 volumes:
+  garage-data:
+  garage-key:
   pptaken-data:
