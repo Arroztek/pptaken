@@ -389,7 +389,14 @@ export class OAuthService {
       );
     }
     const auth = doc.token_endpoint_auth_method;
-    if (auth !== undefined && auth !== "none") {
+    // ChatGPT prefers private_key_jwt but explicitly supports public clients too.
+    // When a method list is published, require an explicit match with our sole method.
+    const methods = doc.token_endpoint_auth_methods_supported;
+    const supportsPublicClient =
+      methods === undefined
+        ? auth === undefined || auth === "none"
+        : Array.isArray(methods) && methods.includes("none");
+    if (!supportsPublicClient) {
       throw new OAuthProtocolError(
         "invalid_client",
         'Only public clients (token_endpoint_auth_method "none") are supported',
@@ -823,6 +830,28 @@ export class OAuthService {
 
   // -----------------------------------------------------------------------------------------------------------
   // Panel and maintenance
+
+  /** Only count grants actually used by the provider, never a pending consent or a client-supplied name. */
+  async providerActivity(providerId: string) {
+    if (!this.enabled) return null;
+    const now = this.clock.now();
+    let latest = null;
+    for (const grant of await this.store.listGrants(this.ws)) {
+      if (
+        grant.revokedAt !== null ||
+        grant.expiresAt <= now ||
+        grant.resource !== this.resource ||
+        grant.lastUsedAt === null ||
+        (latest && latest.lastCallAt >= grant.lastUsedAt)
+      )
+        continue;
+      const provider = providerOfRedirect(grant.redirectUri);
+      if (provider?.id === providerId) {
+        latest = { id: grant.id, clientName: provider.label, lastCallAt: grant.lastUsedAt };
+      }
+    }
+    return latest;
+  }
 
   /** Grants that can still be used (not revoked, not expired), newest first. */
   async connectedApps(): Promise<ConnectedApp[]> {

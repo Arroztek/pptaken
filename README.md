@@ -18,7 +18,7 @@ PPTaken does not try to be a slide designer. It is the stagehand behind the curt
 
 - Self-hosted in one container (Docker), SQLite storage; works behind Dokploy, Coolify or Traefik.
 - Or on your own computer with one command, no Docker: `npx pptaken`.
-- MCP server so Claude (Desktop, web, Code) can create, update and list presentations, and move them to the trash;
+- MCP server so ChatGPT web and Claude (Desktop, web, Code) can create, update and list presentations, and move them to the trash;
   sign-in with an access key or with OAuth.
 - Sandboxed player with speaker notes, clock, overview, print and offline presenting.
 - Phone remote (QR pairing with approval, laser pointer) that works on a local network.
@@ -47,11 +47,21 @@ npx pptaken
 ```
 
 It prints the address (http://localhost:8080), a one-time install code and where your data is kept; `Ctrl+C` stops
-it. Claude Code on the same computer can connect right away. Claude Desktop and claude.ai connect from Anthropic's
+it. Claude Code on the same computer can connect right away. ChatGPT web, Claude Desktop and claude.ai connect from the
 cloud, so they need PPTaken on a public `https://` address (a server, a reverse proxy, or a tunnel you run yourself),
 started with `--public-url`; `http://localhost` is not enough. Options (`--port`, `--data-dir`, `--host`, `--public-url`,
 `--scripts off`, `backup`, `reset-password`, ...) and limits: [`docs/guides/npx.md`](docs/guides/npx.md).
 Update with `npx pptaken@latest`.
+
+## Connect ChatGPT on the web
+
+Use an instance with a public HTTPS address and OAuth enabled, and a ChatGPT workspace that allows custom apps.
+
+1. Open `/welcome` in PPTaken, select **ChatGPT** and copy the address ending in `/mcp`.
+2. In ChatGPT, enable **Developer mode** under **Settings → Apps → Advanced settings**.
+3. In **Apps**, create an app named **PPTaken**, paste the server URL and choose **OAuth**.
+   Leave the client ID and secret blank. Sign in to PPTaken and allow access.
+4. Select PPTaken in a new chat and ask: “List my presentations in PPTaken.”
 
 ## Install with Docker
 

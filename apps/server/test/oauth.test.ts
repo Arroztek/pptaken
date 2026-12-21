@@ -189,16 +189,16 @@ class MemoryProvider implements OAuthClientProvider {
   verifier = "";
   authUrl: URL | undefined;
   clientMetadataUrl?: string;
-  constructor(clientMetadataUrl?: string) {
+  constructor(
+    clientMetadataUrl?: string,
+    readonly redirectUrl = CALLBACK,
+  ) {
     if (clientMetadataUrl !== undefined) this.clientMetadataUrl = clientMetadataUrl;
-  }
-  get redirectUrl() {
-    return CALLBACK;
   }
   get clientMetadata(): OAuthClientMetadata {
     return {
       client_name: "SDK conformance client",
-      redirect_uris: [CALLBACK],
+      redirect_uris: [this.redirectUrl],
       grant_types: ["authorization_code", "refresh_token"],
       response_types: ["code"],
       token_endpoint_auth_method: "none",
@@ -304,6 +304,48 @@ describe("conformance with the MCP client SDK", () => {
       redirectHost: "127.0.0.1:43219",
       scopes: ["decks:read", "decks:write", "quiz:draft"],
     });
+  });
+
+  it("ChatGPT web: public PKCE with a multi-method CIMD, tools and refresh", async () => {
+    const clientId = "https://chatgpt.com/oauth/client.json";
+    const callback = "https://chatgpt.com/connector_platform_oauth_redirect";
+    const env = await start({
+      cimd: cimdDocument({
+        client_id: clientId,
+        client_name: "ChatGPT",
+        redirect_uris: [callback],
+        token_endpoint_auth_method: "private_key_jwt",
+        token_endpoint_auth_methods_supported: ["none", "private_key_jwt"],
+      }),
+    });
+    const provider = new MemoryProvider(clientId, callback);
+    await sdkFlow(env, provider);
+    expect(provider.info?.client_id).toBe(clientId);
+    const status = async (provider: string) =>
+      (
+        await h?.api("GET", `/api/v1/connect/status?provider=${provider}`, { cookie: env.cookie })
+      )?.json();
+    expect(await status("chatgpt")).toMatchObject({ agentConnected: true, clientName: "ChatGPT" });
+    expect(await status("claude")).toMatchObject({ agentConnected: false, clientName: null });
+    const client = new Client({ name: "ChatGPT", version: "1" });
+    try {
+      await client.connect(
+        new StreamableHTTPClientTransport(new URL(`${env.base}/mcp`), { authProvider: provider }),
+      );
+      const { tools } = await client.listTools();
+      expect(tools.map((tool) => tool.name)).toEqual(
+        expect.arrayContaining(["list_presentations", "create_presentation", "update_slides"]),
+      );
+      const created = await client.callTool({
+        name: "create_presentation",
+        arguments: { title: "OAuth demo", slides: [{ html: "<h1>Demo</h1>" }] },
+      });
+      expect(created.isError, JSON.stringify(created.content)).not.toBe(true);
+      const listed = await client.callTool({ name: "list_presentations", arguments: {} });
+      expect(JSON.stringify(listed.content)).toContain("OAuth demo");
+    } finally {
+      await client.close();
+    }
   });
 
   it("CIMD: the client_id is the metadata URL; nothing is stored before consent", async () => {
@@ -900,6 +942,8 @@ describe("CIMD", () => {
     const cases: [string, Record<string, unknown>][] = [
       ["mismatch", { client_id: "https://client.example/other.json" }],
       ["confidential", { token_endpoint_auth_method: "private_key_jwt" }],
+      ["private only", { token_endpoint_auth_methods_supported: ["private_key_jwt"] }],
+      ["malformed methods", { token_endpoint_auth_methods_supported: "none" }],
       ["custom scheme", { redirect_uris: ["myapp://cb"] }],
     ];
     for (const [name, over] of cases) {

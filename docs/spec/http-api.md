@@ -74,6 +74,8 @@ Response `201`:
 ## Agent connection (owner session required)
 
 ### `GET /api/v1/connect/status`
+Optional `?provider=chatgpt|claude|cursor` limits activity to that provider’s active grants (or a used Claude Code key for Claude). Without the filter this reports the latest MCP activity across clients.
+
 ```json
 {
   "mcpUrl": "http://localhost:8080/mcp",

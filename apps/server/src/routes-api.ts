@@ -425,7 +425,7 @@ export function apiRoutes(s: Services): Hono<AppEnv> {
   api.get("/connect/status", async (c) => {
     const denied = await requireOwner(c);
     if (denied) return denied;
-    const status = await s.auth.mcpStatus();
+    const status = await s.auth.mcpStatus(c.req.query("provider"));
     return c.json({
       mcpUrl: `${publicOrigin(c, s.config)}/mcp`,
       agentConnected: status !== null,

@@ -706,7 +706,8 @@ export class LocalAuth implements AuthProvider {
     const clean = (v: string | null, max: number) =>
       v === null ? null : v.replace(/[\u0000-\u001f\u007f]/g, "").slice(0, max) || null;
     // A request without a tool (initialize, tools/list) or without a client name keeps the previous values.
-    const previous = await this.store.getMcpActivity(this.ws);
+    const activity = await this.store.getMcpActivity(this.ws);
+    const previous = activity?.tokenId === input.tokenId ? activity : null;
     await this.store.recordMcpActivity({
       workspaceId: this.ws,
       lastCallAt: this.clock.now(),
@@ -716,8 +717,37 @@ export class LocalAuth implements AuthProvider {
     });
   }
 
-  async mcpStatus(): Promise<McpStatus | null> {
+  async mcpStatus(provider?: string): Promise<McpStatus | null> {
     const a = await this.store.getMcpActivity(this.ws);
+    if (provider !== undefined) {
+      const grant = await this.oauth?.providerActivity(provider);
+      if (grant) {
+        const same = a?.tokenId === grant.id;
+        return {
+          lastCallAt: same ? a.lastCallAt : grant.lastCallAt,
+          lastTool: same ? a.lastTool : null,
+          clientName: grant.clientName,
+        };
+      }
+      // The local Claude Code setup uses a panel key rather than a web callback.
+      if (provider !== "claude") return null;
+      const now = this.clock.now();
+      const key = (await this.listTokens())
+        .filter(
+          (t) =>
+            t.name === "Claude Code" &&
+            t.revokedAt === null &&
+            t.lastUsedAt !== null &&
+            (t.expiresAt === null || t.expiresAt > now),
+        )
+        .sort((x, y) => (y.lastUsedAt ?? 0) - (x.lastUsedAt ?? 0))[0];
+      if (!key?.lastUsedAt) return null;
+      return {
+        lastCallAt: key.lastUsedAt,
+        clientName: key.name,
+        lastTool: a?.tokenId === key.id ? a.lastTool : null,
+      };
+    }
     return a === null
       ? null
       : { lastCallAt: a.lastCallAt, lastTool: a.lastTool, clientName: a.clientName };

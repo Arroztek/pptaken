@@ -33,7 +33,7 @@ describe("first-run flow", () => {
       installed: false,
       publicUrl: "http://localhost:8080",
       https: false,
-      version: "0.1.0",
+      version: h.server.services.config.version,
     });
     expect(h.server.installCode).toMatch(/^[2-9A-HJKMNP-TV-Z]{4}-[2-9A-HJKMNP-TV-Z]{4}$/);
     expect((await api("GET", "/api/v1/auth/me")).status).toBe(409);
@@ -124,6 +124,14 @@ describe("first-run flow", () => {
     expect(status.lastTool).toBe("create_presentation");
     expect(status.clientName).toContain("pptaken-test-agent");
     expect(Date.parse(status.lastCallAt)).toBeGreaterThan(0);
+
+    const connection = async (provider: string) =>
+      (await api("GET", `/api/v1/connect/status?provider=${provider}`, { cookie })).json();
+    expect(await connection("claude")).toMatchObject({
+      agentConnected: true,
+      clientName: "Claude Code",
+    });
+    expect(await connection("chatgpt")).toMatchObject({ agentConnected: false, lastTool: null });
 
     // Panel sees it.
     res = await api("GET", "/api/v1/decks", { cookie });
