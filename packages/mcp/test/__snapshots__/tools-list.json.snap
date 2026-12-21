@@ -851,10 +851,42 @@
   {
     "name": "add_asset",
     "title": "Upload an image",
-    "description": "Uploads an image (PNG, JPEG, WebP, AVIF or GIF) for a presentation as source { base64, media_type } (at most 1 MB decoded) or source { url } (an https URL the server downloads once, at most 8 MB) and returns its ref (asset:<sha256>) to use in <img src> or background-image:url(); then save the slide with update_slides. Uploading the same bytes twice returns the same ref. SVG: write it inline in the slide instead.",
+    "description": "Attach a user-provided image using file (client-supplied download_url and file_id, up to 8 MB; never invent a URL or ID), or provide source { base64, media_type } (at most 1 MB decoded) or source { url } (an https URL the server downloads once, at most 8 MB) and returns its ref (asset:<sha256>) to use in <img src> or background-image:url(); then save the slide with update_slides. Uploading the same bytes twice returns the same ref. SVG: write it inline in the slide instead.",
     "inputSchema": {
       "type": "object",
       "properties": {
+        "file": {
+          "type": "object",
+          "properties": {
+            "download_url": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 16384
+            },
+            "file_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1024
+            },
+            "mime_type": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "file_name": {
+              "type": "string",
+              "maxLength": 255
+            }
+          },
+          "required": [
+            "download_url",
+            "file_id"
+          ],
+          "additionalProperties": false
+        },
+        "optimize": {
+          "description": "Resize to fit 1920×1080 and strip metadata on static images. Defaults to true for attachments, false for source.",
+          "type": "boolean"
+        },
         "presentation_id": {
           "type": "string",
           "minLength": 1,
@@ -867,6 +899,7 @@
           "maxLength": 255
         },
         "source": {
+          "description": "Instead of file: { base64, media_type } or { url }.",
           "type": "object",
           "properties": {
             "base64": {
@@ -885,13 +918,11 @@
               "maxLength": 2048
             }
           },
-          "additionalProperties": false,
-          "description": "The image: { base64, media_type } or { url }."
+          "additionalProperties": false
         }
       },
       "required": [
-        "presentation_id",
-        "source"
+        "presentation_id"
       ],
       "additionalProperties": false
     },
@@ -901,6 +932,11 @@
       "destructiveHint": false,
       "idempotentHint": true,
       "openWorldHint": false
+    },
+    "_meta": {
+      "openai/fileParams": [
+        "file"
+      ]
     }
   },
   {

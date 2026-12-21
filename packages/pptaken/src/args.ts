@@ -2,7 +2,7 @@
 // Command line of `npx pptaken`: a small, strict parser with messages written for people who are not developers.
 // Pure (no I/O), so every rule is unit tested. Long options only, as `--name value` or `--name=value`.
 
-export type Command = "start" | "backup" | "reset-password" | "help" | "version";
+export type Command = "start" | "migrate-blobs" | "backup" | "reset-password" | "help" | "version";
 export type LogLevel = "debug" | "info" | "warn" | "error";
 
 export interface Flags {
@@ -21,7 +21,7 @@ export interface Flags {
 export interface ParsedArgs {
   command: Command;
   flags: Flags;
-  /** Arguments after the command (only `backup <dir>` takes one). */
+  /** Arguments after the command (backup and migrate-blobs take one). */
   positionals: string[];
 }
 
@@ -52,7 +52,7 @@ interface OptionSpec {
 }
 
 const START: readonly Command[] = ["start"];
-const DATA: readonly Command[] = ["start", "backup", "reset-password"];
+const DATA: readonly Command[] = ["start", "migrate-blobs", "backup", "reset-password"];
 
 const OPTIONS: Record<OptionName, OptionSpec> = {
   port: { kind: "string", commands: START, example: "--port 8080" },
@@ -73,14 +73,21 @@ const OPTIONS: Record<OptionName, OptionSpec> = {
   open: { kind: "boolean", commands: START },
   "json-logs": { kind: "boolean", commands: DATA },
   "clear-presenter-password": { kind: "boolean", commands: ["reset-password"] },
-  help: { kind: "boolean", commands: ["start", "backup", "reset-password", "help", "version"] },
-  version: { kind: "boolean", commands: ["start", "backup", "reset-password", "help", "version"] },
+  help: {
+    kind: "boolean",
+    commands: ["start", "migrate-blobs", "backup", "reset-password", "help", "version"],
+  },
+  version: {
+    kind: "boolean",
+    commands: ["start", "migrate-blobs", "backup", "reset-password", "help", "version"],
+  },
 };
 
 const COMMANDS: Record<string, Command> = {
   start: "start",
   serve: "start",
   backup: "backup",
+  "migrate-blobs": "migrate-blobs",
   "reset-password": "reset-password",
   help: "help",
   version: "version",
@@ -252,7 +259,10 @@ export function parseArgs(argv: readonly string[]): ParsedArgs {
     }
     apply(flags, name, value);
   }
-  if (resolved === "backup") {
+  if (resolved === "migrate-blobs") {
+    if (positionals.length !== 1 || !["to-s3", "from-s3"].includes(positionals[0] ?? ""))
+      throw new UsageError("migrate-blobs needs to-s3 or from-s3");
+  } else if (resolved === "backup") {
     if (positionals.length !== 1) {
       throw new UsageError(
         "backup needs exactly one new folder to write to, for example: pptaken backup ./pptaken-backup",
@@ -268,6 +278,7 @@ export const USAGE = `Usage: npx pptaken [command] [options]
 
 Commands:
   start (default)            start PPTaken
+  migrate-blobs to-s3|from-s3   copy and verify blobs with the server stopped
   backup <new folder>        write a consistent copy of the database and files to a new folder
   reset-password             set a new owner password (signs out every session)
     --clear-presenter-password   also remove the presenter password

@@ -152,6 +152,18 @@ const LICENSES_DIR = resolve(dirname(fileURLToPath(import.meta.url)), "..", "lic
  * the text is re-checked.
  */
 export const TEXT_OVERRIDES = {
+  "@aws-sdk/credential-provider-http@3.973.2": {
+    file: "aws-sdk-js-v3-LICENSE.txt",
+    source: "https://github.com/aws/aws-sdk-js-v3/blob/v3.1194.0/LICENSE",
+  },
+  "@aws-sdk/nested-clients@3.998.10": {
+    file: "aws-sdk-js-v3-LICENSE.txt",
+    source: "https://github.com/aws/aws-sdk-js-v3/blob/v3.1194.0/LICENSE",
+  },
+  "@aws-sdk/credential-provider-login@3.973.2": {
+    file: "aws-sdk-js-v3-LICENSE.txt",
+    source: "https://github.com/aws/aws-sdk-js-v3/blob/v3.1194.0/LICENSE",
+  },
   "saxes@6.0.0": {
     file: "saxes-6.0.0-LICENSE.txt",
     source: "https://github.com/lddubeau/saxes/blob/v6.0.0/LICENSE",

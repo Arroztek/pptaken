@@ -332,6 +332,7 @@ interface ToolDef<S extends ZodType> {
   title: string;
   description: string;
   schema: S;
+  fileParams?: string[];
   annotations: ToolAnnotations;
   write: boolean;
   run: (args: z.infer<S>) => Promise<unknown>;
@@ -485,6 +486,7 @@ export function createMcpServer(options: CreateMcpServerOptions): McpServer {
         title: def.title,
         description: def.description,
         inputSchema: advertised(def.schema),
+        ...(def.fileParams ? { _meta: { "openai/fileParams": def.fileParams } } : {}),
         annotations: { title: def.title, ...def.annotations },
       },
       async (args: unknown, ctx: ServerContext): Promise<CallToolResult> => {
@@ -853,8 +855,9 @@ export function createMcpServer(options: CreateMcpServerOptions): McpServer {
     name: "add_asset",
     title: "Upload an image",
     description:
-      "Uploads an image (PNG, JPEG, WebP, AVIF or GIF) for a presentation as source { base64, media_type } (at most 1 MB decoded) or source { url } (an https URL the server downloads once, at most 8 MB) and returns its ref (asset:<sha256>) to use in <img src> or background-image:url(); then save the slide with update_slides. Uploading the same bytes twice returns the same ref. SVG: write it inline in the slide instead.",
+      "Attach a user-provided image using file (client-supplied download_url and file_id, up to 8 MB; never invent a URL or ID), or provide source { base64, media_type } (at most 1 MB decoded) or source { url } (an https URL the server downloads once, at most 8 MB) and returns its ref (asset:<sha256>) to use in <img src> or background-image:url(); then save the slide with update_slides. Uploading the same bytes twice returns the same ref. SVG: write it inline in the slide instead.",
     schema: addAssetInput,
+    fileParams: ["file"],
     annotations: {
       readOnlyHint: false,
       destructiveHint: false,
@@ -864,11 +867,34 @@ export function createMcpServer(options: CreateMcpServerOptions): McpServer {
     write: true,
     run: async (a) => {
       const source = a.source;
-      if (source.url !== undefined) {
+      const file = a.file;
+      if (
+        (file && source) ||
+        (!file && !source) ||
+        (source?.url !== undefined &&
+          (source.base64 !== undefined || source.media_type !== undefined))
+      ) {
+        throw new DomainError(
+          "VALIDATION_ERROR",
+          "Provide exactly one image: file, source.url or source.base64 with media_type.",
+          {
+            path: "source",
+            hint: "Use file for a ChatGPT attachment, or source for HTTPS or base64.",
+          },
+        );
+      }
+      if (file || source?.url !== undefined) {
         // Ingest-time vendoring (ADR-022): downloaded once by the SSRF-safe fetcher, checked by content.
         const r = await core.addAssetFromUrl(
           principal,
-          defined({ presentationId: a.presentation_id, url: source.url, filename: a.filename }),
+          defined({
+            presentationId: a.presentation_id,
+            url: file ? file.download_url : source!.url!,
+            filename: file?.file_name ?? a.filename,
+            temporary: !!file,
+            optimize: a.optimize ?? !!file,
+            mediaType: file?.mime_type,
+          }),
           call,
         );
         return {
@@ -880,7 +906,7 @@ export function createMcpServer(options: CreateMcpServerOptions): McpServer {
           ...(r.deduplicated ? { deduplicated: true } : {}),
         };
       }
-      if (source.base64 === undefined) {
+      if (source?.base64 === undefined) {
         throw new DomainError("VALIDATION_ERROR", "source.base64 is required", {
           path: "source.base64",
           hint: "Send the file content as source { base64, media_type }.",
@@ -918,6 +944,7 @@ export function createMcpServer(options: CreateMcpServerOptions): McpServer {
           presentationId: a.presentation_id,
           bytes,
           mediaType: source.media_type,
+          optimize: a.optimize,
           filename: a.filename,
         }),
         call,

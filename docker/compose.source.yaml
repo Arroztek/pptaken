@@ -29,6 +29,13 @@ services:
       # Optional: creates the owner at first start so no install code is needed (min. 12 characters).
       PPTAKEN_ADMIN_PASSWORD: ${PPTAKEN_ADMIN_PASSWORD:-}
       # Files saved from the web when a presentation is written (fonts, libraries, images): see the docs.
+      PPTAKEN_STORAGE_DRIVER: ${PPTAKEN_STORAGE_DRIVER:-}
+      PPTAKEN_S3_BUCKET: ${PPTAKEN_S3_BUCKET:-}
+      PPTAKEN_S3_ENDPOINT: ${PPTAKEN_S3_ENDPOINT:-}
+      PPTAKEN_S3_REGION: ${PPTAKEN_S3_REGION:-}
+      PPTAKEN_S3_ACCESS_KEY: ${PPTAKEN_S3_ACCESS_KEY:-}
+      PPTAKEN_S3_SECRET_KEY: ${PPTAKEN_S3_SECRET_KEY:-}
+      PPTAKEN_S3_PATH_STYLE: ${PPTAKEN_S3_PATH_STYLE:-}
       PPTAKEN_VENDOR_FETCH: ${PPTAKEN_VENDOR_FETCH:-}
       PPTAKEN_VENDOR_ALLOW_HOSTS: ${PPTAKEN_VENDOR_ALLOW_HOSTS:-}
       PPTAKEN_VENDOR_DENY_HOSTS: ${PPTAKEN_VENDOR_DENY_HOSTS:-}

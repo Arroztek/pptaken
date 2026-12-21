@@ -125,6 +125,7 @@ describe("npm pack (the files allowlist)", () => {
       expect(manifest.scripts?.[hook], hook).toBeUndefined();
     }
     expect(manifest.dependencies).toEqual({
+      sharp: expect.stringMatching(/^\d+\.\d+\.\d+$/),
       "better-sqlite3": expect.stringMatching(/^\d+\.\d+\.\d+$/),
     });
     expect(manifest.private).toBeUndefined();

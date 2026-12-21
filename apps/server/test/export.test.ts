@@ -143,7 +143,7 @@ describe("export and import", () => {
       format: "pptaken.archive",
       formatVersion: 1,
       notes: true,
-      generator: "pptaken 0.1.0",
+      generator: `pptaken ${a.h.server.services.config.version}`,
     });
     expect(read.assets.map((x) => x.sha256).sort()).toEqual([sha(png), sha(gif)].sort());
     expect(read.deck).toEqual(source.document);

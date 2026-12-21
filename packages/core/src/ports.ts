@@ -502,6 +502,8 @@ export type VendorErrorCode =
   | "fetch-failed";
 
 export interface VendorFetchRequest {
+  /** Private, short-lived attachment URLs must bypass shared caches. */
+  temporary?: boolean;
   url: string;
   kind: VendorKind;
   /** The presentation being written (audit, rate limiting). */

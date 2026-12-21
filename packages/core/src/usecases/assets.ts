@@ -29,6 +29,7 @@ export interface AddAssetInput {
   mediaType: string;
   /** Informational only (never used to decide the type). */
   filename?: string;
+  optimize?: boolean;
 }
 
 export interface AssetInfo {
@@ -110,7 +111,7 @@ export async function addAsset(
     const input = requireObject(rawInput) as unknown as AddAssetInput;
     const id = requireString(input.presentationId, "presentationId");
     const declared = normalizeMediaType(requireString(input.mediaType, "mediaType", 255));
-    const bytes = input.bytes;
+    let bytes = input.bytes;
     if (!(bytes instanceof Uint8Array)) {
       throw validationError("bytes must be binary content", { path: "bytes" });
     }
@@ -124,7 +125,7 @@ export async function addAsset(
       });
     }
 
-    const sniff = sniffImage(bytes);
+    let sniff = sniffImage(bytes);
     if (!sniff.ok) {
       if (sniff.kind === "svg") {
         throw unsupported(
@@ -163,8 +164,18 @@ export async function addAsset(
     }
 
     const ws = principal.workspaceId;
-    const sha256 = sha256Hex(bytes);
     await loadLiveDeck(ctx.store, principal, id);
+    if (input.optimize && ctx.optimizeImage) {
+      bytes = await ctx.optimizeImage(bytes, maxImagePixels);
+      if (bytes.length > maxAssetBytes)
+        throw limitExceeded("Optimized image too large", maxAssetBytes, bytes.length, {
+          unit: "bytes",
+        });
+      sniff = sniffImage(bytes);
+      if (!sniff.ok || (sniff.width ?? 0) * (sniff.height ?? 0) > maxImagePixels)
+        throw unsupported("Invalid processed image", "Try another file.");
+    }
+    const sha256 = sha256Hex(bytes);
     const existing = await ctx.store.assets.get(ws, sha256);
     if (existing !== null && (await ctx.store.assets.isLinked(ws, id, sha256))) {
       return { ...infoOf(existing), deduplicated: true };
@@ -210,13 +221,20 @@ export async function addAsset(
 export async function addAssetFromUrl(
   ctx: Ctx,
   principal: Principal,
-  rawInput: { presentationId: string; url: string; filename?: string },
+  rawInput: {
+    presentationId: string;
+    url: string;
+    filename?: string;
+    optimize?: boolean;
+    temporary?: boolean;
+    mediaType?: string;
+  },
   call?: CallContext,
 ): Promise<AddAssetResult> {
   requireScope(principal, "decks:write");
   const input = requireObject(rawInput);
   const id = requireString(input.presentationId, "presentationId");
-  const url = requireString(input.url, "url", 2048);
+  const url = requireString(input.url, "url", input.temporary ? 16384 : 2048);
   const vendor = ctx.vendor;
   if (vendor === undefined || !vendor.enabled) {
     throw new DomainError("FETCH_BLOCKED", "This instance does not download external resources", {
@@ -236,6 +254,7 @@ export async function addAssetFromUrl(
     fetched = await vendor.fetch({
       url,
       kind: "image",
+      temporary: input.temporary === true,
       deckId: id,
       actor: { actor: principal.actor, tokenId: principal.tokenId ?? null },
       deadline: ctx.clock.now() + ctx.config.vendor.deadlineMs,
@@ -251,7 +270,7 @@ export async function addAssetFromUrl(
     );
     throw new DomainError(
       code === "rate-limited" ? "RATE_LIMITED" : blocked ? "FETCH_BLOCKED" : "FETCH_FAILED",
-      `The image could not be downloaded (${code})${isVendorError(error) ? `: ${error.message}` : ""}`,
+      `The image could not be downloaded (${code})${!input.temporary && isVendorError(error) ? `: ${error.message}` : ""}`,
       {
         path: "url",
         hint: "Use a public https URL of a PNG, JPEG, GIF, WebP or AVIF image, or upload it as base64.",
@@ -280,7 +299,8 @@ export async function addAssetFromUrl(
     {
       presentationId: id,
       bytes: fetched.bytes,
-      mediaType,
+      optimize: input.optimize === true,
+      mediaType: typeof input.mediaType === "string" ? input.mediaType : mediaType,
       ...(typeof input.filename === "string" ? { filename: input.filename } : {}),
     },
     call,

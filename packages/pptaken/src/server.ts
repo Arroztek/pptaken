@@ -9,6 +9,7 @@ export {
   type Logger,
   type LogLevel,
   loadConfig,
+  migrateBlobs,
   type RunningServer,
   resetPassword,
   type ServerConfig,

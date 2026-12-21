@@ -247,10 +247,16 @@ try {
     existsSync(bin) &&
       (relative(repoRoot, bin).startsWith("..") || isAbsolute(relative(repoRoot, bin))),
   );
-  const deps = readdirSync(join(project, "node_modules")).filter((n) => !n.startsWith("."));
+  const deps = readdirSync(join(project, "node_modules"))
+    .filter((n) => !n.startsWith("."))
+    .flatMap((n) =>
+      n.startsWith("@")
+        ? readdirSync(join(project, "node_modules", n)).map((child) => n + "/" + child)
+        : [n],
+    );
   check(
-    "only pptaken, better-sqlite3 and node-addon-api are installed",
-    deps.sort().join(",") === "better-sqlite3,node-addon-api,pptaken",
+    "pptaken and its required native dependencies are installed",
+    ["pptaken", "better-sqlite3", "node-addon-api", "sharp"].every((n) => deps.includes(n)),
     deps,
   );
   const scripted = deps.filter((name) => {

@@ -30,6 +30,7 @@
     "@modelcontextprotocol/server": "2.4.0",
     "@pptaken/auth-local": "workspace:*",
     "@pptaken/blob-fs": "workspace:*",
+    "@pptaken/blob-s3": "workspace:*",
     "@pptaken/core": "workspace:*",
     "@pptaken/export": "workspace:*",
     "@pptaken/import-pptx": "workspace:*",
@@ -41,6 +42,7 @@
     "@pptaken/storage-sqlite": "workspace:*",
     "hono": "4.13.18",
     "qr": "0.7.2",
+    "sharp": "0.35.6",
     "ws": "8.22.1",
     "zod": "4.6.7"
   },

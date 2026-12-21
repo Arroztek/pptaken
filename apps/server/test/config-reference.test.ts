@@ -55,7 +55,10 @@ describe("configuration reference", () => {
   it("accepts the documented values of enum variables and rejects others", () => {
     for (const v of CONFIG_VARS.filter((x) => x.type === "enum")) {
       for (const value of v.allowed ?? []) {
-        expect(() => loadConfig({ [v.name]: value }), `${v.name}=${value}`).not.toThrow();
+        expect(
+          () => loadConfig({ [v.name]: value, PPTAKEN_S3_BUCKET: "example-bucket" }),
+          `${v.name}=${value}`,
+        ).not.toThrow();
       }
       expect(() => loadConfig({ [v.name]: "nonsense" }), v.name).toThrow(ConfigError);
     }

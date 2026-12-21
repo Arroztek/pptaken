@@ -10,6 +10,7 @@ import { createServer, type PPTakenServer } from "./app.js";
 import type { ServerConfig } from "./config.js";
 import { createLogger, type Logger } from "./logger.js";
 
+export { migrateBlobs } from "./blobs.js";
 export { backup, resetPassword } from "./cli.js";
 export { ConfigError, loadConfig, type ServerConfig } from "./config.js";
 export { createLogger, type Logger, type LogLevel, type LogSink } from "./logger.js";

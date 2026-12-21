@@ -145,6 +145,39 @@ describe("import_html_deck over MCP", () => {
     expect(html.match(/<\/script>/g)?.length).toBe(html.match(/<script[ >]/g)?.length);
   });
 
+  it("copies temporary attachments without caching credentials, validates MIME and rejects mixed inputs", async () => {
+    const { call, cdn } = await start();
+    const created = await call("create_presentation", {
+      title: "Files",
+      slides: [{ html: "<p>x</p>" }],
+    });
+    const presentation_id = created.body.presentation_id;
+    const file = {
+      download_url: URLS.image,
+      file_id: "file_private",
+      mime_type: "image/png",
+      file_name: "photo.png",
+    };
+    const first = await call("add_asset", { presentation_id, file });
+    expect(first.body).toMatchObject({ media_type: "image/webp", width: 1, height: 1 });
+    expect(JSON.stringify(first.body)).not.toContain(file.file_id);
+    const original = await call("add_asset", { presentation_id, file, optimize: false });
+    expect(original.body.media_type).toBe("image/png");
+    expect(cdn.requests.filter((url) => url === URLS.image)).toHaveLength(2);
+    expect(
+      (await call("add_asset", { presentation_id, file, source: { url: URLS.image } })).isError,
+    ).toBe(true);
+    expect(
+      (await call("add_asset", { presentation_id, file: { ...file, mime_type: "image/jpeg" } }))
+        .isError,
+    ).toBe(true);
+    const blocked = await call("add_asset", {
+      presentation_id,
+      file: { ...file, download_url: "https://127.0.0.1/x?token=private" },
+    });
+    expect(blocked.body.code).toBe("FETCH_BLOCKED");
+    expect(JSON.stringify(blocked.body)).not.toContain("token=private");
+  });
   it("add_asset accepts an https URL; blocked addresses are refused", async () => {
     const { call } = await start();
     const created = await call("create_presentation", {

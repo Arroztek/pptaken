@@ -120,6 +120,7 @@ export interface CoreDeps {
   convertPptx?: PptxConverter;
   /** Ingest-time vendoring of external resources (ADR-022). Without it, external URLs are left to the sanitizer. */
   vendor?: VendorFetcher;
+  optimizeImage?: Ctx["optimizeImage"];
   /** Trust lineage policy (ADR-024): automatic approval of edits to already-approved code. Off without it. */
   trust?: TrustPolicy;
   /** Public-link secrets (ADR-026), from the server's crypto. Without it links cannot be created or resolved. */
@@ -219,7 +220,14 @@ export interface Core {
   /** `decks:write`. Downloads an image once through the vendoring fetcher (ADR-022) and stores it as an asset. */
   addAssetFromUrl(
     p: Principal,
-    input: { presentationId: string; url: string; filename?: string },
+    input: {
+      presentationId: string;
+      url: string;
+      filename?: string;
+      optimize?: boolean;
+      temporary?: boolean;
+      mediaType?: string;
+    },
     call?: CallContext,
   ): Promise<AddAssetResult>;
   /** `decks:write`. Creates a presentation from a whole HTML document (an agent's artifact, ADR-022). */
@@ -368,6 +376,7 @@ export function createCore(deps: CoreDeps): Core {
     ids: deps.ids,
     config: resolveConfig(deps.config),
     vendor: deps.vendor,
+    optimizeImage: deps.optimizeImage,
     trust: deps.trust,
     shareSecrets: deps.shareSecrets,
   };

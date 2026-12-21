@@ -255,6 +255,20 @@ export const updateSlidesInput = z.strictObject({
 export const deletePresentationInput = z.strictObject({ presentation_id: presentationId });
 
 export const addAssetInput = z.strictObject({
+  file: z
+    .strictObject({
+      download_url: z.string().min(1).max(16384),
+      file_id: z.string().min(1).max(1024),
+      mime_type: z.string().max(100).optional(),
+      file_name: z.string().max(255).optional(),
+    })
+    .optional(),
+  optimize: z
+    .boolean()
+    .optional()
+    .describe(
+      "Resize to fit 1920×1080 and strip metadata on static images. Defaults to true for attachments, false for source.",
+    ),
   presentation_id: presentationId,
   filename: z.string().max(255).optional().describe('Informational, e.g. "logo.png".'),
   source: z
@@ -279,7 +293,8 @@ export const addAssetInput = z.strictObject({
           "An https URL of the image instead of base64: the server downloads it once and stores it (at most 8 MB).",
         ),
     })
-    .describe("The image: { base64, media_type } or { url }."),
+    .optional()
+    .describe("Instead of file: { base64, media_type } or { url }."),
 });
 
 export const importHtmlDeckInput = z.strictObject({

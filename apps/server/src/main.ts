@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Entry point: `pptaken` (serve, the default), `pptaken reset-password`, `pptaken backup <dir>`.
+import { migrateBlobs } from "./blobs.js";
 import { backup, resetPassword } from "./cli.js";
 import { ConfigError, loadConfig, type ServerConfig } from "./config.js";
 import { createLogger } from "./logger.js";
@@ -10,6 +11,7 @@ const USAGE = `Usage:
   pptaken                    start the server
   pptaken reset-password     set a new owner password (reads it from the terminal or stdin)
     --clear-presenter-password   also remove the presenter password (ends every presenter unlock)
+  pptaken migrate-blobs to-s3|from-s3   copy and verify blobs with the server stopped
   pptaken backup <dir>       write a consistent copy of the database and the blobs to a new directory
 
 Configuration (environment): PPTAKEN_PUBLIC_URL, PPTAKEN_PORT (8080), PPTAKEN_DATA_DIR (./data),
@@ -74,6 +76,8 @@ async function main(argv: string[]): Promise<number> {
       clearPresenterPassword: rest.includes("--clear-presenter-password"),
     });
   }
+  if (command === "migrate-blobs")
+    return migrateBlobs(config, rest.length === 1 ? rest[0] : undefined);
   if (command === "backup") return backup(config, rest[0]);
   process.stderr.write(`Unknown command "${command}".\n\n${USAGE}`);
   return 2;

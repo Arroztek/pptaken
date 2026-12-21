@@ -10,7 +10,7 @@
 //   LICENSE, LICENSE-APACHE-2.0.txt, THIRD-PARTY-NOTICES.md   (generated; the licence gate can stop the build)
 //   npm-shrinkwrap.json   pins better-sqlite3 and its dependencies to the versions and hashes in pnpm-lock.yaml
 //
-// better-sqlite3 stays external: it is a native addon, installed by npm as the package's only dependency.
+// Native modules better-sqlite3 and sharp stay external.
 // Bundler: esbuild, pinned exactly in package.json and already in the workspace lockfile (used by Vite and tsx), so
 // it adds no new third-party code to the supply chain. No minification: the output stays readable and auditable.
 import {
@@ -77,8 +77,13 @@ if (pkg.dependencies?.["better-sqlite3"] !== storagePkg.dependencies?.["better-s
     `better-sqlite3 must be pinned to the same version as @pptaken/storage-sqlite (${storagePkg.dependencies?.["better-sqlite3"]}).`,
   );
 }
-if (Object.keys(pkg.dependencies ?? {}).join() !== "better-sqlite3") {
-  fail("the published package must depend on better-sqlite3 only (everything else is bundled).");
+if (
+  Object.keys(pkg.dependencies ?? {}).join() !== "better-sqlite3,sharp" ||
+  pkg.dependencies.sharp !== serverPkg.dependencies.sharp
+) {
+  fail(
+    "the published package must depend on matching better-sqlite3 and sharp versions only (everything else is bundled).",
+  );
 }
 
 rmSync(dist, { recursive: true, force: true });
@@ -135,7 +140,7 @@ const result = await build({
   format: "esm",
   target: "node22",
   // The native SQLite addon is installed by npm; ws's optional native helpers are looked up at runtime and skipped.
-  external: ["better-sqlite3", "bufferutil", "utf-8-validate"],
+  external: ["better-sqlite3", "sharp", "bufferutil", "utf-8-validate"],
   // CommonJS dependencies (ws, …) call require() for Node built-ins: give the ESM bundle a real one.
   banner: {
     js: 'import { createRequire as __pptakenCreateRequire } from "node:module";\nconst require = __pptakenCreateRequire(import.meta.url);',
@@ -152,7 +157,7 @@ if (result.errors.length > 0) fail("esbuild reported errors");
 
 // The bundle must not depend on anything but Node built-ins and better-sqlite3, nor read files the way the
 // workspace does (import.meta.resolve of workspace packages, createRequire on JSON data).
-const ALLOWED_EXTERNAL = new Set(["better-sqlite3", "bufferutil", "utf-8-validate"]);
+const ALLOWED_EXTERNAL = new Set(["better-sqlite3", "sharp", "bufferutil", "utf-8-validate"]);
 for (const file of ["app/cli.js", "app/worker.js"]) {
   const code = readFileSync(join(dist, file), "utf8");
   const output = Object.entries(result.metafile.outputs).find(([path]) =>
@@ -316,7 +321,13 @@ const sqliteDir = packageDirFrom(at("packages/storage-sqlite"), "better-sqlite3"
 const sqlite = componentFromDir(sqliteDir, "npm dependency (installed separately, native)");
 sqlite.note =
   "Installed by npm next to this package (not bundled). It includes SQLite, which is in the public domain (https://sqlite.org/copyright.html).";
-extra.push(sqlite);
+extra.push(
+  sqlite,
+  componentFromDir(
+    packageDirFrom(at("apps/server"), "sharp"),
+    "npm dependency (installed separately, native)",
+  ),
+);
 
 const components = { thirdParty: [...thirdParty, ...extra], firstParty };
 enforceGate(components);

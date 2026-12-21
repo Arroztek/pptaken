@@ -25,6 +25,7 @@ import {
   ConfigError,
   createLogger,
   loadConfig,
+  migrateBlobs,
   type RunningServer,
   resetPassword,
   startServer,
@@ -328,6 +329,7 @@ async function maintenance(args: ParsedArgs): Promise<number> {
     }
     throw error;
   }
+  if (args.command === "migrate-blobs") return migrateBlobs(config, args.positionals[0]);
   if (args.command === "backup") return backup(config, args.positionals[0]);
   return resetPassword(config, { clearPresenterPassword: args.flags.clearPresenterPassword });
 }

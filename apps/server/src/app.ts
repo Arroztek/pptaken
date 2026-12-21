@@ -3,7 +3,7 @@
 // Hono app with the cross-cutting controls (Host validation, security headers, body limits, rate limits, logs).
 
 import { randomBytes, randomUUID } from "node:crypto";
-import { chmodSync, existsSync, mkdirSync } from "node:fs";
+import { chmodSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import {
   createLocalAuth,
@@ -15,7 +15,6 @@ import {
   SignInThrottle,
   TokenBucketLimiter,
 } from "@pptaken/auth-local";
-import { openFsBlobStore } from "@pptaken/blob-fs";
 import {
   createCore,
   createLiveSessions,
@@ -35,6 +34,7 @@ import {
 } from "@pptaken/storage-sqlite";
 import { Hono } from "hono";
 import { bodyLimit } from "hono/body-limit";
+import { openBlobs } from "./blobs.js";
 import { ConfigError, type ServerConfig } from "./config.js";
 import type { AppEnv, Clock, Services } from "./context.js";
 import {
@@ -49,6 +49,7 @@ import {
   publicOrigin,
   requestHost,
 } from "./http.js";
+import { optimizeImage } from "./images.js";
 import { createLogger, type Logger, type LogSink } from "./logger.js";
 import { createPptxConverter } from "./pptx.js";
 import { guestPlayerPage } from "./presenter-unlock.js";
@@ -166,10 +167,7 @@ export async function createServer(
       backup: storage.migration.backupPath,
     });
   }
-  const blobs = await openFsBlobStore({
-    root: join(config.dataDir, "blobs"),
-    maxBlobBytes: 10 * 1024 * 1024,
-  });
+  const blobs = await openBlobs(config);
   const ids = createUlidGenerator((n) => new Uint8Array(randomBytes(n)), clock);
   const vendor =
     options.vendorFetcher ??
@@ -202,7 +200,8 @@ export async function createServer(
     },
     vendor,
     store: storage,
-    blobs,
+    blobs: blobs.store,
+    optimizeImage,
     clock,
     ids,
     config: {
@@ -514,11 +513,11 @@ export async function createServer(
 
   // Operations.
   app.get("/healthz", (c) => c.json({ status: "ok" }));
-  app.get("/readyz", (c) => {
+  app.get("/readyz", async (c) => {
     if (closing) return c.json({ status: "shutting_down" }, 503);
     try {
       storage.schemaVersion();
-      if (!existsSync(join(config.dataDir, "blobs"))) throw new Error("blob directory missing");
+      await blobs.ready();
       return c.json({ status: "ready" });
     } catch (error) {
       logger.error("not ready", { error: String(error) });
@@ -621,6 +620,7 @@ export async function createServer(
       if (cleanup !== null) clearInterval(cleanup);
       clearInterval(sweeper);
       realtime.close();
+      blobs.close();
       await storage.close();
     },
   };

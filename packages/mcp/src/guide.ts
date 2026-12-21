@@ -63,7 +63,7 @@ Bundled (no download): ${FONT_CATALOG.join(", ")}; list those in \`theme.fonts\`
 - Hidden steps keep their space, so the layout never jumps. Elements without data-step are always visible.
 
 ## Images
-1. Create the presentation, then call \`add_asset\` with \`presentation_id\`, \`filename\` and \`source: { base64, media_type }\` (PNG, JPEG, WebP, AVIF or GIF; at most 1 MB decoded per call; prefer WebP or AVIF).
+1. For an image attachment supplied by the client, use the top-level \`file\` on \`add_asset\` (never paste the temporary URL into slide HTML). Otherwise use the HTTPS or base64 source below. Create the presentation, then call \`add_asset\` with \`presentation_id\`, \`filename\` and \`source: { base64, media_type }\` (PNG, JPEG, WebP, AVIF or GIF; at most 1 MB decoded per call; prefer WebP or AVIF).
 2. Use the returned \`ref\` (\`asset:<sha256>\`) in \`<img src="asset:…">\` or \`background-image:url(asset:…)\` and save it with \`update_slides\`.
 - Or put an https image URL directly in \`<img src>\`/\`url()\`, or call \`add_asset\` with \`source: { url }\`: the server downloads it once. SVG files are not vendored: write the SVG inline.
 

@@ -67,8 +67,8 @@ with this data folder, 4 data folder not usable, 5 Node.js too old, 6 the SQLite
 
 ## Requirements and limits
 
-- Node.js 22 or newer on Windows, macOS or Linux (glibc or musl), x64 or arm64. The only dependency,
-  [better-sqlite3](https://github.com/WiseLibs/better-sqlite3), ships ready-made binaries for those systems, so no
+- Node.js 22 or newer on Windows, macOS or Linux (glibc or musl), x64 or arm64. The native dependencies,
+  [better-sqlite3](https://github.com/WiseLibs/better-sqlite3) and [sharp](https://sharp.pixelplumbing.com/), ship binaries for those systems, so no
   compiler is needed. Other systems: use the Docker image.
 - It runs while the terminal is open: there is no background service, auto-start or auto-update yet.
 - By default only this computer can reach it. `--host 0.0.0.0` exposes it to your network over plain HTTP (no
@@ -81,7 +81,7 @@ with this data folder, 4 data folder not usable, 5 Node.js too old, 6 the SQLite
 Versions after 0.1.0 are meant to be built and published from GitHub Actions with
 [npm provenance](https://docs.npmjs.com/generating-provenance-statements) (the npm page then links the exact commit and
 workflow run, and `npm audit signatures` checks it); 0.1.0 was published by hand and has none. The package has no install scripts, and its `npm-shrinkwrap.json`
-pins its one dependency (and that dependency's own) to exact, hash-checked versions.
+pins `better-sqlite3`, `sharp` and their transitive dependencies to exact, hash-checked versions.
 
 ## Links
 

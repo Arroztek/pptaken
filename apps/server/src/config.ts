@@ -2,6 +2,7 @@
 // Configuration from environment variables (architecture §12), validated at startup with clear errors.
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import type { S3Options } from "@pptaken/blob-s3";
 import { configVar } from "./config-vars.js";
 import { runtimePaths } from "./runtime-paths.js";
 
@@ -18,6 +19,7 @@ function packageVersion(): string {
 
 export interface ServerConfig {
   version: string;
+  s3?: S3Options;
   /** Public origin, e.g. `https://slides.example.com` (no path, no trailing slash); null: derived per request. */
   publicUrl: string | null;
   /**
@@ -214,6 +216,33 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
     if (!/^[a-z0-9.-]+$/.test(h))
       throw new ConfigError(`PPTAKEN_ALLOWED_HOSTS: invalid host name "${h}"`);
   }
+  const driver = (env.PPTAKEN_STORAGE_DRIVER || "filesystem").toLowerCase();
+  if (driver !== "filesystem" && driver !== "s3")
+    throw new ConfigError("PPTAKEN_STORAGE_DRIVER must be filesystem or s3");
+  let s3: S3Options | undefined;
+  if (driver === "s3") {
+    const bucket = env.PPTAKEN_S3_BUCKET;
+    if (!bucket || !/^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$/.test(bucket) || bucket.includes(".."))
+      throw new ConfigError("PPTAKEN_S3_BUCKET must be a valid private bucket name");
+    const endpoint = env.PPTAKEN_S3_ENDPOINT
+      ? originOf("PPTAKEN_S3_ENDPOINT", env.PPTAKEN_S3_ENDPOINT)
+      : undefined;
+    const accessKeyId = env.PPTAKEN_S3_ACCESS_KEY;
+    const secretAccessKey = env.PPTAKEN_S3_SECRET_KEY;
+    if (Boolean(accessKeyId) !== Boolean(secretAccessKey))
+      throw new ConfigError(
+        "PPTAKEN_S3_ACCESS_KEY and PPTAKEN_S3_SECRET_KEY must be provided together",
+      );
+    s3 = {
+      bucket,
+      region: env.PPTAKEN_S3_REGION || "us-east-1",
+      forcePathStyle: env.PPTAKEN_S3_PATH_STYLE
+        ? bool("PPTAKEN_S3_PATH_STYLE", env.PPTAKEN_S3_PATH_STYLE)
+        : !!endpoint,
+      ...(endpoint ? { endpoint } : {}),
+      ...(accessKeyId && secretAccessKey ? { credentials: { accessKeyId, secretAccessKey } } : {}),
+    };
+  }
   const vendor = (env.PPTAKEN_VENDOR_FETCH || "on").toLowerCase();
   if (vendor !== "on" && vendor !== "off") {
     throw new ConfigError('PPTAKEN_VENDOR_FETCH must be "on" (default) or "off"');
@@ -239,6 +268,7 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
   };
   return {
     version: packageVersion(),
+    ...(s3 ? { s3 } : {}),
     vendorFetch: vendor === "on",
     questions: questions === "on",
     vendorAllowHosts: hostList("PPTAKEN_VENDOR_ALLOW_HOSTS"),

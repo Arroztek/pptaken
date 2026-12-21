@@ -30,6 +30,7 @@ export interface Ctx {
   config: CoreConfig;
   /** Ingest-time vendoring (ADR-022); without it external references are left to the sanitizer. */
   vendor?: VendorFetcher | undefined;
+  optimizeImage?: ((bytes: Uint8Array, maxPixels: number) => Promise<Uint8Array>) | undefined;
   /** Trust lineage policy (ADR-024); without it no edit is ever approved automatically. */
   trust?: TrustPolicy | undefined;
   /** Public-link secrets (ADR-026); without it links cannot be created and no secret resolves. */

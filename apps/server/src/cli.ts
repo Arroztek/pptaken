@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Maintenance commands run inside the container: `pptaken reset-password` and `pptaken backup <dir>`.
+
 import { randomBytes } from "node:crypto";
 import { cpSync, existsSync, mkdirSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -17,6 +18,7 @@ import {
   createSqliteOAuthStore,
   openSqliteStorage,
 } from "@pptaken/storage-sqlite";
+import { copyBlobs, localBlobs, openBlobs } from "./blobs.js";
 import type { ServerConfig } from "./config.js";
 
 /** Reads one line from stdin; on a terminal the typed characters are not echoed. */
@@ -150,7 +152,14 @@ export async function backup(config: ServerConfig, target: string | undefined): 
     await storage.close();
   }
   const blobs = join(config.dataDir, "blobs");
-  if (existsSync(join(blobs, "sha256"))) {
+  if (config.s3) {
+    const source = await openBlobs(config);
+    try {
+      await copyBlobs(source.store, await localBlobs(dir));
+    } finally {
+      source.close();
+    }
+  } else if (existsSync(join(blobs, "sha256"))) {
     // Blobs are immutable and written atomically (temp file + rename), so a plain copy is consistent; skip temp files.
     cpSync(join(blobs, "sha256"), join(dir, "blobs", "sha256"), { recursive: true });
   }

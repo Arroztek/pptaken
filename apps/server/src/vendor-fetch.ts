@@ -294,7 +294,7 @@ export function createVendorFetcher(options: VendorFetcherOptions): VendorFetche
         );
       }
       const key = `${request.kind} ${request.url}`;
-      const hit = cache.get(key);
+      const hit = request.temporary ? undefined : cache.get(key);
       if (hit !== undefined && now() - hit.at < cacheTtl) {
         return {
           ...hit.result,
@@ -331,7 +331,7 @@ export function createVendorFetcher(options: VendorFetcherOptions): VendorFetche
             bytes: answer.bytes,
             contentType: answer.contentType,
           };
-          if (cacheBytes > 0 && answer.bytes.length <= cacheBytes / 4) {
+          if (!request.temporary && cacheBytes > 0 && answer.bytes.length <= cacheBytes / 4) {
             const old = cache.get(key);
             if (old !== undefined) cached -= old.result.bytes.length;
             cache.delete(key);
