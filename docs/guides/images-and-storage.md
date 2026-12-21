@@ -8,6 +8,8 @@ Create the presentation first. Call `add_asset` with `presentation_id` and **one
 | `source: { url }` over HTTPS | 8 MiB | Original |
 | `source: { base64, media_type }` | 1 MiB decoded | Original |
 
+Images already embedded as `data:image/{png,jpeg,gif,webp,avif};base64,…` in slide HTML (`<img src>`, SVG `<image href>`, `style`), slide or theme CSS (`url()`), or a document sent to `import_html_deck` need no `add_asset` call: every write decodes them, checks them like a downloaded image (content type, structure, 8 MiB, pixel limit; SVG refused), stores the original bytes in the configured backend, links them to the presentation under its quotas and rewrites them to `asset:…`. They need no network, so they work with `PPTAKEN_VENDOR_FETCH=off`. A rejected image is dropped with `VENDOR_FAILED`. Limits that still apply: `import_html_deck` takes at most 2 MB of HTML, `create_presentation` and `update_slides` at most 256 KB of HTML per slide (base64 included), and theme CSS is cut at 64 KB, so prefer `<img>` over CSS backgrounds for large embedded images.
+
 Set `optimize` explicitly to override the default. Static images are auto-oriented, fitted inside 1920×1080 without enlargement and encoded without the original metadata as WebP (AVIF for AVIF input). Multi-frame images retain the original bytes, including metadata. The content hash identifies the stored version. Uploading an original and an optimized version can produce different references.
 
 ## Connector support
@@ -15,6 +17,15 @@ Set `optimize` explicitly to override the default. Static images are auto-orient
 [ChatGPT](https://developers.openai.com/plugins/reference) discovers `file` via `openai/fileParams`. Refresh the connector's tools after upgrading. The host supplies `download_url`, `file_id` and optionally `mime_type` and `file_name`. PPTaken fetches the file immediately, bypassing its shared download cache. The server's external fetch switch, network restrictions and host lists still apply. If the link expired, attach the file again. A generated image is usable directly only if ChatGPT offers it as a file to the connector.
 
 [Claude's native uploads](https://claude.com/docs/connectors/building/files) use a different experimental extension, `io.modelcontextprotocol/files`. Manual URL connections cannot transfer native attachments. A directory listing, approved hosts and an eligible account are required. PPTaken does not advertise this extension. A future implementation needs `x-mcp-file`, per-call capability negotiation, an `input_required` response, an authenticated single-use upload target, and a second tool call that verifies the digest and binds the file to the same principal and presentation. An Anthropic file ID is not a download URL. Use HTTPS or base64 when the client has access to the actual source.
+
+### Images in Claude artifacts
+
+Each instance has its own URL, so Claude's file transfers are not an option (they require a fixed listed URL). No domain has to be registered for images that are already in an artifact, though. Claude's artifact pages cannot load or send to other hosts, so [they embed images as `data:` URIs](https://code.claude.com/docs/en/artifacts#page-constraints). MCP tool calls go through Claude's backend, not the artifact's sandbox, so the CSP does not apply to them. Two routes reach the instance's storage:
+
+1. **Claude sends the artifact.** Ask Claude to import the artifact into PPTaken. It calls `import_html_deck` with the whole HTML, and the embedded images are stored as described above. The model has to write the base64 as tool arguments, which costs output tokens. This suits small images. For large photos, prefer an https URL or `add_asset`.
+2. **The artifact sends itself (not yet tried against Claude).** Artifacts that may call the viewer's connectors ([connector calls](https://code.claude.com/docs/en/artifacts#pull-live-data-with-mcp-connectors)) can offer a button. The button calls the PPTaken connector's `import_html_deck` with `"<!doctype html>" + document.documentElement.outerHTML`. The bytes never pass through the model. The viewer approves the connector, and the call runs with the viewer's own PPTaken sign-in. Claude's artifact runtime limits a page's tool input to about 1 MiB, which includes the HTML and its base64 images. Images created at runtime (for example on a `<canvas>`) are not in the HTML until the page converts them with `toDataURL("image/webp")`.
+
+Claude Code can also use `add_asset` with `source: { base64 }` for an image on disk (up to 1 MiB) or `source: { url }`.
 
 ## Storage in Docker Compose
 

@@ -92,6 +92,34 @@ describe("import_html_deck over MCP", () => {
     expect(review.libs[0].bytes).toBe(Buffer.byteLength(LIB_SOURCE));
   });
 
+  it("stores images embedded as data: URIs and serves them, with external downloads off", async () => {
+    const { call, h, cookie, cdn } = await start({ PPTAKEN_VENDOR_FETCH: "off" });
+    const png = Buffer.from(
+      "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+      "base64",
+    );
+    const html = `<!doctype html><html><body><section class="slide"><h1>Chart</h1><img alt="plot" src="data:image/png;base64,${png.toString("base64")}"></section><section class="slide"><h1>End</h1></section></body></html>`;
+    const r = await call("import_html_deck", { html });
+    expect(r.isError).toBe(false);
+    expect(r.body.vendored).toEqual([
+      expect.objectContaining({ kind: "image", url: "data:image/png;base64", status: "vendored" }),
+    ]);
+    expect(cdn.requests).toEqual([]);
+    const id = r.body.presentation_id as string;
+    const { url } = await (
+      await h.api("GET", `/api/v1/decks/${id}/content-url`, { cookie })
+    ).json();
+    const doc = await (
+      await h.server.app.request(String(url).replace(/^https?:\/\/[^/]+/, ORIGIN))
+    ).text();
+    expect(doc).not.toContain("data:image/png");
+    const src = /<img [^>]*src="([^"]+\/[0-9a-f]{64})"/.exec(doc)?.[1] ?? "";
+    const asset = await h.server.app.request(src.replace(/^https?:\/\/[^/]+/, ORIGIN));
+    expect(asset.status).toBe(200);
+    expect(asset.headers.get("content-type")).toBe("image/png");
+    expect(Buffer.from(await asset.arrayBuffer()).equals(png)).toBe(true);
+  });
+
   it("serves the vendored font, never the vendored script, from the asset route", async () => {
     const { call, h, cookie } = await start();
     const r = await call("import_html_deck", { html: ARTIFACT });

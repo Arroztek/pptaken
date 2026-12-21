@@ -9,9 +9,11 @@ import {
   bestSrcsetCandidate,
   externalUrlOf,
   importHtmlArtifact,
+  isDataImageUri,
   sanitizeDeck,
   sanitizeSlideHtml,
   transformCssExternals,
+  transformDataImages,
   transformHtmlExternals,
 } from "../src/index.js";
 
@@ -308,5 +310,52 @@ describe("HTML artifact importer", () => {
     );
     expect(scriptProblem(r.script ?? "")).toBeNull();
     expect(r.script).toContain("<\\u0073cript");
+  });
+});
+
+describe("embedded images (data: URIs)", () => {
+  const PNG = "data:image/png;base64,iVBORw0KGgo=";
+  const ref = `asset:${"a".repeat(64)}`;
+
+  it("recognises raster base64 data URIs only", () => {
+    expect(isDataImageUri(` ${PNG} `)).toBe(true);
+    expect(isDataImageUri("data:image/jpeg;base64,AA")).toBe(true);
+    for (const raw of [
+      "data:image/svg+xml;base64,PHN2Zz4=",
+      "data:image/png,%89PNG",
+      "data:text/html;base64,AA",
+      "https://i.example/a.png",
+    ]) {
+      expect(isDataImageUri(raw)).toBe(false);
+    }
+  });
+
+  it("finds and rewrites img src, SVG image href and style url() in HTML, and nothing else", () => {
+    const html = `<img alt="a" src="${PNG}"><svg><image href="${PNG}"/></svg><div style="background:url('${PNG}')"></div><a href="${PNG}">x</a><img alt="u" src="https://i.example/a.png"><p>${PNG}</p>`;
+    const scan = transformDataImages(html, "html");
+    expect(scan.uris).toEqual([PNG]);
+    expect(scan.text).toBe(html);
+    const out = transformDataImages(html, "html", () => ref).text;
+    expect(out.match(new RegExp(ref, "g"))).toHaveLength(3);
+    expect(out).toContain(`<a href="${PNG}">`);
+    expect(out).toContain("https://i.example/a.png");
+    expect(out).toContain(`<p>${PNG}</p>`);
+  });
+
+  it("drops the attribute in HTML and leaves CSS to the sanitizer on a null resolution", () => {
+    expect(transformDataImages(`<img alt="a" src="${PNG}">`, "html", () => null).text).toBe(
+      '<img alt="a">',
+    );
+    const css = `.a{background:url(${PNG})}`;
+    expect(transformDataImages(css, "stylesheet", () => null).text).toBe(css);
+    expect(transformDataImages(css, "stylesheet", () => ref).text).toBe(
+      `.a{background:url(${ref})}`,
+    );
+  });
+
+  it("ignores text without embedded images and unparsable CSS", () => {
+    expect(transformDataImages("<p>hola</p>", "html", () => ref).text).toBe("<p>hola</p>");
+    const deep = `${"a{".repeat(100)}background:url(${PNG})${"}".repeat(100)}`;
+    expect(transformDataImages(deep, "stylesheet", () => ref).text).toBe(deep);
   });
 });

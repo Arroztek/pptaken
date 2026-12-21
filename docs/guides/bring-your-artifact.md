@@ -18,7 +18,9 @@ which external files were copied, and warnings.
 2. **Fonts, images, stylesheets, libraries.** Every https resource is downloaded **once** by your PPTaken, checked,
    stored and the slides point to the stored copy. Nobody who watches your presentation (or its offline copy)
    contacts Google Fonts, the CDN or the image host. The presentation page in the panel lists them under
-   **Vendored resources**, with where each one came from.
+   **Vendored resources**, with where each one came from. Images embedded in the page as `data:` URIs (what Claude
+   artifacts usually do) are stored as files of the presentation in the same way, without any download. See
+   [Images in Claude artifacts](images-and-storage.md#images-in-claude-artifacts) for the limits.
 3. **Code.** Inline scripts and `onclick=…` handlers become the presentation's script; CDN libraries become its
    libraries. **Nothing runs until you review and approve it** in the panel (see
    [Interactive presentations](interactive-decks.md)); until then, and on phones, exports and offline copies, you see

@@ -969,7 +969,7 @@
   {
     "name": "import_html_deck",
     "title": "Import an HTML artifact as a presentation",
-    "description": "Creates a presentation from a whole HTML document as you would write it in an artifact (inline <style>, Google Fonts <link>, CDN <script src>, https images, inline scripts). The server splits it into slides (data-slide, class \"slide\", sibling <section>s, then <h1>/<h2>, else one slide), downloads every external resource once and stores it, and returns presentation_id, urls, the heuristic used, a vendoring report and warnings. Scripts never run until the owner approves them (interactive.approve_url). Use it when the user asks to send an existing artifact to PPTaken; prefer create_presentation when you write a new deck for PPTaken.",
+    "description": "Creates a presentation from a whole HTML document as you would write it in an artifact (inline <style>, Google Fonts <link>, CDN <script src>, https images, images embedded as base64 data: URIs, inline scripts). The server splits it into slides (data-slide, class \"slide\", sibling <section>s, then <h1>/<h2>, else one slide), downloads every external resource once and stores it with the embedded images, and returns presentation_id, urls, the heuristic used, a vendoring report and warnings. Scripts never run until the owner approves them (interactive.approve_url). Use it when the user asks to send an existing artifact to PPTaken; prefer create_presentation when you write a new deck for PPTaken.",
     "inputSchema": {
       "type": "object",
       "properties": {

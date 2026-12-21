@@ -10,6 +10,7 @@ import {
   type ExternalResolver,
   type ExtractedFontFace,
   transformCssExternals,
+  transformDataImages,
   transformHtmlExternals,
 } from "@pptaken/sanitizer";
 import {
@@ -184,6 +185,9 @@ export async function vendorDeckInput(
     const s = slides?.[i];
     return isObj(s) && typeof s.id === "string" ? s.id : undefined;
   };
+
+  // ---- 0. Embedded images (data: URIs; no network, so independent of the fetcher and its switch) -------------
+  await storeEmbeddedImages(ctx, principal, call, args.deckId, theme, slides, out, warn);
 
   // ---- 1. Scan --------------------------------------------------------------------------------------------
   let googleUrl: string | null = null;
@@ -738,6 +742,132 @@ export async function vendorDeckInput(
   return out;
 }
 
+const B64 = new Int16Array(128).fill(-1);
+for (const [i, c] of [
+  ..."ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/",
+].entries()) {
+  B64[c.charCodeAt(0)] = i;
+}
+
+/** Strict standard base64 (ASCII whitespace ignored, padding optional); `null` when it is not base64. */
+export function decodeBase64(text: string): Uint8Array | null {
+  const clean = text.replace(/[\t\n\f\r ]+/g, "").replace(/={1,2}$/, "");
+  if (clean.length % 4 === 1) return null;
+  const out = new Uint8Array(Math.floor((clean.length * 3) / 4));
+  let bits = 0;
+  let acc = 0;
+  let o = 0;
+  for (let i = 0; i < clean.length; i++) {
+    const code = clean.charCodeAt(i);
+    const v = code < 128 ? (B64[code] as number) : -1;
+    if (v < 0) return null;
+    acc = (acc << 6) | v;
+    bits += 6;
+    if (bits >= 8) {
+      bits -= 8;
+      out[o++] = (acc >> bits) & 0xff;
+    }
+  }
+  return out;
+}
+
+/**
+ * Stores the raster images embedded as `data:image/…;base64,` URIs in slide HTML/CSS and theme CSS (HTML artifacts,
+ * Claude's included, embed images this way because their sandbox cannot load other hosts) and rewrites each URI to
+ * `asset:<sha256>`. Each image gets the same content checks as a downloaded one (magic bytes, structure, 8 MB, pixel
+ * cap; SVG refused); the decoded bytes of one write share the vendoring byte budget. Assets are linked to the deck
+ * with the write, under the deck's quotas. A failure drops that image with `VENDOR_FAILED`; the write goes on.
+ */
+async function storeEmbeddedImages(
+  ctx: Ctx,
+  principal: Principal,
+  call: CallContext | undefined,
+  deckId: string,
+  theme: Record<string, unknown> | null,
+  slides: unknown[] | null,
+  out: VendorOutcome,
+  warn: (code: CoreWarning["code"], message: string, path?: string) => void,
+): Promise<void> {
+  type Field = { holder: Record<string, unknown>; key: string; context: "html" | "stylesheet" };
+  const fields: Field[] = [];
+  if (theme !== null && typeof theme.css === "string") {
+    fields.push({ holder: theme, key: "css", context: "stylesheet" });
+  }
+  for (const s of slides ?? []) {
+    if (!isObj(s)) continue;
+    if (typeof s.html === "string") fields.push({ holder: s, key: "html", context: "html" });
+    if (typeof s.css === "string") fields.push({ holder: s, key: "css", context: "stylesheet" });
+  }
+  const refs = new Map<string, string | null>();
+  for (const f of fields) {
+    for (const uri of transformDataImages(f.holder[f.key] as string, f.context).uris) {
+      refs.set(uri, null);
+    }
+  }
+  if (refs.size === 0) return;
+  let budget = ctx.config.vendor.maxBytes;
+  let stored = 0;
+  let storedBytes = 0;
+  let n = 0;
+  for (const uri of refs.keys()) {
+    n++;
+    const label = uri.slice(0, uri.indexOf(","));
+    try {
+      const bytes = decodeBase64(uri.slice(uri.indexOf(",") + 1));
+      if (bytes === null) throw new VendorError("bad-type", "The data URI is not valid base64");
+      budget -= bytes.length;
+      if (budget < 0) {
+        throw new VendorError(
+          "too-large",
+          `More than ${ctx.config.vendor.maxBytes} bytes of resources in one write`,
+        );
+      }
+      const checked = checkVendored("image", bytes, ctx.config.limits.maxImagePixels);
+      if (checked.kind !== "image") throw new VendorError("bad-type", "Not an image");
+      const sha256 = sha256Hex(bytes);
+      const put = await ctx.blobs.put(bytes, { maxBytes: VENDOR_MAX_BYTES.image });
+      if (put.sha256 !== sha256)
+        throw new VendorError("fetch-failed", "The file could not be stored");
+      refs.set(uri, `asset:${sha256}`);
+      stored++;
+      storedBytes += bytes.length;
+      if (!out.assets.some((a) => a.sha256 === sha256)) {
+        out.assets.push({
+          sha256,
+          mediaType: checked.mediaType,
+          bytes: bytes.length,
+          width: checked.width,
+          height: checked.height,
+        });
+      }
+      out.report.push({
+        kind: "image",
+        url: label,
+        status: "vendored",
+        bytes: bytes.length,
+        sha256,
+      });
+    } catch (error) {
+      const code: VendorErrorCode = isVendorError(error) ? error.code : "bad-type";
+      const message = error instanceof Error ? error.message : "Invalid image";
+      out.report.push({ kind: "image", url: label, status: "failed", error: code, message });
+      warn("VENDOR_FAILED", `Embedded image #${n} (${label}) was not stored (${code}): ${message}`);
+    }
+  }
+  for (const f of fields) {
+    f.holder[f.key] = transformDataImages(
+      f.holder[f.key] as string,
+      f.context,
+      (uri) => refs.get(uri) ?? null,
+    ).text;
+  }
+  await audit(ctx, ctx.store, principal, call, "vendor.embedded", `deck:${deckId}`, "ok", {
+    images: refs.size,
+    stored,
+    bytes: storedBytes,
+  });
+}
+
 /**
  * Re-reads a resource vendored by an earlier revision of the deck, when it is still linked to THIS deck and its
  * blob is stored, and the stored kind matches (provenance is never trusted on its own: an imported archive could
@@ -964,6 +1094,24 @@ export function probeEnvelope(input: unknown): unknown {
       /^(?:https?:)?\/\//i.test(entry.trim())
         ? { name: "pending", sha256: sha256Hex(new Uint8Array([i & 255, (i >> 8) & 255, 7])) }
         : entry,
+    );
+  }
+  // Embedded images are stored before the final validation; a placeholder keeps their base64 out of the length
+  // limits of slide HTML and CSS (each image is limited and checked on its own).
+  const placeholder = (text: unknown, context: "html" | "stylesheet") =>
+    typeof text === "string" ? transformDataImages(text, context, () => "data:,").text : text;
+  if (isObj(env.theme) && typeof env.theme.css === "string") {
+    env.theme = { ...env.theme, css: placeholder(env.theme.css, "stylesheet") };
+  }
+  if (Array.isArray(env.slides)) {
+    env.slides = env.slides.map((s) =>
+      isObj(s)
+        ? {
+            ...s,
+            ...(typeof s.html === "string" ? { html: placeholder(s.html, "html") } : {}),
+            ...(typeof s.css === "string" ? { css: placeholder(s.css, "stylesheet") } : {}),
+          }
+        : s,
     );
   }
   delete env.vendored;

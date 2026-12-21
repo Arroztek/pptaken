@@ -10,6 +10,7 @@ import type { SanitizerProfile } from "./policy.js";
 import type { Warning } from "./warnings.js";
 
 export { type CssOptions, type CssResult, sanitizeCss, withVendoredFonts } from "./css.js";
+export * from "./data-images.js";
 export * from "./external.js";
 export { type HtmlOptions, type HtmlResult, sanitizeSlideHtml } from "./html.js";
 export * from "./importer.js";

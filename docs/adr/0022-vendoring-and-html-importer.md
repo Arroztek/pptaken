@@ -35,6 +35,11 @@ contains a third-party URL that is used at view time; the original URL is kept a
 | image | `<img src/srcset>`, `<picture><source>`, SVG `<image href>`, CSS `url()` (stylesheets and `style`) | asset `image/png|jpeg|gif|webp|avif` | `asset:<sha256>` |
 | script | `libs` entries that are https URLs, `<script src>` in slide HTML or an imported document | asset `text/javascript` (inlined, never served) | `libs[]` `{ name, version, sha256, source, finalUrl, bytes }` |
 
+Addendum (2026-12-21): raster images embedded as `data:image/…;base64,` in the same places are decoded at write time
+(no network, independent of the switch below), checked like a fetched image, stored as assets and rewritten to
+`asset:<sha256>`; their base64 does not count toward the slide HTML/CSS length checked before vendoring. See
+[images and storage](../guides/images-and-storage.md#images-in-claude-artifacts).
+
 Unsupported, removed with a specific warning telling the agent why and what to do instead: video, audio, iframes,
 embeds, objects (no network at view time), ES modules (`type=module`, files with top-level `import`/`export`:
 use the UMD/IIFE build), SVG image URLs (inline the SVG instead: an SVG file can carry markup), relative URLs

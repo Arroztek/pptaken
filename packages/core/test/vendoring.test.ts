@@ -426,6 +426,86 @@ describe("vendoring on write (ADR-022)", () => {
   });
 });
 
+describe("embedded images (data: URIs)", () => {
+  const b64 = (bytes: Uint8Array) => Buffer.from(bytes).toString("base64");
+  const PNG = `data:image/png;base64,${b64(pngBytes())}`;
+
+  it("stores data: images of HTML, style attributes and CSS as assets, without any fetcher", async () => {
+    const { core, store } = createTestCore();
+    const r = await core.createPresentation(agent, {
+      title: "Embedded",
+      theme: { css: `.bg{background:url("${PNG}") center/cover}` },
+      slides: [
+        {
+          html: `<img alt="a" src="${PNG}"><div style="background-image:url(${PNG})"></div>`,
+          css: `.x{background:url(${PNG})}`,
+        },
+      ],
+    });
+    expect(r.warnings.filter((w) => w.code.startsWith("VENDOR"))).toEqual([]);
+    const rev = await core.getRevision(owner, { presentationId: r.presentationId, revision: 1 });
+    const doc = rev.document;
+    expect(JSON.stringify(doc)).not.toContain("data:image");
+    expect(doc.slides[0]?.html).toMatch(/<img [^>]*src="asset:[0-9a-f]{64}"/);
+    expect(doc.slides[0]?.html).toMatch(/url\(asset:[0-9a-f]{64}\)/);
+    expect(doc.theme?.css).toMatch(/url\(asset:[0-9a-f]{64}\)/);
+    const assets = await core.listAssets(agent, { presentationId: r.presentationId });
+    expect(assets.map((a) => a.mediaType)).toEqual(["image/png"]);
+    expect(r.vendored).toEqual([
+      expect.objectContaining({ kind: "image", url: "data:image/png;base64", status: "vendored" }),
+    ]);
+    expect(doc.vendored).toBeUndefined();
+    const audit: AuditEntry[] = await store.audit.list(owner.workspaceId, { limit: 50 });
+    expect(audit.find((e) => e.action === "vendor.embedded")?.detail).toMatchObject({ stored: 1 });
+  });
+
+  it("drops an SVG, a corrupt image and invalid base64 with VENDOR_FAILED and keeps the write", async () => {
+    const { core } = createTestCore();
+    const svg = `data:image/png;base64,${b64(enc('<svg xmlns="http://www.w3.org/2000/svg"/>'))}`;
+    const junk = `data:image/png;base64,${b64(new Uint8Array([...pngBytes(), 1, 2, 3]))}`;
+    const r = await core.createPresentation(agent, {
+      title: "Bad",
+      slides: [
+        {
+          html: `<img alt="s" src="${svg}"><img alt="j" src="${junk}"><img alt="b" src="data:image/png;base64,***">`,
+        },
+      ],
+    });
+    expect(r.warnings.filter((w) => w.code === "VENDOR_FAILED")).toHaveLength(3);
+    expect(r.vendored.map((v) => v.status)).toEqual(["failed", "failed", "failed"]);
+    const rev = await core.getRevision(owner, { presentationId: r.presentationId, revision: 1 });
+    expect(rev.document.slides[0]?.html).not.toContain("data:");
+    expect(await core.listAssets(agent, { presentationId: r.presentationId })).toEqual([]);
+  });
+
+  it("works with the fetcher switched off and on update_slides", async () => {
+    const { fetcher, calls } = fakeFetcher({}, false);
+    const { core } = createTestCore({ vendor: fetcher });
+    const d = await core.createPresentation(agent, { title: "U", slides: [{ html: "<p>x</p>" }] });
+    await core.updateSlides(agent, {
+      presentationId: d.presentationId,
+      expectedRevision: 1,
+      upsert: [{ html: `<img alt="" src="${PNG}">` }],
+    });
+    expect(calls).toEqual([]);
+    const rev = await core.getRevision(owner, { presentationId: d.presentationId, revision: 2 });
+    expect(rev.document.slides[1]?.html).toMatch(/src="asset:[0-9a-f]{64}"/);
+  });
+
+  it("imports an artifact whose embedded image makes a slide larger than the HTML limit", async () => {
+    const { core } = createTestCore();
+    const big = `data:image/png;base64,${b64(pngBytes(64, 64, 300 * 1024))}`;
+    const r = await core.importHtml(agent, {
+      html: `<!doctype html><html><body><section class="slide"><h1>A</h1><img alt="big" src="${big}"></section><section class="slide"><h1>B</h1></section></body></html>`,
+    });
+    expect(r.slideCount).toBe(2);
+    const rev = await core.getRevision(owner, { presentationId: r.presentationId, revision: 1 });
+    expect(rev.document.slides[0]?.html).toMatch(/src="asset:[0-9a-f]{64}"/);
+    const assets = await core.listAssets(agent, { presentationId: r.presentationId });
+    expect(assets[0]?.bytes).toBeGreaterThan(300 * 1024);
+  });
+});
+
 describe("scripts digest with a deck script (ADR-022)", () => {
   const slides = [{ id: "a", title: "", html: "<p>a</p>", script: "1;" }];
   it("keeps the digest of decks without a deck script and changes with it", () => {
