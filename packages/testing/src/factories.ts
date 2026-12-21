@@ -164,6 +164,8 @@ export function createTestCore(
     seed?: number;
     /** PowerPoint converter for `importPptx`. */
     convertPptx?: PptxConverter;
+    /** Image processor applied to uploads that ask for it and to embedded images. */
+    optimizeImage?: (bytes: Uint8Array, maxPixels: number) => Promise<Uint8Array>;
     /** Ingest-time vendoring fetcher (ADR-022); tests pass a fake network. */
     vendor?: VendorFetcher;
     /** Trust lineage policy (ADR-024): automatic approval of edits to already-approved code. */
@@ -184,6 +186,7 @@ export function createTestCore(
     ...(options.config === undefined ? {} : { config: options.config }),
     ...(options.convertPptx === undefined ? {} : { convertPptx: options.convertPptx }),
     ...(options.vendor === undefined ? {} : { vendor: options.vendor }),
+    ...(options.optimizeImage === undefined ? {} : { optimizeImage: options.optimizeImage }),
     ...(options.trust === undefined ? {} : { trust: options.trust }),
     ...(options.shareSecrets === null
       ? {}

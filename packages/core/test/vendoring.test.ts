@@ -14,7 +14,7 @@ import {
   type VendorFetcher,
   type VendorFetchRequest,
 } from "@pptaken/core";
-import { agentPrincipal, createTestCore, pngBytes } from "@pptaken/testing";
+import { agentPrincipal, createTestCore, pngBytes, webpBytes } from "@pptaken/testing";
 import { describe, expect, it } from "vitest";
 
 const enc = (text: string) => new TextEncoder().encode(text);
@@ -457,6 +457,29 @@ describe("embedded images (data: URIs)", () => {
     expect(doc.vendored).toBeUndefined();
     const audit: AuditEntry[] = await store.audit.list(owner.workspaceId, { limit: 50 });
     expect(audit.find((e) => e.action === "vendor.embedded")?.detail).toMatchObject({ stored: 1 });
+  });
+
+  it("optimizes embedded images and keeps the original when the optimizer fails", async () => {
+    const run = async (optimizeImage: (bytes: Uint8Array) => Promise<Uint8Array>) => {
+      const { core } = createTestCore({ optimizeImage });
+      const r = await core.createPresentation(agent, {
+        title: "O",
+        slides: [{ html: `<img alt="" src="${PNG}">` }],
+      });
+      expect(r.warnings.filter((w) => w.code.startsWith("VENDOR"))).toEqual([]);
+      return core.listAssets(agent, { presentationId: r.presentationId });
+    };
+    const optimized = await run(async () => webpBytes());
+    expect(optimized).toEqual([
+      expect.objectContaining({ mediaType: "image/webp", bytes: webpBytes().length }),
+    ]);
+    const original = expect.objectContaining({ mediaType: "image/png", bytes: pngBytes().length });
+    expect(
+      await run(async () => {
+        throw new Error("busy");
+      }),
+    ).toEqual([original]);
+    expect(await run(async () => enc("not an image"))).toEqual([original]);
   });
 
   it("drops an SVG, a corrupt image and invalid base64 with VENDOR_FAILED and keeps the write", async () => {

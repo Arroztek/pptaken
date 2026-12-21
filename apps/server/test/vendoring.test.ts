@@ -116,8 +116,9 @@ describe("import_html_deck over MCP", () => {
     const src = /<img [^>]*src="([^"]+\/[0-9a-f]{64})"/.exec(doc)?.[1] ?? "";
     const asset = await h.server.app.request(src.replace(/^https?:\/\/[^/]+/, ORIGIN));
     expect(asset.status).toBe(200);
-    expect(asset.headers.get("content-type")).toBe("image/png");
-    expect(Buffer.from(await asset.arrayBuffer()).equals(png)).toBe(true);
+    expect(asset.headers.get("content-type")).toBe("image/webp");
+    const stored = Buffer.from(await asset.arrayBuffer());
+    expect(stored.subarray(8, 12).toString("ascii")).toBe("WEBP");
   });
 
   it("serves the vendored font, never the vendored script, from the asset route", async () => {

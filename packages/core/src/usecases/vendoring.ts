@@ -775,8 +775,8 @@ export function decodeBase64(text: string): Uint8Array | null {
  * Stores the raster images embedded as `data:image/…;base64,` URIs in slide HTML/CSS and theme CSS (HTML artifacts,
  * Claude's included, embed images this way because their sandbox cannot load other hosts) and rewrites each URI to
  * `asset:<sha256>`. Each image gets the same content checks as a downloaded one (magic bytes, structure, 8 MB, pixel
- * cap; SVG refused); the decoded bytes of one write share the vendoring byte budget. Assets are linked to the deck
- * with the write, under the deck's quotas. A failure drops that image with `VENDOR_FAILED`; the write goes on.
+ * cap; SVG refused); the decoded bytes of one write share the vendoring byte budget. When an image optimizer is
+ * configured it is applied, and the original is stored if it fails. Assets are linked to the deck with the write, under the deck's quotas. A failure drops that image with `VENDOR_FAILED`; the write goes on.
  */
 async function storeEmbeddedImages(
   ctx: Ctx,
@@ -822,20 +822,34 @@ async function storeEmbeddedImages(
           `More than ${ctx.config.vendor.maxBytes} bytes of resources in one write`,
         );
       }
-      const checked = checkVendored("image", bytes, ctx.config.limits.maxImagePixels);
+      let checked = checkVendored("image", bytes, ctx.config.limits.maxImagePixels);
       if (checked.kind !== "image") throw new VendorError("bad-type", "Not an image");
-      const sha256 = sha256Hex(bytes);
-      const put = await ctx.blobs.put(bytes, { maxBytes: VENDOR_MAX_BYTES.image });
+      let data = bytes;
+      if (ctx.optimizeImage) {
+        // Best effort: a busy or failing processor keeps the original, which already passed the checks.
+        try {
+          const optimized = await ctx.optimizeImage(bytes, ctx.config.limits.maxImagePixels);
+          const result = checkVendored("image", optimized, ctx.config.limits.maxImagePixels);
+          if (result.kind === "image" && optimized.length <= VENDOR_MAX_BYTES.image) {
+            data = optimized;
+            checked = result;
+          }
+        } catch {
+          // Keep the original.
+        }
+      }
+      const sha256 = sha256Hex(data);
+      const put = await ctx.blobs.put(data, { maxBytes: VENDOR_MAX_BYTES.image });
       if (put.sha256 !== sha256)
         throw new VendorError("fetch-failed", "The file could not be stored");
       refs.set(uri, `asset:${sha256}`);
       stored++;
-      storedBytes += bytes.length;
+      storedBytes += data.length;
       if (!out.assets.some((a) => a.sha256 === sha256)) {
         out.assets.push({
           sha256,
           mediaType: checked.mediaType,
-          bytes: bytes.length,
+          bytes: data.length,
           width: checked.width,
           height: checked.height,
         });
@@ -844,7 +858,7 @@ async function storeEmbeddedImages(
         kind: "image",
         url: label,
         status: "vendored",
-        bytes: bytes.length,
+        bytes: data.length,
         sha256,
       });
     } catch (error) {

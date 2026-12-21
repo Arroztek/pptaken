@@ -36,7 +36,8 @@ contains a third-party URL that is used at view time; the original URL is kept a
 | script | `libs` entries that are https URLs, `<script src>` in slide HTML or an imported document | asset `text/javascript` (inlined, never served) | `libs[]` `{ name, version, sha256, source, finalUrl, bytes }` |
 
 Addendum (2026-12-21): raster images embedded as `data:image/…;base64,` in the same places are decoded at write time
-(no network, independent of the switch below), checked like a fetched image, stored as assets and rewritten to
+(no network, independent of the switch below), checked like a fetched image, optimized (the original is kept if the
+optimizer fails), stored as assets and rewritten to
 `asset:<sha256>`; their base64 does not count toward the slide HTML/CSS length checked before vendoring. See
 [images and storage](../guides/images-and-storage.md#images-in-claude-artifacts).
 
