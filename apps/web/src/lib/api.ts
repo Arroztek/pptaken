@@ -564,7 +564,7 @@ export interface ApiClient {
   createToken(name: string, scopes?: readonly string[]): Promise<CreatedToken>;
   listTokens(): Promise<TokenListItem[]>;
   revokeToken(id: string): Promise<void>;
-  connectStatus(): Promise<ConnectStatus>;
+  connectStatus(provider?: string): Promise<ConnectStatus>;
   listDecks(params?: { cursor?: string | null; q?: string }): Promise<DeckPage>;
   /** The cover URLs of up to 24 decks in one call; decks without a cover (gone, no slides) are left out. */
   deckCovers(ids: readonly string[]): Promise<DeckCover[]>;
@@ -711,7 +711,12 @@ export function createApi(
     async revokeToken(id) {
       await request("DELETE", `/tokens/${encodeURIComponent(id)}`, null);
     },
-    connectStatus: () => request("GET", "/connect/status", connectStatus),
+    connectStatus: (provider) =>
+      request(
+        "GET",
+        provider ? `/connect/status?provider=${encodeURIComponent(provider)}` : "/connect/status",
+        connectStatus,
+      ),
     listDecks(params = {}) {
       const query = new URLSearchParams();
       if (params.cursor) query.set("cursor", params.cursor);

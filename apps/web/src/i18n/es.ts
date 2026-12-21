@@ -19,7 +19,7 @@ export const webEs: WebDictionary = {
   nav: {
     label: "Panel",
     decks: "Presentaciones",
-    connect: "Conectar Claude",
+    connect: "Conectar agente de IA",
     apps: "Apps conectadas",
     security: "Seguridad",
     settings: "Configuración",
@@ -74,7 +74,7 @@ export const webEs: WebDictionary = {
     required: "Escribe tu contraseña.",
   },
   connect: {
-    pageTitle: "Conectar Claude",
+    pageTitle: "Conectar agente de IA",
     title: "Conecta {name}.",
     lead: "Tres pasos, más o menos un minuto. Después pídele a {name} una presentación y aparecerá aquí.",
     providerLabel: "Elige tu app de IA",
@@ -88,9 +88,9 @@ export const webEs: WebDictionary = {
       "En Claude en la web: Plugins en la barra lateral → Agregar → Agregar conector personalizado.",
     step2Name: "Ponle de nombre PPTaken, pega la dirección y continúa.",
     step2ChatgptMode:
-      "En ChatGPT: Configuración → Apps → Configuración avanzada y activa el modo Desarrollador. Los nombres de los menús pueden cambiar según tu plan.",
+      "En ChatGPT web, ve a Configuración → Apps → Configuración avanzada. Activa el modo de desarrollador si tu espacio de trabajo lo permite.",
     step2ChatgptCreate:
-      "Presiona Crear, ponle de nombre PPTaken, pega la dirección y elige inicio de sesión (OAuth) como autenticación.",
+      "Vuelve a Apps y crea una app llamada PPTaken. Pega la dirección en el campo URL del servidor y elige OAuth. Deja en blanco el ID y el secreto del cliente.",
     step2CursorOpen:
       "En Cursor: Configuración → Herramientas y agrega un servidor personalizado. Se abre un archivo de configuración.",
     step2CursorPaste: "Pega esta configuración, guarda el archivo y continúa.",
@@ -98,7 +98,7 @@ export const webEs: WebDictionary = {
     step3Title: "Permite el acceso.",
     step3Text:
       "{name} abre una página de PPTaken en tu navegador. Presiona Permitir y vuelve aquí.",
-    publicOk: "Claude puede llegar a este PPTaken desde internet.",
+    publicOk: "Tu agente puede llegar a este PPTaken desde internet.",
     publicMissingTitle: "{name} todavía no puede llegar a este PPTaken.",
     publicMissingText:
       "Solo se puede abrir desde esta computadora o esta red. Usa una app que corra en esta computadora, como Cursor o Claude Code (en Desarrolladores), o pide a quien instaló PPTaken que lo publique con una dirección segura (https).",
@@ -106,7 +106,7 @@ export const webEs: WebDictionary = {
     waitingHint: "Puedes dejar esta pestaña abierta. Se actualiza sola.",
     connectedTitle: "{name} está conectado.",
     connectedText: "{client} se conectó {ago}.",
-    yourAgent: "Claude",
+    yourAgent: "Tu agente",
     pollError: "No se puede llegar a PPTaken. Lo intentamos de nuevo en un momento.",
     managedThere:
       "Las apps que conectas aparecen en Apps conectadas, donde puedes desconectarlas cuando quieras.",
@@ -152,7 +152,7 @@ export const webEs: WebDictionary = {
     lastCall: "Última llamada: {tool}.",
   },
   decks: {
-    lead: "Claude las crea. Tú las presentas.",
+    lead: "Tu IA las crea. Tú las presentas.",
     slides: "{n} diapositivas",
     slidesOne: "1 diapositiva",
     edited: "editada {ago}",
@@ -167,9 +167,9 @@ export const webEs: WebDictionary = {
     clearSearch: "Borrar búsqueda",
     noneTitle: "Todavía no hay presentaciones.",
     noneText:
-      "Pídele a Claude que cree una presentación. Aparece aquí en cuanto está lista. Prueba este pedido:",
+      "Pídele a tu agente que cree una presentación. Aparece aquí en cuanto está lista. Prueba este pedido:",
     copyExample: "Copiar este pedido",
-    connectClaude: "Primero conecta Claude",
+    connectAgent: "Conectar agente de IA",
     examplePrompt:
       "Crea una presentación de 5 diapositivas sobre la historia de la imprenta. Usa PPTaken.",
     offlineCopies: "Copias sin conexión en este dispositivo: {n}. Se borran al cerrar sesión.",
@@ -206,22 +206,22 @@ export const webEs: WebDictionary = {
     statusOff: "Lista · versión simple",
     readyInteractive: "Sus partes interactivas están permitidas.",
     needsOkText:
-      "Claude agregó partes interactivas, como botones o gráficos. Por seguridad quedan apagadas hasta que las permitas. Mientras tanto se muestra la versión simple.",
+      "Tu agente agregó partes interactivas, como botones o gráficos. Por seguridad quedan apagadas hasta que las permitas. Mientras tanto se muestra la versión simple.",
     needsOkNewLib:
       "Necesita una pieza nueva de un sitio externo para funcionar (por ejemplo, para dibujar gráficos). Las piezas externas nuevas siempre necesitan tu OK una vez.",
     needsOkChanged:
-      "Claude cambió las partes interactivas. Elegiste revisar cada cambio en Configuración.",
+      "Tu agente cambió las partes interactivas. Elegiste revisar cada cambio en Configuración.",
     allow: "Permitir las partes interactivas",
     seeWhatRuns: "Ver qué se va a ejecutar",
     hideWhatRuns: "Ocultar lo que se va a ejecutar",
     offText:
       "Las partes interactivas están apagadas en este PPTaken, así que todos ven la versión simple. No tienes que hacer nada.",
-    autoLine: "Claude la actualizó {when}; se permitió automáticamente.",
+    autoLine: "Tu agente la actualizó {when}; se permitió automáticamente.",
     reviewChanges: "Revisar cambios",
     hideChanges: "Ocultar cambios",
     problemsText:
-      "Algunas partes interactivas no funcionaron cuando presentaste. Copia un mensaje para Claude y así puede arreglarlas. Este aviso se va cuando lo borras.",
-    copyForClaude: "Copiar un mensaje para Claude",
+      "Algunas partes interactivas no funcionaron cuando presentaste. Copia un mensaje para tu agente y así puede arreglarlas. Este aviso se va cuando lo borras.",
+    copyForAgent: "Copiar un mensaje para tu agente",
     clearProblems: "Borrar",
     clearedToast: "Listo.",
     turnOff: "Apagar las partes interactivas de esta presentación",
@@ -232,13 +232,13 @@ export const webEs: WebDictionary = {
     turnedOffToast: "Partes interactivas apagadas en esta presentación.",
     allowedToast: "Permitido. Ya puedes presentar.",
     changedWhileOpen:
-      "Claude cambió esta presentación hace un momento. Revísala otra vez y luego permite.",
+      "Tu agente cambió esta presentación hace un momento. Revísala otra vez y luego permite.",
     moreActions: "Más",
     download: "Descargar",
     delete: "Mover a la papelera",
     codeTitle: "Qué se va a ejecutar",
     codeText:
-      "El código que Claude escribió para las partes interactivas. Solo se ejecuta en tu navegador mientras presentas y no puede acceder a internet.",
+      "El código que tu agente escribió para las partes interactivas. Solo se ejecuta en tu navegador mientras presentas y no puede acceder a internet.",
     changesTitle: "Cambios desde tu último OK",
     changesText: "A la izquierda, lo que permitiste antes. A la derecha, lo que se ejecuta ahora.",
     before: "Antes",
@@ -246,15 +246,15 @@ export const webEs: WebDictionary = {
     noChange: "Sin cambios en esta parte.",
     filesTitle: "Archivos guardados de la web",
     filesSummary:
-      "Claude enlazó {n} archivos de la web. PPTaken guardó una copia, así tu público nunca se conecta a esos sitios.",
+      "Tu agente enlazó {n} archivos de la web. PPTaken guardó una copia, así tu público nunca se conecta a esos sitios.",
     filesSummaryOne:
-      "Claude enlazó 1 archivo de la web. PPTaken guardó una copia, así tu público nunca se conecta a ese sitio.",
-    filesFailed: "{n} no se pudieron guardar y quedaron fuera. Claude recibió el motivo.",
-    filesFailedOne: "1 no se pudo guardar y quedó fuera. Claude recibió el motivo.",
+      "Tu agente enlazó 1 archivo de la web. PPTaken guardó una copia, así tu público nunca se conecta a ese sitio.",
+    filesFailed: "{n} no se pudieron guardar y quedaron fuera. Tu agente recibió el motivo.",
+    filesFailedOne: "1 no se pudo guardar y quedó fuera. Tu agente recibió el motivo.",
     filesOff:
-      "Este PPTaken no guarda archivos de la web. Se le pidió a Claude que los incluya en la presentación.",
+      "Este PPTaken no guarda archivos de la web. Se le pidió a tu agente que los incluya en la presentación.",
     syntaxNote:
-      "Algunas partes interactivas tienen errores y quizá no funcionen. Claude puede arreglarlas; igual puedes permitirlas ahora.",
+      "Algunas partes interactivas tienen errores y quizá no funcionen. Tu agente puede arreglarlas; igual puedes permitirlas ahora.",
     syntaxCheck: "Permitir de todos modos",
     presenterNote: "¿Vas a presentar en una pantalla donde no iniciaste sesión?",
     presenterLink: "Configura una contraseña de presentador",
@@ -288,7 +288,7 @@ export const webEs: WebDictionary = {
     labelHint: "Por ejemplo, para quién es.",
     labelPlaceholder: "Resultados del T3 para Ana",
     freezeLabel: "Congelar esta versión",
-    freezeHint: "Los cambios que Claude haga después no llegan a este enlace.",
+    freezeHint: "Los cambios que tu agente haga después no llegan a este enlace.",
     create: "Crear enlace",
     readyView: "Enlace listo. Quien lo tenga puede verla.",
     readyPresenter: "Enlace listo. Envíalo solo a la persona que va a presentar.",
@@ -340,14 +340,14 @@ export const webEs: WebDictionary = {
   approve: {
     pageTitle: "Permitir partes interactivas",
     title: "¿Permitir las partes interactivas de «{title}»?",
-    lead: "Claude agregó partes interactivas a esta presentación, como botones, gráficos o pequeñas animaciones.",
+    lead: "Tu agente agregó partes interactivas a esta presentación, como botones, gráficos o pequeñas animaciones.",
     leadNewLib:
       "Esta presentación necesita una pieza nueva de un sitio externo para funcionar (por ejemplo, para dibujar gráficos).",
     safe: "Solo se ejecutan en tu navegador mientras presentas. No pueden acceder a internet ni a tus archivos, y puedes apagarlas cuando quieras.",
     allow: "Permitir",
     notNow: "Ahora no",
     doneTitle: "Listo. Ya puedes presentar.",
-    doneAuto: "Claude puede seguir mejorándola; los cambios normales no te lo volverán a pedir.",
+    doneAuto: "Tu agente puede seguir mejorándola; los cambios normales no te lo volverán a pedir.",
     doneEvery: "Te lo pediremos de nuevo cuando cambien las partes interactivas.",
     present: "Presentar",
     openDeck: "Abrir la presentación",
@@ -386,7 +386,7 @@ export const webEs: WebDictionary = {
   apps: {
     title: "Apps conectadas",
     subtitle:
-      "Apps que permitiste usar tu PPTaken, como Claude. Desconecta una y se detiene al instante.",
+      "Apps que permitiste usar tu PPTaken, como Claude o ChatGPT. Desconecta una y se detiene al instante.",
     colName: "App",
     colRedirect: "Vuelve a",
     colAccess: "Puede",
@@ -403,8 +403,8 @@ export const webEs: WebDictionary = {
     confirmText: "Pierde el acceso al instante. Para usarla otra vez, conéctala de nuevo.",
     disconnected: "App desconectada.",
     emptyTitle: "No hay apps conectadas.",
-    emptyText: "Cuando conectes Claude y presiones Permitir, aparecerá aquí.",
-    connectClaude: "Conectar Claude",
+    emptyText: "Cuando autorices una app, aparecerá aquí.",
+    connectAgent: "Conectar agente de IA",
   },
   keys: {
     advancedTitle: "Avanzado: claves de acceso",
@@ -451,7 +451,7 @@ export const webEs: WebDictionary = {
     loopbackText:
       "El acceso va a un programa que escucha en {host} en la computadora que abre el enlace. Permítelo solo si tú acabas de iniciar esta conexión, por ejemplo desde Claude Code.",
     webTitle: "Permite solo apps en las que confíes.",
-    webText: "Lo que cree en PPTaken se verá como si Claude lo hubiera hecho para ti.",
+    webText: "Esta app puede crear presentaciones en tu espacio de trabajo.",
     scopesTitle: "Podrá",
     scopesHint: "Desmarca lo que no quieras permitir.",
     scopeRead: "Ver y leer tus presentaciones",
@@ -528,7 +528,7 @@ export const webEs: WebDictionary = {
     interactiveTitle: "Presentaciones interactivas",
     autoLabel: "Permitir automáticamente las actualizaciones interactivas",
     autoHint:
-      "Después de que permitas una vez las partes interactivas de una presentación, los cambios que haga Claude siguen funcionando sin preguntarte. Las piezas nuevas de sitios externos siempre preguntan antes.",
+      "Después de que permitas una vez las partes interactivas de una presentación, los cambios que haga tu agente siguen funcionando sin preguntarte. Las piezas nuevas de sitios externos siempre preguntan antes.",
     autoOnToast: "Las actualizaciones se permiten automáticamente.",
     autoOffToast: "Te preguntaremos en cada cambio.",
     autoError: "No se pudo guardar. Vuelve a intentarlo.",

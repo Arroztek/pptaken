@@ -20,7 +20,7 @@ export const webEn = {
   nav: {
     label: "Panel",
     decks: "Presentations",
-    connect: "Connect Claude",
+    connect: "Connect an AI agent",
     apps: "Connected apps",
     security: "Security",
     settings: "Settings",
@@ -74,7 +74,7 @@ export const webEn = {
     required: "Enter your password.",
   },
   connect: {
-    pageTitle: "Connect Claude",
+    pageTitle: "Connect an AI agent",
     title: "Connect {name}.",
     lead: "Three steps, about a minute. Then ask {name} for a presentation and it appears here.",
     providerLabel: "Choose your AI app",
@@ -87,16 +87,16 @@ export const webEn = {
     step2Web: "In Claude on the web: Plugins in the sidebar → Add → Add custom connector.",
     step2Name: "Name it PPTaken, paste the address and continue.",
     step2ChatgptMode:
-      "In ChatGPT: Settings → Apps → Advanced settings, then turn on Developer mode. Menu names can change between plans.",
+      "In ChatGPT on the web, go to Settings → Apps → Advanced settings. Turn on Developer mode if your workspace allows it.",
     step2ChatgptCreate:
-      "Press Create, name it PPTaken, paste the address and choose sign-in (OAuth) as the authentication.",
+      "Go back to Apps and create an app named PPTaken. Paste the address in the server URL field and choose OAuth. Leave the client ID and secret blank.",
     step2CursorOpen:
       "In Cursor: Settings → Tools, then add a new custom server. A configuration file opens.",
     step2CursorPaste: "Paste this configuration, save the file and continue.",
     configLabel: "Configuration for {name}",
     step3Title: "Allow access.",
     step3Text: "{name} opens a PPTaken page in your browser. Press Allow, then come back here.",
-    publicOk: "Claude can reach this PPTaken from the internet.",
+    publicOk: "Your agent can reach this PPTaken from the internet.",
     publicMissingTitle: "{name} cannot reach this PPTaken yet.",
     publicMissingText:
       "It is only reachable from this computer or network. Use an app that runs on this computer, such as Cursor or Claude Code (under Developer), or ask whoever installed PPTaken to publish it with a secure (https) address.",
@@ -104,7 +104,7 @@ export const webEn = {
     waitingHint: "You can leave this tab open. It updates on its own.",
     connectedTitle: "{name} is connected.",
     connectedText: "{client} connected {ago}.",
-    yourAgent: "Claude",
+    yourAgent: "Your agent",
     pollError: "Cannot reach PPTaken. Checking again in a moment.",
     managedThere:
       "Apps you connect show up in Connected apps, where you can disconnect them at any time.",
@@ -147,7 +147,7 @@ export const webEn = {
     lastCall: "Last call: {tool}.",
   },
   decks: {
-    lead: "Claude makes them. You present them.",
+    lead: "Your AI designs them. You present them.",
     slides: "{n} slides",
     slidesOne: "1 slide",
     edited: "edited {ago}",
@@ -162,9 +162,9 @@ export const webEn = {
     clearSearch: "Clear search",
     noneTitle: "No presentations yet.",
     noneText:
-      "Ask Claude to create a presentation. It appears here the moment it is ready. Try this request:",
+      "Ask your agent to create a presentation. It appears here the moment it is ready. Try this request:",
     copyExample: "Copy this request",
-    connectClaude: "Connect Claude first",
+    connectAgent: "Connect an AI agent",
     examplePrompt:
       "Create a 5-slide presentation about the history of the printing press. Use PPTaken.",
     offlineCopies: "Offline copies on this device: {n}. They are deleted when you sign out.",
@@ -201,22 +201,22 @@ export const webEn = {
     statusOff: "Ready · simple version",
     readyInteractive: "Its interactive parts are allowed.",
     needsOkText:
-      "Claude added interactive parts, like buttons or charts. For safety they stay off until you allow them. Until then the simple version is shown.",
+      "Your agent added interactive parts, like buttons or charts. For safety they stay off until you allow them. Until then the simple version is shown.",
     needsOkNewLib:
       "It needs a new piece from an outside site to work (for example, to draw charts). New outside pieces always need your OK once.",
     needsOkChanged:
-      "Claude changed the interactive parts. You chose to check every change in Settings.",
+      "Your agent changed the interactive parts. You chose to check every change in Settings.",
     allow: "Allow the interactive parts",
     seeWhatRuns: "See what will run",
     hideWhatRuns: "Hide what will run",
     offText:
       "Interactive parts are turned off on this PPTaken, so everyone sees the simple version. Nothing to do here.",
-    autoLine: "Updated by Claude {when}; allowed automatically.",
+    autoLine: "Updated by your agent {when}; allowed automatically.",
     reviewChanges: "Review changes",
     hideChanges: "Hide changes",
     problemsText:
-      "Some interactive parts did not work when you presented. Copy a message for Claude so it can fix them. This note goes away when you clear it.",
-    copyForClaude: "Copy a message for Claude",
+      "Some interactive parts did not work when you presented. Copy a message for your agent so it can fix them. This note goes away when you clear it.",
+    copyForAgent: "Copy a message for your agent",
     clearProblems: "Clear",
     clearedToast: "Cleared.",
     turnOff: "Turn interactive parts off for this presentation",
@@ -226,13 +226,14 @@ export const webEn = {
     turnOffConfirm: "Turn off",
     turnedOffToast: "Interactive parts turned off for this presentation.",
     allowedToast: "Allowed. You can present.",
-    changedWhileOpen: "Claude changed this presentation a moment ago. Check it again, then allow.",
+    changedWhileOpen:
+      "Your agent changed this presentation a moment ago. Check it again, then allow.",
     moreActions: "More",
     download: "Download",
     delete: "Move to trash",
     codeTitle: "What will run",
     codeText:
-      "The code Claude wrote for the interactive parts. It runs only in your browser while you present, and it cannot reach the internet.",
+      "The code your agent wrote for the interactive parts. It runs only in your browser while you present, and it cannot reach the internet.",
     changesTitle: "Changes since your last OK",
     changesText: "On the left, what you allowed before. On the right, what runs now.",
     before: "Before",
@@ -240,15 +241,15 @@ export const webEn = {
     noChange: "No change in this part.",
     filesTitle: "Files saved from the web",
     filesSummary:
-      "Claude linked to {n} files on the web. PPTaken saved a copy, so your audience never contacts those sites.",
+      "Your agent linked to {n} files on the web. PPTaken saved a copy, so your audience never contacts those sites.",
     filesSummaryOne:
-      "Claude linked to 1 file on the web. PPTaken saved a copy, so your audience never contacts that site.",
-    filesFailed: "{n} could not be saved and were left out. Claude was told why.",
-    filesFailedOne: "1 could not be saved and was left out. Claude was told why.",
+      "Your agent linked to 1 file on the web. PPTaken saved a copy, so your audience never contacts that site.",
+    filesFailed: "{n} could not be saved and were left out. Your agent was told why.",
+    filesFailedOne: "1 could not be saved and was left out. Your agent was told why.",
     filesOff:
-      "This PPTaken does not save files from the web. Claude was told to include them instead.",
+      "This PPTaken does not save files from the web. Your agent was told to include them instead.",
     syntaxNote:
-      "Some interactive parts have mistakes and may not work. Claude can fix them; you can still allow them now.",
+      "Some interactive parts have mistakes and may not work. Your agent can fix them; you can still allow them now.",
     syntaxCheck: "Allow anyway",
     presenterNote: "Presenting on a screen where you are not signed in?",
     presenterLink: "Set a presenter password",
@@ -280,7 +281,7 @@ export const webEn = {
     labelHint: "For example, who it is for.",
     labelPlaceholder: "Q3 review for Ana",
     freezeLabel: "Freeze this version",
-    freezeHint: "Later changes by Claude do not reach this link.",
+    freezeHint: "Later changes by your agent do not reach this link.",
     create: "Create link",
     readyView: "Link ready. Anyone who has it can watch.",
     readyPresenter: "Link ready. Send it only to the person who will present.",
@@ -332,14 +333,14 @@ export const webEn = {
   approve: {
     pageTitle: "Allow interactive parts",
     title: "Allow the interactive parts of “{title}”?",
-    lead: "Claude added interactive parts to this presentation, like buttons, charts or small animations.",
+    lead: "Your agent added interactive parts to this presentation, like buttons, charts or small animations.",
     leadNewLib:
       "This presentation needs one new piece from an outside site to work (for example, to draw charts).",
     safe: "They run only in your browser while you present. They cannot reach the internet or your files, and you can turn them off at any time.",
     allow: "Allow",
     notNow: "Not now",
     doneTitle: "Done. You can present.",
-    doneAuto: "Claude can keep improving it; normal edits will not ask again.",
+    doneAuto: "Your agent can keep improving it; normal edits will not ask again.",
     doneEvery: "You will be asked again when the interactive parts change.",
     present: "Present",
     openDeck: "Open the presentation",
@@ -378,7 +379,7 @@ export const webEn = {
   apps: {
     title: "Connected apps",
     subtitle:
-      "Apps you allowed to use your PPTaken, like Claude. Disconnect one and it stops at once.",
+      "Apps you allowed to use your PPTaken, like Claude or ChatGPT. Disconnect one and it stops at once.",
     colName: "App",
     colRedirect: "Returns to",
     colAccess: "Can",
@@ -395,8 +396,8 @@ export const webEn = {
     confirmText: "It loses access right away. To use it again, connect it again.",
     disconnected: "App disconnected.",
     emptyTitle: "No connected apps.",
-    emptyText: "When you connect Claude and press Allow, it shows up here.",
-    connectClaude: "Connect Claude",
+    emptyText: "Apps appear here once you allow access.",
+    connectAgent: "Connect an AI agent",
   },
   keys: {
     advancedTitle: "Advanced: access keys",
@@ -443,7 +444,7 @@ export const webEn = {
     loopbackText:
       "Access goes to a program listening on {host} on the computer that opens the link. Allow it only if you started this connection yourself just now, for example from Claude Code.",
     webTitle: "Only allow apps you trust.",
-    webText: "Anything it creates in PPTaken will look as if Claude made it for you.",
+    webText: "This app can create presentations in your workspace.",
     scopesTitle: "It will be able to",
     scopesHint: "Untick anything you do not want to allow.",
     scopeRead: "List and read your presentations",
@@ -517,7 +518,7 @@ export const webEn = {
     interactiveTitle: "Interactive presentations",
     autoLabel: "Allow interactive updates automatically",
     autoHint:
-      "After you allow a presentation's interactive parts once, Claude's later edits keep working without asking. New pieces from outside sites always ask first.",
+      "After you allow a presentation's interactive parts once, your agent's later edits keep working without asking. New pieces from outside sites always ask first.",
     autoOnToast: "Updates are allowed automatically.",
     autoOffToast: "You will be asked for every change.",
     autoError: "The setting could not be saved. Try again.",

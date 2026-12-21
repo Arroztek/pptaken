@@ -95,7 +95,8 @@ export function makeOAuthRequests(n, now = Date.now()) {
       },
       redirectUri,
       redirectHost: new URL(redirectUri).host,
-      redirectKind: kind,
+      redirectKind: kind === "claude" ? "provider" : kind,
+      provider: kind === "claude" ? { id: "claude", label: "Claude" } : null,
       scopes: DEFAULT_SCOPES,
       expiresAt: new Date(now + 10 * 60_000).toISOString(),
     };
@@ -809,7 +810,9 @@ async function handleApi(state, req, res, url) {
 
   if (method === "GET" && path === "/connect/status") {
     const connected =
-      state.firstTokenAt !== null && Date.now() - state.firstTokenAt >= state.connectDelayMs;
+      (!url.searchParams.has("provider") || url.searchParams.get("provider") === "claude") &&
+      state.firstTokenAt !== null &&
+      Date.now() - state.firstTokenAt >= state.connectDelayMs;
     if (connected) {
       const first = state.tokens[0];
       if (first && !first.lastUsedAt)

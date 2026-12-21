@@ -62,16 +62,15 @@ test.describe("presentations", () => {
     await signIn(page, mock);
     await page.goto(`${mock.url}/decks`);
     await expect(page.getByRole("heading", { name: "No presentations yet." })).toBeVisible();
-    await expect(page.getByText(/Ask Claude to create a presentation/)).toBeVisible();
+    await expect(page.getByText(/Ask your agent to create a presentation/)).toBeVisible();
     await expect(page.getByTestId("example-prompt")).toHaveText(/^Create a 5-slide presentation/);
     const copy = page.getByRole("button", { name: "Copy this request" });
     await expect(copy).toHaveClass(/ppt-btn--primary/);
     await copy.click();
     await expect.poll(() => clipboardText(page)).toMatch(/^Create a 5-slide presentation/);
-    await expect(page.getByRole("link", { name: "Connect Claude first" })).toHaveAttribute(
-      "href",
-      "/welcome",
-    );
+    await expect(
+      page.getByRole("main").getByRole("link", { name: "Connect an AI agent" }),
+    ).toHaveAttribute("href", "/welcome");
   });
 
   test.describe("populated", () => {

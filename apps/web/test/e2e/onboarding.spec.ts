@@ -86,6 +86,12 @@ test.describe("first run", () => {
     await page.waitForTimeout(2500);
     expect(mock.state.log.filter((r) => r.path === "/connect/status").length).toBe(polls);
 
+    await page.getByRole("tab", { name: "ChatGPT" }).click();
+    await expect(page.getByText("Waiting for ChatGPT…")).toBeVisible();
+    await expect(page.getByText(/choose OAuth/)).toBeVisible();
+    await expect(page.getByText("ChatGPT is connected.")).toHaveCount(0);
+    await page.getByRole("tab", { name: "Claude", exact: true }).click();
+    await expect(page.getByText("Claude is connected.")).toBeVisible();
     await page.getByRole("link", { name: "Go to presentations" }).click();
     await expect(page).toHaveURL(/\/decks$/);
     await expect(page.getByText("No presentations yet.")).toBeVisible();
@@ -99,9 +105,7 @@ test.describe("connect claude", () => {
     await signIn(page, mock);
     await page.goto(`${mock.url}/welcome`);
     await expect(page.getByText("Step 2 of 2")).toHaveCount(0);
-    await expect(
-      page.getByText("Claude on the web and Desktop cannot reach this PPTaken yet."),
-    ).toBeVisible();
+    await expect(page.getByText("Claude cannot reach this PPTaken yet.")).toBeVisible();
     await expect(page.locator(".ppt-notice--warning, .ppt-notice--danger")).toHaveCount(0);
     await expect(
       page.getByText(
@@ -117,9 +121,7 @@ test.describe("connect claude", () => {
     mock.state.https = true;
     await signIn(page, mock);
     await page.goto(`${mock.url}/welcome`);
-    await expect(
-      page.getByText("Claude on the web and Desktop cannot reach this PPTaken yet."),
-    ).toHaveCount(0);
+    await expect(page.getByText("Claude cannot reach this PPTaken yet.")).toHaveCount(0);
   });
 
   test("Developer › other MCP clients: access key on demand and a JSON example", async ({
@@ -156,7 +158,7 @@ test.describe("connect claude", () => {
     await page.keyboard.press("Home");
     await expect(code).toHaveAttribute("aria-selected", "true");
     await page.keyboard.press("Tab");
-    await expect(page.getByRole("tabpanel")).toBeFocused();
+    await expect(page.getByRole("tabpanel", { name: "Claude Code" })).toBeFocused();
   });
 
   test("secrets are dropped when leaving the page", async ({ page, mock }) => {

@@ -4,7 +4,14 @@
 import type { Page } from "@playwright/test";
 import { expect, noHorizontalOverflow, signIn, test } from "./fixtures";
 
-const NAV = ["Presentations", "Connect Claude", "Connected apps", "Security", "Settings"];
+const NAV = [
+  "Presentations",
+  "Connect an AI agent",
+  "Questions",
+  "Connected apps",
+  "Security",
+  "Settings",
+];
 
 /** WCAG contrast ratio of two computed CSS colors (opaque rgb/rgba). */
 async function contrast(page: Page, selector: string, fg: string, bgSelector: string, bg: string) {
@@ -43,7 +50,7 @@ test.describe("desktop sidebar", () => {
     await expect(nav).toHaveCount(1);
     await expect(nav.getByRole("list", { name: "Workspace" }).getByRole("link")).toHaveText([
       "Presentations",
-      "Connect Claude",
+      "Connect an AI agent",
     ]);
     await expect(nav.getByRole("list", { name: "Account" }).getByRole("link")).toHaveText([
       "Connected apps",
@@ -52,7 +59,7 @@ test.describe("desktop sidebar", () => {
     ]);
     // The old /tokens address lands on Connected apps.
     await expect(nav.locator("a[aria-current=page]")).toHaveText("Connected apps");
-    await expect(nav.locator("a svg")).toHaveCount(5);
+    await expect(nav.locator("a svg")).toHaveCount(NAV.length);
     // Status, theme and language live in the app bar (a banner), far from Sign out.
     const bar = page.getByRole("banner");
     await expect(bar).toHaveCount(1);
@@ -95,7 +102,7 @@ test.describe("desktop sidebar", () => {
     await page.goto(`${mock.url}/decks`);
     await expect(page.getByRole("heading", { level: 1, name: "Presentations" })).toBeVisible();
     const names: string[] = [];
-    for (let i = 0; i < 8; i++) {
+    for (let i = 0; i < NAV.length + 3; i++) {
       await page.keyboard.press("Tab");
       names.push(
         await page.evaluate(

@@ -53,7 +53,9 @@ test.describe("one-click approval link", () => {
     review.digest = "f".repeat(64);
     await page.getByRole("button", { name: "Allow", exact: true }).click();
     await expect(
-      page.getByText("Claude changed this presentation a moment ago. Check it again, then allow."),
+      page.getByText(
+        "Your agent changed this presentation a moment ago. Check it again, then allow.",
+      ),
     ).toBeVisible();
     expect(review.state).toBe("pending");
   });

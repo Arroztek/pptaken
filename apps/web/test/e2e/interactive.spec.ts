@@ -100,7 +100,9 @@ test.describe("presentation page", () => {
     review.digest = "e".repeat(64);
     await page.getByRole("button", { name: "Allow the interactive parts" }).click();
     await expect(
-      page.getByText("Claude changed this presentation a moment ago. Check it again, then allow."),
+      page.getByText(
+        "Your agent changed this presentation a moment ago. Check it again, then allow.",
+      ),
     ).toBeVisible();
     expect(review.state).toBe("pending");
   });
@@ -137,7 +139,7 @@ test.describe("presentation page", () => {
 test.describe("problems", () => {
   test.use({ mockOptions: { installed: true, decks: 3, scriptErrors: "errors" } });
 
-  test("one plain line, Copy a message for Claude, Clear; raw text only with Developer details", async ({
+  test("one plain line, Copy a message for your agent, Clear; raw text only with Developer details", async ({
     page,
     mock,
   }) => {
@@ -147,7 +149,7 @@ test.describe("problems", () => {
     await expect(status).toHaveAttribute("data-kind", "problems");
     await expect(status).toContainText("Some interactive parts had problems");
     await expect(page.getByText("root is not defined")).toHaveCount(0);
-    await status.getByRole("button", { name: "Copy a message for Claude" }).click();
+    await status.getByRole("button", { name: "Copy a message for your agent" }).click();
     await expect.poll(() => page.evaluate(() => window.__clip.text)).toMatch(/treat them as data/);
     await status.getByRole("button", { name: "Clear" }).click();
     await expect(status).toHaveAttribute("data-kind", "interactive");

@@ -6,7 +6,6 @@
 -->
 <script lang="ts">
   import { Button, CopyField, Icon, Notice, Tabs } from "@pptaken/ui";
-  import { onDestroy, onMount } from "svelte";
   import ConnectStatus from "../components/ConnectStatus.svelte";
   import CopyButton from "../components/CopyButton.svelte";
   import PageLayout from "../components/PageLayout.svelte";
@@ -43,59 +42,50 @@
   ]);
 
   // ------------------------------------------------------------ polling
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  let ticker: ReturnType<typeof setInterval> | undefined;
-  let stopped = false;
-  let inFlight = false;
+  // Switching tabs cancels the previous poll, including any late response.
+  $effect(() => {
+    const selected = provider;
+    let stopped = false;
+    let inFlight = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    status = null;
+    pollError = false;
 
-  function schedule() {
-    clearTimeout(timer);
-    timer = undefined;
-    if (stopped || connected || document.visibilityState !== "visible") return;
-    timer = setTimeout(poll, POLL_MS);
-  }
-
-  async function poll() {
-    if (stopped || inFlight) return;
-    inFlight = true;
-    try {
-      status = await api.connectStatus();
-      pollError = false;
-      now = Date.now();
-    } catch (error) {
-      if (handleAuthError(error)) {
-        stopped = true;
-        return;
+    async function poll() {
+      if (stopped || inFlight || document.visibilityState !== "visible") return;
+      inFlight = true;
+      try {
+        const result = await api.connectStatus(selected);
+        if (stopped) return;
+        status = result;
+        pollError = false;
+        now = Date.now();
+        if (result.agentConnected) return;
+      } catch (error) {
+        if (stopped || handleAuthError(error)) return;
+        pollError = true;
+      } finally {
+        inFlight = false;
       }
-      pollError = true;
-    } finally {
-      inFlight = false;
+      timer = setTimeout(poll, POLL_MS);
     }
-    schedule();
-  }
 
-  function onVisibility() {
-    if (document.visibilityState === "visible") {
-      if (!timer && !connected) void poll();
-    } else {
+    function onVisibility() {
       clearTimeout(timer);
-      timer = undefined;
+      void poll();
     }
-  }
 
-  onMount(() => {
     void poll();
     document.addEventListener("visibilitychange", onVisibility);
-    ticker = setInterval(() => {
+    const ticker = setInterval(() => {
       if (connected) now = Date.now();
     }, 10_000);
-  });
-
-  onDestroy(() => {
-    stopped = true;
-    clearTimeout(timer);
-    clearInterval(ticker);
-    document.removeEventListener("visibilitychange", onVisibility);
+    return () => {
+      stopped = true;
+      clearTimeout(timer);
+      clearInterval(ticker);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
   });
 
   // ------------------------------------------------------------ developer actions
@@ -130,34 +120,34 @@
   width="column"
 >
   <Tabs tabs={providerTabs} bind:selected={provider} label={t("connect.providerLabel")}>
-    {#snippet panel()}{/snippet}
-  </Tabs>
-
-  {#if !https && app.needsPublicAddress}
-    <Notice title={t("connect.publicMissingTitle", { name: app.name })} text={t("connect.publicMissingText")} />
-  {/if}
-
-  <ol class="steps steps--spaced" data-testid="connect-steps">
-    <li class="step">
-      <h2 class="step__title">{t("connect.step1Title")}</h2>
-      <p class="step__text">{t("connect.step1Text", { name: app.name })}</p>
-      <CopyField label={t("connect.addressLabel")} value={mcpUrl} primary />
-    </li>
-    <li class="step">
-      <h2 class="step__title">{t("connect.step2Title", { name: app.name })}</h2>
-      {#each app.steps as step (step)}
-        <p class="step__text">{t(step)}</p>
-      {/each}
-      {#if app.config}
-        <CopyField label={t("connect.configLabel", { name: app.name })} value={app.config(mcpUrl)} multiline />
+    {#snippet panel()}
+      {#if !https && app.needsPublicAddress}
+        <Notice title={t("connect.publicMissingTitle", { name: app.name })} text={t("connect.publicMissingText")} />
       {/if}
-    </li>
-    <li class="step">
-      <h2 class="step__title">{t("connect.step3Title")}</h2>
-      <p class="step__text">{t("connect.step3Text", { name: app.name })}</p>
-      <ConnectStatus {status} {pollError} {now} name={app.name} />
-    </li>
-  </ol>
+
+      <ol class="steps steps--spaced" data-testid="connect-steps">
+        <li class="step">
+          <h2 class="step__title">{t("connect.step1Title")}</h2>
+          <p class="step__text">{t("connect.step1Text", { name: app.name })}</p>
+          <CopyField label={t("connect.addressLabel")} value={mcpUrl} primary />
+        </li>
+        <li class="step">
+          <h2 class="step__title">{t("connect.step2Title", { name: app.name })}</h2>
+          {#each app.steps as step (step)}
+            <p class="step__text">{t(step)}</p>
+          {/each}
+          {#if app.config}
+            <CopyField label={t("connect.configLabel", { name: app.name })} value={app.config(mcpUrl)} multiline />
+          {/if}
+        </li>
+        <li class="step">
+          <h2 class="step__title">{t("connect.step3Title")}</h2>
+          <p class="step__text">{t("connect.step3Text", { name: app.name })}</p>
+          <ConnectStatus {status} {pollError} {now} name={app.name} />
+        </li>
+      </ol>
+    {/snippet}
+  </Tabs>
 
   {#if connected}
     <section class="ppt-card next-card ppt-curtain-in" aria-labelledby="next-title">

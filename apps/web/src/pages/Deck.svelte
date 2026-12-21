@@ -343,7 +343,7 @@
       {:else if status.kind === "problems"}
         <p class="status-card__text">{t("deck.problemsText")}</p>
         <div class="status-card__actions">
-          <CopyButton variant="primary" label={t("deck.copyForClaude")} text={agentSummary(t, { id: d.id, title: d.title }, errorList)} />
+          <CopyButton variant="primary" label={t("deck.copyForAgent")} text={agentSummary(t, { id: d.id, title: d.title }, errorList)} />
           <Button variant="ghost" loading={clearing} onclick={clearProblems}>{t("deck.clearProblems")}</Button>
         </div>
       {:else if status.kind === "off"}

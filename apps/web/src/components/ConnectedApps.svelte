@@ -81,7 +81,7 @@
   {:else if apps.length === 0}
     <EmptyState title={t("apps.emptyTitle")} text={t("apps.emptyText")} headingLevel={2}>
       {#snippet actions()}
-        <Button variant="secondary" href="/welcome">{t("apps.connectClaude")}</Button>
+        <Button variant="secondary" href="/welcome">{t("apps.connectAgent")}</Button>
       {/snippet}
     </EmptyState>
   {:else}

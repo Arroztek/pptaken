@@ -375,7 +375,7 @@
           <p class="example-prompt__text" data-testid="example-prompt">{t("decks.examplePrompt")}</p>
           <div class="row">
             <CopyButton variant="primary" label={t("decks.copyExample")} text={t("decks.examplePrompt")} />
-            <Button variant="ghost" href="/welcome">{t("decks.connectClaude")}</Button>
+            <Button variant="ghost" href="/welcome">{t("decks.connectAgent")}</Button>
           </div>
           <div class="row empty-more">
             {@render importButton("ghost")}
