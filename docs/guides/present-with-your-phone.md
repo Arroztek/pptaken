@@ -17,7 +17,10 @@ paired with a presentation. The phone stays paired for the session (at most 12 h
 
 ## On the phone
 
-- **Previous / Next** step through the slides and their steps; **First**, **Last** and **Black screen** too.
+- Select **Left** or **Right** to put **Previous / Next** under your thumb. The phone remembers your choice.
+- **Clicker only** fills the screen with two navigation buttons. **Exit clicker** returns to your notes. Neither action changes the projected slide.
+- Swipe left or right over the notes or previews to enlarge the upcoming or current view. Tap either preview for the same effect. Scroll vertically to read longer notes.
+- **Black screen** hides the projection. Tap again to restore it.
 - **Laser**: drag your finger over the slide preview; a red dot follows on the projector and disappears 1.5 seconds
   after you stop (and never shows over a black screen).
 - **Notes**, the **next slide** and a **clock** (start, pause, reset; pace when the presentation has a timing plan)

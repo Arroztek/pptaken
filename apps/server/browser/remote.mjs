@@ -3,7 +3,7 @@
 // a laptop (owner session, the player page) and a phone (no cookies, the /r page).
 //
 //   pair (QR never shown by default; R opens it; the QR encodes <origin>/r#<secret>; the fragment is stripped),
-//   approve with Enter after checking the two-digit code, every slide and step from the phone, prev/first/last,
+//   approve with Enter after checking the two-digit code, every slide and step from the phone, handedness, clicker-only mode,
 //   black screen, a burst of 12 taps converging, latency click -> slide (< 150 ms p50 on loopback), laser pixel
 //   position on 16:9 and 4:3 decks at several viewports (hidden under black, in the overview and after 1.5 s),
 //   the server stopped while the screen keeps navigating (then both reconnect and converge), the phone offline and
@@ -272,6 +272,69 @@ async function runEngine(name, engine) {
     // Every slide and step from the phone
 
     check("starts at 0/0", (await converge()) === "0/0");
+    const jump = async (key) => {
+      const before = await pos(laptop);
+      await laptop.keyboard.press(key);
+      await laptop.waitForFunction(
+        (p) => `${document.body.dataset.slide}/${document.body.dataset.step}` !== p,
+        before,
+        { timeout: 5000 },
+      );
+      return converge();
+    };
+
+    const action = (id) => phone.locator(`[data-action="${id}"]`);
+    for (const hand of ["right", "left"]) {
+      await action(hand).click();
+      const prev = await action("prev").boundingBox();
+      const next = await action("next").boundingBox();
+      const tools = await action("only").boundingBox();
+      check(
+        `${hand} thumb: stacked controls at mid-screen`,
+        prev.x === next.x &&
+          prev.y < next.y &&
+          next.height > prev.height &&
+          (hand === "left" ? next.x < tools.x : next.x > tools.x) &&
+          Math.abs(next.y + next.height / 2 - 422) < 100,
+      );
+    }
+    const reading = phone.locator(".pr-reading");
+    await reading.dispatchEvent("pointerdown", {
+      pointerId: 3,
+      isPrimary: true,
+      clientX: 190,
+      clientY: 620,
+    });
+    await reading.dispatchEvent("pointerup", {
+      pointerId: 3,
+      isPrimary: true,
+      clientX: 60,
+      clientY: 623,
+    });
+    check(
+      "swiping previews leaves the projection and notes alone",
+      (await phone.locator(".pr-views").getAttribute("data-next")) === "true" &&
+        (await reading.isVisible()) &&
+        (await pos(laptop)) === "0/0",
+    );
+    await phone.locator(".pr-stage").click();
+    await action("laser").click();
+    await action("only").click();
+    const large = await action("next").boundingBox();
+    check(
+      "clicker only: large buttons, laser off, notes hidden",
+      large.width > 340 &&
+        large.height > 360 &&
+        !(await reading.isVisible()) &&
+        (await action("laser").getAttribute("aria-pressed")) === "false",
+    );
+    check("clicker only advances", (await tap("next")) !== "0/0");
+    check("clicker only goes back", (await tap("prev")) === "0/0");
+    await action("exit").click();
+    check(
+      "return restores previews and notes",
+      (await reading.isVisible()) && (await phone.locator(".pr-stage").isVisible()),
+    );
     const visited = ["0/0"];
     // Paced under the 10/s navigation limit (excess taps are dropped by design); the end is two taps that do nothing.
     for (let i = 0, idle = 0; i < 200 && idle < 2; i++) {
@@ -311,8 +374,8 @@ async function runEngine(name, engine) {
     await tap("prev");
     await tap("prev");
     check("prev", (await pos(laptop)) !== lastPos);
-    check("first", (await tap("first")) === "0/0");
-    check("last", (await tap("last")) === lastPos);
+    check("first", (await jump("Home")) === "0/0");
+    check("last", (await jump("End")) === lastPos);
     await phone.click('[data-action="black"]');
     await laptop.waitForFunction(() => document.body.dataset.black === "true", null, {
       timeout: 5000,
@@ -323,7 +386,7 @@ async function runEngine(name, engine) {
       timeout: 5000,
     });
     check("black screen on and off from the phone", true);
-    await tap("first");
+    await jump("Home");
 
     // Burst: 12 taps at once converge (rate limit: 10/s, excess dropped silently).
     await phone.evaluate(() => {
@@ -336,7 +399,7 @@ async function runEngine(name, engine) {
     check(`a burst of 12 taps converges (${burst})`, bs > 0 || bk > 0);
 
     // Latency: click on the phone -> the screen's state changes.
-    await tap("first");
+    await jump("Home");
     await laptop.evaluate(() => {
       window.__changes = [];
       new MutationObserver(() => window.__changes.push(Date.now())).observe(document.body, {

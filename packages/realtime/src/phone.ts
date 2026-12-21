@@ -140,32 +140,77 @@ const CSS_BUTTON = "pr-button";
 export const PHONE_CSS = `
 [hidden]{display:none!important}
 html,body{margin:0;min-height:100%;background:#0F1115;color:#F2EFE9;font:16px/1.4 Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%}
-#app{box-sizing:border-box;max-width:720px;margin:0 auto;padding:12px 12px calc(12px + env(safe-area-inset-bottom))}
-.pr-top{display:flex;align-items:center;gap:8px;font:14px/1.3 'JetBrains Mono',ui-monospace,monospace;color:#8B8FA0;margin-bottom:8px}
-.pr-dot{width:10px;height:10px;border-radius:50%;background:#8B8FA0;flex:none}
-.pr-dot[data-on="true"]{background:#3DD68C}
-.pr-top .pr-pos{margin-left:auto;color:#F2EFE9}
+#app{box-sizing:border-box;max-width:520px;margin:auto;height:100vh;height:100dvh;display:flex;flex-direction:column;padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+.pr-top,.pr-clock,.pr-hands{display:flex;align-items:center;gap:8px}
+.pr-top{font-size:13px;color:#CACDD6;min-height:44px}
+.pr-dot{width:9px;height:9px;border-radius:50%;background:#ADB2C2;flex:none}
+.pr-dot[data-on=true]{background:#3DD68C}
+.pr-pos{margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
 .pr-msg{margin:12px 0;padding:12px;border-radius:8px;background:#16181D}
-.pr-code{font:700 40px/1.1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.1em;margin:8px 0}
-.pr-stage{position:relative;width:100%;background:#000;border-radius:6px;overflow:hidden}
-.pr-stage>.pr-preview{position:absolute;inset:0}
-.pr-pad{position:absolute;inset:0;z-index:2;touch-action:none;cursor:crosshair;outline:2px solid #FF3B30;outline-offset:-2px}
-.pr-black{position:absolute;inset:0;z-index:1;background:rgba(0,0,0,.8);color:#8B8FA0;display:flex;align-items:center;justify-content:center;font-size:14px;text-align:center;padding:8px}
-.pr-row{display:flex;gap:8px;margin-top:8px}
-.pr-row>button{flex:1}
-.pr-button{font:inherit;min-height:48px;padding:8px;border-radius:8px;border:1px solid #3A3F4B;background:#22252D;color:#F2EFE9;touch-action:manipulation}
-.pr-button[aria-pressed="true"]{background:#3A1C1A;border-color:#FF3B30}
-.pr-big{min-height:88px;font-size:20px;font-weight:600}
-.pr-button:disabled{opacity:.4}
-.pr-section{margin-top:12px}
-.pr-section h2{margin:0 0 4px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#8B8FA0}
-.pr-notes{font-size:18px;line-height:1.5;overflow-wrap:anywhere}
-.pr-next{position:relative;width:50%;background:#000;border-radius:4px;overflow:hidden}
-.pr-next>.pr-preview{position:absolute;inset:0}
-.pr-clock{display:flex;align-items:center;gap:8px;font:20px 'JetBrains Mono',ui-monospace,monospace}
-.pr-clock .pr-button{min-height:40px;font:14px Inter,system-ui,sans-serif}
-.pr-note{font-size:13px;color:#FF9F43;margin:8px 0 0}
-.pr-flash{color:#FF9F43}
+.pr-code{font:700 40px/1.1 ui-monospace,monospace;letter-spacing:.1em;margin:8px 0}
+.pr-main{flex:1;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto minmax(0,1fr)}
+.pr-views{align-self:center;justify-self:center;width:min(100%,65dvh);display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:10px;touch-action:pan-y pinch-zoom}
+body[data-aspect="4:3"] .pr-views{width:min(100%,49dvh)}
+.pr-views[data-next=true]{grid-template-columns:minmax(0,1fr) minmax(0,1.85fr)}
+.pr-stage,.pr-next{position:relative;width:100%;background:#000;border-radius:10px;overflow:hidden;cursor:pointer}
+.pr-preview{position:absolute;inset:0;pointer-events:none}
+.pr-pad{position:absolute;inset:0;z-index:2;touch-action:none;cursor:crosshair;outline:2px solid #FF5147;outline-offset:-2px}
+.pr-black{position:absolute;inset:0;z-index:1;background:#000d;display:grid;place-items:center;font-size:14px;text-align:center}
+.pr-button{font:600 14px/1.2 Inter,system-ui,sans-serif;min-height:44px;min-width:0;padding:6px;border-radius:14px;border:1px solid transparent;background:#252830;color:#F2EFE9;touch-action:manipulation;cursor:pointer;user-select:none}
+.pr-button:active:not(:disabled){filter:brightness(1.3)}
+.pr-button:focus-visible{outline:3px solid #80cfff;outline-offset:2px}
+.pr-button:disabled{opacity:.45;cursor:default}
+.pr-button[aria-pressed=true]{background:#502421;border-color:#FF685F}
+.pr-hands{gap:2px;background:#1E2026;border-radius:12px;padding:2px;margin-left:auto}
+.pr-hands button,.pr-views button{font-size:13px;min-height:40px;background:transparent;color:#BFC3CE;border:none;border-radius:10px}
+.pr-hands button[aria-pressed=true]{background:#444852;color:white}
+.pr-views button{text-align:left;width:100%;padding:0}
+.pr-views button[aria-pressed=true]{color:#FFBF48;background:none}
+.pr-views p{font-size:13px;margin:0;color:#C4C7CF}
+.pr-controls{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px;padding:12px 0;border-block:1px solid #363840}
+.pr-main[data-hand=right] .pr-controls{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+.pr-main[data-hand=right] .pr-tools{order:-1}
+.pr-nav,.pr-tools{display:grid;gap:9px;min-height:0}
+.pr-nav{grid-template-rows:clamp(60px,9.5dvh,90px) clamp(90px,13dvh,128px)}
+.pr-tools{grid-template-rows:repeat(3,1fr)}
+.pr-big{background:#353943;font-size:18px;font-weight:650}
+.pr-big:before{content:"←";font-size:1.4em;margin-right:8px;line-height:1}
+.pr-big[data-action=next]{background:#FFB629;color:#181207;font-size:21px;font-weight:750}
+.pr-big[data-action=next]:before{content:"→";display:block;margin:0 0 4px;font-size:1.7em}
+.pr-bottom{min-height:0;display:flex;flex-direction:column}
+.pr-clock{padding:6px 0;font-size:18px;font-variant-numeric:tabular-nums;flex-wrap:wrap;gap:5px}
+.pr-clock .pr-button{font-size:13px;padding:6px 10px}
+.pr-clock span:first-child{margin-right:auto}
+.pr-pace{font-size:13px;color:#BBC0CA}
+.pr-pace:empty{display:none}
+.pr-reading{overflow:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;border-top:1px solid #363840}
+.pr-section h2{margin:10px 0 6px;font-size:14px;color:#FFBF48}
+.pr-notes{font-size:17px;line-height:1.5;overflow-wrap:anywhere}
+.pr-note,.pr-flash{font-size:13px;color:#FFB763}
+.pr-hint{font-size:13px;color:#BCC1CD}
+body:not([data-state=ready]) .pr-hands,.pr-exit,body[data-only=true] .pr-hands{display:none}
+@media(max-height:680px){
+ .pr-controls{padding:7px 0}
+ .pr-views,body[data-aspect="4:3"] .pr-views{width:min(100%,46dvh)}
+ .pr-views button{min-height:32px}
+ .pr-clock{padding:2px 0}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #app{max-width:960px}
+ .pr-main{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;column-gap:16px}
+ .pr-views{grid-row:1}
+ .pr-bottom{grid-row:2}
+ .pr-controls{grid-row:1/3;grid-column:1;align-self:center}
+ .pr-main[data-hand=right] .pr-controls{grid-column:2}
+ .pr-nav{grid-template-rows:68px 92px}
+}
+body[data-state=ready][data-only=true] .pr-exit{display:block;margin-left:auto}
+body[data-only=true] :is(.pr-views,.pr-tools,.pr-bottom){display:none}
+body[data-only=true] .pr-main,body[data-only=true] .pr-controls{display:flex;flex-direction:column;border:none;padding:0}
+body[data-only=true] .pr-controls,body[data-only=true] .pr-nav{flex:1;min-height:0}
+body[data-only=true] .pr-nav{grid-template-rows:2fr 3fr;gap:12px;margin-top:8px}
+body[data-only=true] .pr-big{font-size:clamp(24px,7vmin,48px);border-radius:24px}
+body[data-only=true] .pr-big:before{display:block;margin:0 0 6px;font-size:1.8em}
 `;
 
 export interface Phone {
@@ -240,17 +285,31 @@ export function startPhone(options: PhoneOptions): Phone {
     h(doc, "button", { type: "button", class: `${CSS_BUTTON} ${cls}`.trim(), ...attrs }, label);
   const prevButton = button(t.phonePrev, "pr-big", { "data-action": "prev" });
   const nextButton = button(t.phoneNext, "pr-big", { "data-action": "next" });
-  const firstButton = button(t.phoneFirst, "", { "data-action": "first" });
-  const lastButton = button(t.phoneLast, "", { "data-action": "last" });
+  const left = button(t.phoneLeft, "", { "data-action": "left" });
+  const right = button(t.phoneRight, "", { "data-action": "right" });
+  const hands = h(
+    doc,
+    "div",
+    { class: "pr-hands", role: "group", "aria-label": t.phoneHand },
+    left,
+    right,
+  );
+  const only = button(t.phoneOnly, "", { "data-action": "only" });
+  const exit = button(t.phoneExit, "pr-exit", { "data-action": "exit" });
+  top.append(hands, exit);
   const blackButton = button(t.phoneBlack, "", { "data-action": "black", "aria-pressed": "false" });
   const laserButton = button(t.phoneLaser, "", { "data-action": "laser", "aria-pressed": "false" });
   const controls = h(
     doc,
     "div",
-    {},
-    h(doc, "div", { class: "pr-row" }, prevButton, nextButton),
-    h(doc, "div", { class: "pr-row" }, firstButton, blackButton, laserButton, lastButton),
+    { class: "pr-controls" },
+    h(doc, "div", { class: "pr-nav" }, prevButton, nextButton),
+    h(doc, "div", { class: "pr-tools" }, laserButton, blackButton, only),
   );
+  const currentLabel = button(t.phoneCurrent, "", { "aria-pressed": "true" });
+  const nextLabel = button(t.phoneUpcoming, "", { "aria-pressed": "false" });
+  const hint = h(doc, "p", { class: "pr-hint" }, t.phoneSwipe);
+  hint.hidden = true;
 
   const notes = h(doc, "div", { class: "pr-notes", "data-pptaken-notes": "" });
   const notesSection = h(
@@ -265,23 +324,15 @@ export function startPhone(options: PhoneOptions): Phone {
   const endText = h(doc, "p", {}, t.phoneEnd);
   endText.hidden = true;
   nextBox.append(nextPreview);
-  const nextSection = h(
-    doc,
-    "section",
-    { class: "pr-section" },
-    h(doc, "h2", {}, t.phoneNextSlide),
-    nextBox,
-    endText,
-  );
+  const nextSection = h(doc, "section", { class: "pr-section" }, nextLabel, nextBox, endText);
   const elapsed = h(doc, "span", { "data-pptaken-elapsed": "" }, "0:00");
-  const paceText = h(doc, "span", { style: "font-size:14px;color:#8B8FA0" });
+  const paceText = h(doc, "span", { class: "pr-pace" });
   const clockButton = button(t.phoneStart);
   const resetButton = button(t.phoneReset);
   const clockSection = h(
     doc,
     "section",
-    { class: "pr-section" },
-    h(doc, "h2", {}, t.phoneClock),
+    { "aria-label": t.phoneClock },
     h(doc, "div", { class: "pr-clock" }, elapsed, clockButton, resetButton, paceText),
   );
   notesSection.hidden = true;
@@ -294,19 +345,106 @@ export function startPhone(options: PhoneOptions): Phone {
   httpNote.hidden = !(win.location.protocol === "http:" && !isLoopbackHost(win.location.hostname));
   notesBox.append(sleepNote, httpNote);
 
+  const views = h(
+    doc,
+    "div",
+    { class: "pr-views" },
+    h(doc, "section", {}, currentLabel, stage),
+    nextSection,
+  );
+  const reading = h(doc, "div", { class: "pr-reading" }, notesSection, hint, notesBox);
   const main = h(
     doc,
     "div",
-    {},
-    stage,
+    { class: "pr-main" },
+    views,
     controls,
-    clockSection,
-    notesSection,
-    nextSection,
-    notesBox,
+    h(doc, "div", { class: "pr-bottom" }, clockSection, reading),
   );
   main.hidden = true;
+  set("only", "false");
   root.replaceChildren(top, message, codeBox, main);
+
+  const handKey = "pptaken.remote.hand";
+  function setHand(hand: "left" | "right", save = true) {
+    main.dataset.hand = hand;
+    left.setAttribute("aria-pressed", String(hand === "left"));
+    right.setAttribute("aria-pressed", String(hand === "right"));
+    if (save) {
+      try {
+        storage?.setItem(handKey, hand);
+      } catch {
+        // The layout still works when storage is unavailable.
+      }
+    }
+  }
+  let useRight = false;
+  try {
+    useRight = storage?.getItem(handKey) === "right";
+  } catch {
+    // Default to the left side.
+  }
+  setHand(useRight ? "right" : "left", false);
+  left.addEventListener("click", () => setHand("left"));
+  right.addEventListener("click", () => setHand("right"));
+
+  // Reuse the same two controls and socket in both layouts. Switching never sends a slide command.
+  function clickerOnly(active: boolean) {
+    if (active && laserOn) setLaser(false);
+    set("only", String(active));
+    (active ? exit : only).focus({ preventScroll: true });
+  }
+  only.addEventListener("click", () => clickerOnly(true));
+  exit.addEventListener("click", () => clickerOnly(false));
+  root.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && body.dataset.only === "true") clickerOnly(false);
+  });
+
+  function enlarge(next: boolean) {
+    if (next && (laserOn || nextBox.hidden || nextSection.hidden)) return;
+    views.dataset.next = String(next);
+    currentLabel.setAttribute("aria-pressed", String(!next));
+    nextLabel.setAttribute("aria-pressed", String(next));
+    hint.textContent = next ? t.phoneBack : t.phoneSwipe;
+  }
+
+  // A swipe resizes the previews locally. Vertical scrolling and the laser surface take priority.
+  for (const region of [views, reading]) {
+    let start: { id: number; x: number; y: number } | null = null;
+    let swiped = false;
+    region.addEventListener("pointerdown", (event) => {
+      swiped = false;
+      start =
+        !laserOn && event.isPrimary && event.button === 0
+          ? { id: event.pointerId, x: event.clientX, y: event.clientY }
+          : null;
+    });
+    region.addEventListener("pointercancel", () => {
+      start = null;
+    });
+    region.addEventListener("pointerup", (event) => {
+      if (!start || start.id !== event.pointerId) return;
+      const dx = event.clientX - start.x;
+      const dy = event.clientY - start.y;
+      start = null;
+      if (Math.abs(dx) < 32 || Math.abs(dx) < 1.5 * Math.abs(dy)) return;
+      swiped = true;
+      enlarge(dx < 0);
+    });
+    region.addEventListener(
+      "click",
+      (event) => {
+        if (swiped && event.detail) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+        swiped = false;
+      },
+      true,
+    );
+  }
+  for (const el of [currentLabel, stage]) el.addEventListener("click", () => enlarge(false));
+  for (const el of [nextLabel, nextBox]) el.addEventListener("click", () => enlarge(true));
 
   // ---------------------------------------------------------------------------------------------------------------
   // Rendering
@@ -339,7 +477,7 @@ export function startPhone(options: PhoneOptions): Phone {
             ? t.phoneReady
             : t.phoneScreenOff;
     const enabled = live && screenOn;
-    for (const b of [prevButton, nextButton, firstButton, lastButton, blackButton, laserButton]) {
+    for (const b of [prevButton, nextButton, blackButton, laserButton]) {
       b.disabled = !enabled;
     }
     if (!enabled && laserOn) setLaser(false);
@@ -366,12 +504,18 @@ export function startPhone(options: PhoneOptions): Phone {
       pos.textContent = "";
       return;
     }
+    if (body.dataset.slide !== String(state.slide) || body.dataset.step !== String(state.step)) {
+      enlarge(false);
+      reading.scrollTop = 0;
+    }
     set("slide", String(state.slide));
     set("step", String(state.step));
     set("black", String(state.black));
     pos.textContent = `${state.slide + 1} / ${state.slideCount}`;
     blackButton.setAttribute("aria-pressed", String(state.black));
     blackCover.hidden = !state.black;
+    if (state.black && body.dataset.only === "true") clickerOnly(false);
+    only.disabled = state.black;
     if (data && state.slideCount !== data.slides.length && !loading) {
       void loadData(); // stale: the deck changed (new revision)
       return;
@@ -387,6 +531,9 @@ export function startPhone(options: PhoneOptions): Phone {
       const atEnd = nx.slide === state.slide && nx.step === state.step;
       endText.hidden = !atEnd;
       nextBox.hidden = atEnd;
+      nextLabel.disabled = atEnd || laserOn;
+      hint.hidden = atEnd || laserOn;
+      if (atEnd) enlarge(false);
       if (!atEnd) upcoming.goto(nx.slide, nx.step);
     }
     renderClock();
@@ -479,6 +626,7 @@ export function startPhone(options: PhoneOptions): Phone {
     client?.stop();
     client = null;
     dropPreviews();
+    set("only", "false");
     main.hidden = true;
     codeBox.hidden = true;
     say(text, kind);
@@ -626,6 +774,9 @@ export function startPhone(options: PhoneOptions): Phone {
 
   function setLaser(on: boolean): void {
     laserOn = on;
+    if (on) enlarge(false);
+    nextLabel.disabled = on || Boolean(nextBox.hidden);
+    hint.hidden = on || nextBox.hidden || nextSection.hidden;
     pad.hidden = !on;
     laserButton.setAttribute("aria-pressed", String(on));
     if (!on) release();
@@ -636,8 +787,6 @@ export function startPhone(options: PhoneOptions): Phone {
 
   prevButton.addEventListener("click", () => send("prev"));
   nextButton.addEventListener("click", () => send("next"));
-  firstButton.addEventListener("click", () => send("first"));
-  lastButton.addEventListener("click", () => send("last"));
   blackButton.addEventListener("click", () => send("black"));
   laserButton.addEventListener("click", () => setLaser(!laserOn));
   clockButton.addEventListener("click", () => {
