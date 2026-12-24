@@ -8,6 +8,14 @@ changes; they are always listed under "Changed" or "Removed". See [`docs/releasi
 
 ## [Unreleased]
 
+### Added
+
+- Live quiz (ADR-028, `docs/spec/quiz.md`). The presenter writes multiple-choice questions under **Tools › Quiz**;
+  people scan a QR code or open `/play/<code>`, pick a nickname and answer from their phones. The room screen shows the
+  countdown, the answers, the ranking and a podium. Nothing is kept: ending the quiz deletes it, and so do 30 minutes
+  without activity.
+- `PPTAKEN_QUIZ=on|off` (default `on`) and migration `0010_quiz`.
+
 ## [0.2.1] - 2026-12-19
 
 ### Changed

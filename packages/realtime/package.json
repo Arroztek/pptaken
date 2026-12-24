@@ -33,6 +33,22 @@
       "types": "./dist/qa-text.d.ts",
       "default": "./dist/qa-text.js"
     },
+    "./quiz-host": {
+      "types": "./dist/quiz-host.d.ts",
+      "default": "./dist/quiz-host.js"
+    },
+    "./quiz-motion": {
+      "types": "./dist/quiz-motion.d.ts",
+      "default": "./dist/quiz-motion.js"
+    },
+    "./quiz-protocol": {
+      "types": "./dist/quiz-protocol.d.ts",
+      "default": "./dist/quiz-protocol.js"
+    },
+    "./quiz-text": {
+      "types": "./dist/quiz-text.d.ts",
+      "default": "./dist/quiz-text.js"
+    },
     "./protocol": {
       "types": "./dist/protocol.d.ts",
       "default": "./dist/protocol.js"

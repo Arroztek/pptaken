@@ -31,5 +31,6 @@ export {
   type SqliteOAuthTokenRecord,
 } from "./oauth.js";
 export { createSqliteQaStore } from "./qa.js";
+export { createSqliteQuizStore } from "./quiz.js";
 export { createRepositories, type Database } from "./repositories.js";
 export { openSqliteStorage, SqliteStorage, type SqliteStorageOptions } from "./storage.js";

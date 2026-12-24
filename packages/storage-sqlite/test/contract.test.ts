@@ -11,6 +11,7 @@ import {
   pngBytes,
   runLiveSessionContract,
   runQaStoreContract,
+  runQuizStoreContract,
   runStorageContract,
 } from "@pptaken/testing";
 import { sql } from "kysely";
@@ -18,6 +19,7 @@ import { afterAll, afterEach, describe, expect, it } from "vitest";
 import {
   createSqliteLiveStore,
   createSqliteQaStore,
+  createSqliteQuizStore,
   openSqliteStorage,
   type SqliteStorage,
 } from "../src/index.js";
@@ -67,6 +69,23 @@ runQaStoreContract("sqlite file (WAL)", () => {
   const storage = openSqliteStorage({ filename: join(tmp.dir, "pptaken.db") });
   return {
     store: createSqliteQaStore(storage),
+    cleanup: async () => {
+      await storage.close();
+      tmp.remove();
+    },
+  };
+});
+
+runQuizStoreContract("sqlite :memory:", () => {
+  const storage = openSqliteStorage({ filename: ":memory:" });
+  return { store: createSqliteQuizStore(storage), cleanup: () => storage.close() };
+});
+
+runQuizStoreContract("sqlite file (WAL)", () => {
+  const tmp = tempDir();
+  const storage = openSqliteStorage({ filename: join(tmp.dir, "pptaken.db") });
+  return {
+    store: createSqliteQuizStore(storage),
     cleanup: async () => {
       await storage.close();
       tmp.remove();

@@ -25,6 +25,9 @@
     questions: () => import("./pages/Questions.svelte"),
     questionsSession: () => import("./pages/QuestionSession.svelte"),
     questionsScreen: () => import("./pages/QuestionScreen.svelte"),
+    quizzes: () => import("./pages/Quizzes.svelte"),
+    quizSession: () => import("./pages/QuizSession.svelte"),
+    quizScreen: () => import("./pages/QuizScreen.svelte"),
     oauthConsent: () => import("./pages/OAuthConsent.svelte"),
     notFound: () => import("./pages/NotFound.svelte"),
   };
@@ -42,6 +45,9 @@
     questions: "questions.pageTitle",
     questionsSession: "questions.pageTitle",
     questionsScreen: "questions.pageTitle",
+    quizzes: "quizzes.pageTitle",
+    quizSession: "quizzes.pageTitle",
+    quizScreen: "quizzes.pageTitle",
     oauthConsent: "consent.pageTitle",
     notFound: "notFound.pageTitle",
   };

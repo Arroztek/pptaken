@@ -314,7 +314,47 @@ export interface QaVoteTable {
   created_at: number;
 }
 
+export interface QuizSessionTable {
+  workspace_id: string;
+  id: string;
+  code: string;
+  title: string;
+  questions: string;
+  phase: string;
+  question_index: number;
+  step: number;
+  opens_at: number | null;
+  closes_at: number | null;
+  created_at: number;
+  last_activity_at: number;
+  idle_ms: number;
+  hard_expires_at: number;
+  version: number;
+}
+
+export interface QuizPlayerTable {
+  workspace_id: string;
+  session_id: string;
+  id: string;
+  name: string;
+  name_key: string;
+  joined_at: number;
+}
+
+export interface QuizAnswerTable {
+  workspace_id: string;
+  session_id: string;
+  question_index: number;
+  participant: string;
+  choice: number;
+  ms: number;
+  points: number;
+}
+
 export interface Database {
+  quiz_session: QuizSessionTable;
+  quiz_player: QuizPlayerTable;
+  quiz_answer: QuizAnswerTable;
   qa_session: QaSessionTable;
   qa_question: QaQuestionTable;
   qa_vote: QaVoteTable;

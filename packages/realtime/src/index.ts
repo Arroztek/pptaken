@@ -108,5 +108,27 @@ export const BROWSER_FILES = [
   "qa-screen-view.js",
   "qa-text.js",
   "qa-sort.js",
+  "quiz-audience.js",
+  "quiz-audience-view.js",
+  "quiz-i18n.js",
+  "quiz-motion.js",
+  "quiz-protocol.js",
+  "quiz-text.js",
   "screen.js",
 ] as const;
+export { QUIZ_CSS } from "./quiz-audience-view.js";
+export { QUIZ_MAX_BUFFERED, QuizHub, type QuizMember, type QuizSink } from "./quiz-hub.js";
+export {
+  decodeQuizFrame,
+  parseQuizClientFrame,
+  parseQuizServerFrame,
+  QUIZ_MAX_SERVER_FRAME,
+  QUIZ_ROLES,
+  type QuizClientFrame,
+  type QuizPhaseName,
+  type QuizPlayerState,
+  type QuizRole,
+  type QuizRoomState,
+  type QuizServerFrame,
+  type QuizStandingView,
+} from "./quiz-protocol.js";

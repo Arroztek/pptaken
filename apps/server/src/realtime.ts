@@ -27,13 +27,14 @@ import { type WebSocket, WebSocketServer } from "ws";
 import type { Services } from "./context.js";
 import { clientIpFrom, isAllowedHost, isSameOrigin, protoFrom } from "./http.js";
 import { onQuestionsConnection } from "./realtime-questions.js";
+import { onQuizConnection } from "./realtime-quiz.js";
 import { deviceInfos, verifyScreenTicket } from "./routes-live.js";
 
 /** Sockets per client IP (security §7). */
 export const MAX_SOCKETS_PER_IP = 20;
 /** Sockets in total (a single-presenter instance needs a handful). */
 export const MAX_SOCKETS = 500;
-/** Audience questions (`/ws/q`, ADR-027): sized for a whole room behind one IP, apart from `/ws`. */
+/** Audience questions and quiz (`/ws/q`, `/ws/quiz`): sized for a whole room behind one IP, apart from `/ws`. */
 export const MAX_QA_SOCKETS_PER_IP = 400;
 export const MAX_QA_SOCKETS = 1500;
 /** Invalid frames tolerated on one socket before it is closed (1008). */
@@ -97,7 +98,9 @@ export function createRealtime(s: Services, options: RealtimeOptions = {}): Real
       reject(socket, status, text);
     };
     if (closing) return deny(503, "Service Unavailable", "shutting down");
-    const questions = path === "/ws/q" && s.config.questions;
+    const quiz = path === "/ws/quiz" && s.config.quiz;
+    // Both audience endpoints share the room-sized caps.
+    const questions = quiz || (path === "/ws/q" && s.config.questions);
     if (path !== "/ws" && !questions) return deny(404, "Not Found", "path");
     const host = (header("host") ?? "").toLowerCase();
     if (!isAllowedHost(host, s.config)) return deny(403, "Forbidden", "host");
@@ -126,7 +129,8 @@ export function createRealtime(s: Services, options: RealtimeOptions = {}): Real
     socket.once("close", release);
     try {
       server.handleUpgrade(req, socket, head, (ws) => {
-        if (questions) onQuestionsConnection(s, ws, release, own);
+        if (quiz) onQuizConnection(s, ws, release, own);
+        else if (questions) onQuestionsConnection(s, ws, release, own);
         else onConnection(ws, ip, release);
       });
     } catch {
@@ -314,6 +318,8 @@ export function createRealtime(s: Services, options: RealtimeOptions = {}): Real
       closing = true;
       s.hub.closeAll(CLOSE.goingAway, "going away");
       s.qaHub.close(CLOSE.goingAway, "going away");
+      s.quizRunner.close();
+      s.quizHub.close(CLOSE.goingAway, "going away");
       for (const ws of [...wss.clients, ...qaWss.clients]) {
         try {
           ws.close(CLOSE.goingAway, "going away");

@@ -36,7 +36,10 @@ export const NAV_GROUPS: readonly NavGroup[] = [
   {
     id: "tools",
     label: "nav.groupTools",
-    items: [{ href: "/questions", label: "nav.questions", icon: "chats" }],
+    items: [
+      { href: "/questions", label: "nav.questions", icon: "chats" },
+      { href: "/quiz", label: "nav.quiz", icon: "podium" },
+    ],
   },
   {
     id: "account",
@@ -49,12 +52,15 @@ export const NAV_GROUPS: readonly NavGroup[] = [
   },
 ];
 
+/** Items whose own pages live under their address (`/decks/<id>`). */
+const WITH_SUBPAGES: readonly string[] = ["/decks", "/questions", "/quiz"];
+
 /** The item of the current page; a presentation's page (`/decks/<id>`) and the trash belong to Presentations. */
 export function isActive(item: NavItem, path: string): boolean {
   const clean = normalizePath(path);
   return (
     clean === item.href ||
     (item.also ?? []).includes(clean) ||
-    ((item.href === "/decks" || item.href === "/questions") && clean.startsWith(`${item.href}/`))
+    (WITH_SUBPAGES.includes(item.href) && clean.startsWith(`${item.href}/`))
   );
 }

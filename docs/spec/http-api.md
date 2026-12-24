@@ -634,3 +634,8 @@ cookie; every other session is signed out; with `disconnectApps` every OAuth gra
 current password (rate limited like sign-in), `400` for a weak new one. The CLI `pptaken reset-password` always
 disconnects every application.
 <!-- END oauth (ADR-0018) -->
+
+## Live quiz
+
+The presenter routes (`/api/v1/quizzes`), the player routes (`/play/:code`, `/api/v1/play/*`) and the `/ws/quiz` socket
+are specified in [`quiz.md`](quiz.md). `PPTAKEN_QUIZ=off` turns them off.

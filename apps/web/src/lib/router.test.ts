@@ -1,7 +1,15 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { describe, expect, it } from "vitest";
 import { isActive, NAV_GROUPS } from "./nav";
-import { decide, isAppPath, layoutFor, loginUrl, normalizePath, safeNext } from "./router";
+import {
+  decide,
+  isAppPath,
+  layoutFor,
+  loginUrl,
+  normalizePath,
+  quizIdOf,
+  safeNext,
+} from "./router";
 
 const fresh = { installed: false, signedIn: false };
 const out = { installed: true, signedIn: false };
@@ -171,6 +179,45 @@ describe("presentation page (/decks/:id)", () => {
   });
 });
 
+describe("live quiz (/quiz, /quiz/:id, /quiz/:id/screen)", () => {
+  const id = "01JD0000000000000000000000";
+  it("renders for the owner: the pages in the shell, the projector on its own", () => {
+    expect(decide("/quiz", "", inn)).toEqual({ kind: "render", page: "quizzes" });
+    expect(decide(`/quiz/${id}/`, "", inn)).toEqual({ kind: "render", page: "quizSession" });
+    expect(decide(`/quiz/${id}/screen`, "", inn)).toEqual({ kind: "render", page: "quizScreen" });
+    expect(layoutFor("quizzes", true)).toBe("shell");
+    expect(layoutFor("quizSession", true)).toBe("shell");
+    expect(layoutFor("quizScreen", true)).toBe("focused");
+  });
+
+  it("sends others to sign in and back", () => {
+    for (const path of ["/quiz", `/quiz/${id}`, `/quiz/${id}/screen`]) {
+      expect(decide(path, "", out)).toEqual({ kind: "redirect", to: loginUrl(path) });
+      expect(safeNext(path)).toBe(path);
+      expect(isAppPath(path)).toBe(true);
+    }
+    expect(decide("/quiz", "", fresh)).toEqual({ kind: "redirect", to: "/welcome" });
+  });
+
+  it("reads the id, and refuses anything else", () => {
+    expect(quizIdOf(`/quiz/${id}`)).toBe(id);
+    expect(quizIdOf(`/quiz/${id}/screen/`)).toBe(id);
+    expect(quizIdOf("/quiz")).toBeNull();
+    expect(quizIdOf("/questions/abc")).toBeNull();
+    expect(safeNext("/quiz/x/screen/more")).toBe("/decks");
+    expect(safeNext("//evil.test/quiz/x")).toBe("/decks");
+    // The players' page is a server page.
+    expect(isAppPath("/play/abcd")).toBe(false);
+  });
+
+  it("keeps Quiz highlighted in the sidebar", () => {
+    const quiz = NAV_GROUPS[1]?.items[1];
+    if (!quiz) throw new Error("no quiz item");
+    expect(isActive(quiz, `/quiz/${id}`)).toBe(true);
+    expect(isActive(quiz, "/questions")).toBe(false);
+  });
+});
+
 describe("one-click approval screen (/decks/:id/approve)", () => {
   const path = "/decks/01JD0000000000000000000000/approve";
   it("renders focused for the owner and returns to it after sign-in", () => {
@@ -200,6 +247,7 @@ describe("one-click approval screen (/decks/:id/approve)", () => {
       "nav.decks",
       "nav.connect",
       "nav.questions",
+      "nav.quiz",
       "nav.apps",
       "nav.security",
       "nav.settings",

@@ -347,6 +347,15 @@ const REVIEWED_GET_ROUTES: Record<string, string> = {
   "GET /c/asset/:token/:sha256": "file (signed token)",
   "GET /c/:deckId/:revision/cover": "document (signed cover token): first slide, static, no script",
   "GET /c/:deckId/:revision": "document (signed token)",
+  // ADR-028: live quiz.
+  "ALL /api/v1/quizzes": "middleware of the presenter routes (session, CSRF)",
+  "ALL /api/v1/quizzes/*": "middleware of the presenter routes (session, CSRF)",
+  "ALL /api/v1/play/*": "middleware of the player routes (CSRF on unsafe methods); 404 catch-all",
+  "GET /api/v1/quizzes": "read (owner session)",
+  "GET /api/v1/quizzes/:id": "read (owner session)",
+  "GET /play/:code": "page (players); failed lookups only take rate-limit tokens",
+  "GET /api/v1/play/:qid":
+    "read (participant ticket header, unreachable by navigation); closes a question whose time already ran out",
   // ADR-026: public links. Reading a link page signs a grant and reads; the opening is counted by the page's own
   // POST /api/v1/share/:deckId/opened (so link-preview bots that only GET never count, and GET stays side-effect
   // free). Failed lookups take tokens from the in-memory guessing limiters only (rate limiting, like every route).

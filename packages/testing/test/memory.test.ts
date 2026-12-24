@@ -7,12 +7,14 @@ import {
   MemoryBlobStore,
   MemoryLiveSessionStore,
   MemoryQaStore,
+  MemoryQuizStore,
   MemoryUnitOfWork,
   runBlobStoreContract,
   runClockContract,
   runIdGeneratorContract,
   runLiveSessionContract,
   runQaStoreContract,
+  runQuizStoreContract,
   runStorageContract,
 } from "../src/index.js";
 
@@ -26,3 +28,4 @@ runIdGeneratorContract("ulid generator", (clock) =>
 runClockContract("system clock", () => systemClock);
 
 runQaStoreContract("memory", () => ({ store: new MemoryQaStore() }));
+runQuizStoreContract("memory", () => ({ store: new MemoryQuizStore() }));

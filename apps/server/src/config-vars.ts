@@ -256,6 +256,18 @@ export const CONFIG_VARS: readonly ConfigVar[] = [
       "on: the presenter can open an anonymous questions page for the audience. off: no questions pages, and /q/ addresses answer not found.",
   },
   {
+    name: "PPTAKEN_QUIZ",
+    type: "enum",
+    default: "on",
+    allowed: ["on", "off"],
+    required: false,
+    example: "on",
+    since: "0.2.0",
+    group: "interactive",
+    description:
+      "on: the presenter can run a live quiz with the audience. off: no quizzes, and /play/ addresses answer not found.",
+  },
+  {
     name: "PPTAKEN_VENDOR_FETCH",
     type: "enum",
     default: "on",

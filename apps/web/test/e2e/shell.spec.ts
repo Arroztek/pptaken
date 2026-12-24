@@ -8,6 +8,7 @@ const NAV = [
   "Presentations",
   "Connect an AI agent",
   "Questions",
+  "Quiz",
   "Connected apps",
   "Security",
   "Settings",

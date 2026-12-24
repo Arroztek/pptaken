@@ -53,6 +53,9 @@ const pages = {
   "/questions": [entry, page("Questions")],
   "/questions/:id": [entry, page("QuestionSession")],
   "/questions/:id/screen": [entry, page("QuestionScreen")],
+  "/quiz": [entry, page("Quizzes")],
+  "/quiz/:id": [entry, page("QuizSession")],
+  "/quiz/:id/screen": [entry, page("QuizScreen")],
 };
 
 const kb = (n) => `${(n / 1024).toFixed(1)} KB`;

@@ -77,6 +77,9 @@ describe("migrations", () => {
         "qa_question",
         "qa_session",
         "qa_vote",
+        "quiz_answer",
+        "quiz_player",
+        "quiz_session",
         "share_link",
       ].sort(),
     );

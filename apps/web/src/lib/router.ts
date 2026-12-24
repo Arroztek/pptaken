@@ -15,6 +15,9 @@ export type Page =
   | "questions"
   | "questionsSession"
   | "questionsScreen"
+  | "quizzes"
+  | "quizSession"
+  | "quizScreen"
   | "oauthConsent"
   | "notFound";
 
@@ -35,6 +38,8 @@ const SHELL_PAGES: readonly Page[] = [
   "settings",
   "questions",
   "questionsSession",
+  "quizzes",
+  "quizSession",
   "notFound",
 ];
 
@@ -61,6 +66,7 @@ export const APP_PATHS = [
   "/security",
   "/settings",
   "/questions",
+  "/quiz",
 ] as const;
 
 /** Pages that need a session; `next` may only point at one of these (no open redirects). */
@@ -72,6 +78,7 @@ const PROTECTED: readonly string[] = [
   "/security",
   "/settings",
   "/questions",
+  "/quiz",
   "/welcome",
 ];
 
@@ -84,6 +91,7 @@ const SIGNED_IN_PAGES: Readonly<Record<string, Page>> = {
   "/security": "security",
   "/settings": "settings",
   "/questions": "questions",
+  "/quiz": "quizzes",
 };
 
 /**
@@ -109,6 +117,18 @@ export const QUESTIONS_SCREEN_PATH = /^\/questions\/[0-9A-Za-z]{1,64}\/screen$/;
 export function questionsIdOf(path: string): string | null {
   const clean = normalizePath(path);
   return QUESTIONS_PATH.test(clean) || QUESTIONS_SCREEN_PATH.test(clean)
+    ? (clean.split("/")[2] ?? null)
+    : null;
+}
+
+/** One live quiz (ADR-028): `/quiz/<id>`, and `/quiz/<id>/screen` for the projector. */
+export const QUIZ_PATH = /^\/quiz\/[0-9A-Za-z]{1,64}$/;
+export const QUIZ_SCREEN_PATH = /^\/quiz\/[0-9A-Za-z]{1,64}\/screen$/;
+
+/** The id of a quiz page or its projector view, or null. */
+export function quizIdOf(path: string): string | null {
+  const clean = normalizePath(path);
+  return QUIZ_PATH.test(clean) || QUIZ_SCREEN_PATH.test(clean)
     ? (clean.split("/")[2] ?? null)
     : null;
 }
@@ -139,7 +159,9 @@ export function isAppPath(path: string): boolean {
     DECK_PATH.test(clean) ||
     APPROVE_PATH.test(clean) ||
     QUESTIONS_PATH.test(clean) ||
-    QUESTIONS_SCREEN_PATH.test(clean)
+    QUESTIONS_SCREEN_PATH.test(clean) ||
+    QUIZ_PATH.test(clean) ||
+    QUIZ_SCREEN_PATH.test(clean)
   );
 }
 
@@ -151,7 +173,9 @@ export function safeNext(next: string | null | undefined): string {
     DECK_PATH.test(next) ||
     APPROVE_PATH.test(next) ||
     QUESTIONS_PATH.test(next) ||
-    QUESTIONS_SCREEN_PATH.test(next)
+    QUESTIONS_SCREEN_PATH.test(next) ||
+    QUIZ_PATH.test(next) ||
+    QUIZ_SCREEN_PATH.test(next)
     ? next
     : "/decks";
 }
@@ -191,6 +215,8 @@ export function decide(rawPath: string, search: string, ctx: RouteContext): Deci
       if (CONSENT_PATH.test(path)) return guarded("oauthConsent");
       if (QUESTIONS_PATH.test(path)) return guarded("questionsSession");
       if (QUESTIONS_SCREEN_PATH.test(path)) return guarded("questionsScreen");
+      if (QUIZ_PATH.test(path)) return guarded("quizSession");
+      if (QUIZ_SCREEN_PATH.test(path)) return guarded("quizScreen");
       return render("notFound");
     }
   }

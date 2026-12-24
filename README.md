@@ -30,10 +30,11 @@ PPTaken does not try to be a slide designer. It is the stagehand behind the curt
 - Audience questions: people scan a QR code, ask (with an optional name) and vote from their phones, live and with no
   account; you moderate, show one on the big screen, and it all deletes itself. Guide:
   [`docs/guides/audience-questions.md`](docs/guides/audience-questions.md).
+- Live quiz: multiple-choice questions answered from phones, with a ranking and a podium on the big screen; nothing
+  is kept. Guide: [`docs/guides/quiz.md`](docs/guides/quiz.md).
 
 ## Coming next
 
-- Audience quiz, Kahoot-style (draft until the owner approves it).
 - Background service, auto-update and a tunnel helper for the `npx` version.
 
 A hosted cloud service is planned for people who do not want to self-host. The open-source core stays

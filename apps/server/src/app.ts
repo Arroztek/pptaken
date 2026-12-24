@@ -19,17 +19,19 @@ import {
   createCore,
   createLiveSessions,
   createQuestions,
+  createQuizzes,
   createUlidGenerator,
   type PptxConverter,
   systemClock,
   type VendorFetcher,
 } from "@pptaken/core";
-import { QaHub, RealtimeHub } from "@pptaken/realtime";
+import { QaHub, QuizHub, RealtimeHub } from "@pptaken/realtime";
 import {
   createSqliteAuthStore,
   createSqliteLiveStore,
   createSqliteOAuthStore,
   createSqliteQaStore,
+  createSqliteQuizStore,
   openSqliteStorage,
 } from "@pptaken/storage-sqlite";
 import { Hono } from "hono";
@@ -54,6 +56,7 @@ import { createLogger, type Logger, type LogSink } from "./logger.js";
 import { createPptxConverter } from "./pptx.js";
 import { guestPlayerPage } from "./presenter-unlock.js";
 import { sweepQuestions } from "./questions.js";
+import { QuizRunner, sweepQuizzes } from "./quiz.js";
 import { createRealtime, type RealtimeServer } from "./realtime.js";
 import { apiRoutes } from "./routes-api.js";
 import { audienceRoutes, QA_MAX_BODY_BYTES } from "./routes-audience.js";
@@ -62,8 +65,10 @@ import { exportRoutes } from "./routes-export.js";
 import { liveRoutes } from "./routes-live.js";
 import { mcpRoutes } from "./routes-mcp.js";
 import { isOAuthPopupPath, OAUTH_MAX_BODY_BYTES, oauthRoutes } from "./routes-oauth.js";
+import { playRoutes } from "./routes-play.js";
 import { presenterRoutes } from "./routes-present.js";
 import { questionRoutes } from "./routes-questions.js";
+import { quizRoutes } from "./routes-quiz.js";
 import { remotePageRoutes } from "./routes-remote.js";
 import { shareRoutes } from "./routes-share.js";
 import { type CimdFetcherOverride, fetchClientMetadataDocument } from "./safe-fetch.js";
@@ -110,6 +115,7 @@ export function loggablePath(path: string): string {
   return path
     .replace(/^\/s\/[^/]*/i, "/s/<link>")
     .replace(/^\/q\/[^/]*/i, "/q/<code>")
+    .replace(/^\/play\/[^/]*/i, "/play/<code>")
     .slice(0, 200);
 }
 
@@ -297,6 +303,15 @@ export async function createServer(
       audit: storage.audit,
     }),
     qaHub: new QaHub(),
+    quizzes: createQuizzes({
+      store: createSqliteQuizStore(storage),
+      clock,
+      ids,
+      random: (n) => new Uint8Array(randomBytes(n)),
+      audit: storage.audit,
+    }),
+    quizHub: new QuizHub(),
+    quizRunner: new QuizRunner(() => services),
     audienceKey: deriveKey(secret.key, "audience-identity"),
     limits: {
       qaPagesPerIp: bucket(300),
@@ -312,6 +327,14 @@ export async function createServer(
       qaVotePerSession: bucket(3000),
       qaFailuresPerIp: bucket(100, 10 * minute),
       qaFailures: bucket(600, 10 * minute),
+      playPagesPerIp: bucket(600),
+      // A full room joins within a minute, and each player also sends a nickname.
+      playJoinPerIp: bucket(900),
+      playNamePerParticipant: bucket(10),
+      playReadPerParticipant: bucket(90),
+      playReadPerIp: bucket(20_000),
+      playAnswerPerParticipant: bucket(60),
+      playAnswerPerIp: bucket(3000),
       signIn: new SignInThrottle({ clock }),
       apiPerIp: new TokenBucketLimiter({ capacity: 300, refill: 300, intervalMs: minute, clock }),
       mcpAuthFailuresPerIp: new TokenBucketLimiter({
@@ -498,6 +521,7 @@ export async function createServer(
   );
   // Audience questions: anonymous writes are tiny.
   app.use("/api/v1/q/*", bodyLimit({ maxSize: QA_MAX_BODY_BYTES, onError: tooLarge }));
+  app.use("/api/v1/play/*", bodyLimit({ maxSize: QA_MAX_BODY_BYTES, onError: tooLarge }));
   app.use("/api/*", bodyLimit({ maxSize: config.maxApiBodyBytes, onError: tooLarge }));
   app.use("/mcp", bodyLimit({ maxSize: config.maxMcpBodyBytes, onError: tooLarge }));
   app.use(
@@ -534,6 +558,8 @@ export async function createServer(
   app.route("/", remotePageRoutes(services));
   app.route("/", questionRoutes(services)); // ADR-027, before the API router's catch-all
   app.route("/", audienceRoutes(services));
+  app.route("/", quizRoutes(services)); // ADR-028
+  app.route("/", playRoutes(services));
   app.route("/api/v1", apiRoutes(services));
   app.all("/api/*", (c) => apiError(c, "NOT_FOUND", "No such API route"));
   app.route("/mcp", mcpRoutes(services));
@@ -607,6 +633,14 @@ export async function createServer(
   void sweep();
   const sweeper = setInterval(() => void sweep(), minute);
   sweeper.unref();
+  // ADR-028: the same for quizzes; also re-arms the clock of a question left open by a restart.
+  const sweepQuiz = () =>
+    sweepQuizzes(services).catch((error: unknown) =>
+      logger.warn("quiz clean-up failed", { error: String(error) }),
+    );
+  void sweepQuiz();
+  const quizSweeper = setInterval(() => void sweepQuiz(), minute);
+  quizSweeper.unref();
 
   const realtime = createRealtime(services);
   return {
@@ -620,6 +654,7 @@ export async function createServer(
       closing = true;
       if (cleanup !== null) clearInterval(cleanup);
       clearInterval(sweeper);
+      clearInterval(quizSweeper);
       realtime.close();
       blobs.close();
       await storage.close();

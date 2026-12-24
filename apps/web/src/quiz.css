@@ -1,0 +1,233 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+/* The live quiz (ADR-028): the presenter's page (.qz-*, .qc-*, .qe-*) and the room screen (.qs-*). Loaded only by the
+   quiz pages. An option is a shape, a colour and a letter everywhere (.qk, components/QuizKey.svelte). */
+
+[data-i="0"] { --q: var(--ppt-quiz-a); }
+[data-i="1"] { --q: var(--ppt-quiz-b); }
+[data-i="2"] { --q: var(--ppt-quiz-c); }
+[data-i="3"] { --q: var(--ppt-quiz-d); }
+
+.qk { position: relative; flex: none; display: inline-grid; place-items: center; width: var(--qk-size, 40px); height: var(--qk-size, 40px); color: var(--q); }
+.qk svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.qk b { position: relative; color: var(--ppt-on-quiz); font-family: var(--ppt-font-text); font-size: calc(var(--qk-size, 40px) * 0.36); font-weight: 800; line-height: 1; }
+.qk[data-shape="triangle"] b { top: calc(var(--qk-size, 40px) * 0.12); }
+
+/* ------------------------------------------------ the presenter's page */
+.qz-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ppt-space-6); align-items: start; }
+@media (min-width: 1024px) { .qz-page { grid-template-columns: minmax(0, 1fr) minmax(280px, 320px); } }
+.qz-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ppt-space-6); min-width: 0; }
+.qz-title-field { max-width: none; }
+.qz-people { display: grid; gap: 2px; max-height: 320px; margin: 0 calc(var(--ppt-space-2) * -1); padding: 0 var(--ppt-space-2); overflow: auto; list-style: none; }
+.qz-people li { display: flex; align-items: center; justify-content: space-between; gap: var(--ppt-space-2); min-width: 0; }
+.qz-people span { min-width: 0; overflow-wrap: anywhere; font-weight: var(--ppt-weight-medium); }
+
+/* Live control */
+.qc { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ppt-space-6); padding: var(--ppt-space-6); border-top: 4px solid var(--ppt-accent); }
+.qc__body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ppt-space-3); min-width: 0; }
+.qc__title { margin: 0; font-family: var(--ppt-font-display); font-size: var(--ppt-text-2xl); font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; overflow-wrap: anywhere; hyphens: manual; text-wrap: balance; }
+.qc__text { margin: 0; color: var(--ppt-text-muted); text-wrap: pretty; }
+.qc__status { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ppt-space-2) var(--ppt-space-4); margin: 0; font-size: var(--ppt-text-lg); font-weight: var(--ppt-weight-semibold); font-variant-numeric: tabular-nums; }
+.qc__time { display: inline-flex; align-items: center; gap: 6px; min-width: 4.5em; }
+.qc__options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: var(--ppt-space-2); margin: 0; padding: 0; list-style: none; }
+.qc__option { display: flex; align-items: center; gap: var(--ppt-space-3); min-width: 0; min-height: 52px; padding: 6px var(--ppt-space-3) 6px 6px; border: 1px solid var(--ppt-border); border-radius: var(--ppt-radius-md); }
+.qc__option[data-correct="true"] { border-color: var(--ppt-success); }
+.qc__option[data-dim="true"] .qc__option-text { color: var(--ppt-text-muted); }
+.qc__option-text { flex: 1; min-width: 0; overflow-wrap: anywhere; font-weight: var(--ppt-weight-medium); }
+.qc__right { display: inline-flex; align-items: center; gap: 4px; color: var(--ppt-success); font-size: var(--ppt-text-sm); font-weight: var(--ppt-weight-bold); }
+.qc__share { font-weight: var(--ppt-weight-bold); font-variant-numeric: tabular-nums; }
+.qc__board { margin: 0; padding: 0; list-style: none; }
+.qc__board li { display: grid; grid-template-columns: 2.5em minmax(0, 1fr) auto; gap: var(--ppt-space-2); padding: var(--ppt-space-2) 0; border-bottom: 1px solid var(--ppt-border); }
+.qc__rank { color: var(--ppt-text-muted); font-variant-numeric: tabular-nums; }
+.qc__name { overflow-wrap: anywhere; font-weight: var(--ppt-weight-semibold); }
+.qc__score { font-variant-numeric: tabular-nums; }
+.qc__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ppt-space-3); }
+.qc__next { min-width: min(100%, 260px); }
+.qc__next[aria-disabled="true"] { opacity: 0.5; cursor: default; }
+
+/* Question editor */
+.qe { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ppt-space-3); min-width: 0; }
+.qe__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--ppt-space-3); }
+.qe__head .ppt-h2 { margin: 0; font-size: var(--ppt-text-lg); font-weight: var(--ppt-weight-semibold); }
+.qe__status { margin: 0; font-size: var(--ppt-text-sm); color: var(--ppt-text-muted); }
+.qe__status[data-status="failed"] { color: var(--ppt-danger); font-weight: var(--ppt-weight-semibold); }
+.qe__hint, .qe__paste { margin: 0; color: var(--ppt-text-muted); font-size: var(--ppt-text-sm); }
+.qe__list { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ppt-space-2); margin: 0; padding: 0; list-style: none; }
+.qe__item { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ppt-space-3); padding: var(--ppt-space-1) var(--ppt-space-2); }
+.qe__item[data-open="true"] { padding: var(--ppt-space-3) var(--ppt-space-4) var(--ppt-space-4); }
+.qe__bar { display: flex; align-items: center; justify-content: space-between; }
+.qe__text { width: 100%; padding: 10px 12px; font-size: var(--ppt-text-lg); font-weight: var(--ppt-weight-semibold); line-height: 1.3; resize: none; field-sizing: content; min-height: 60px; }
+.qe__options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: var(--ppt-space-2); min-width: 0; margin: 0; padding: 0; border: 0; }
+.qe__option { display: flex; align-items: center; gap: var(--ppt-space-2); min-width: 0; padding: 4px 6px; border: 1px solid var(--ppt-border-strong); border-radius: var(--ppt-radius-md); }
+.qe__option:focus-within { border-color: var(--ppt-focus-ring); }
+.qe__option[data-correct="true"] { border-color: var(--ppt-success); }
+.qe__input { flex: 1; min-width: 0; min-height: 44px; padding: 0; border: 0; background: none; color: var(--ppt-text); font: inherit; }
+.qe__input:focus { outline: none; }
+.qe__input::placeholder { color: var(--ppt-text-muted); opacity: 1; }
+.qe__correct { position: relative; flex: none; display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; }
+.qe__correct input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.qe__correct span { display: grid; place-items: center; width: 28px; height: 28px; border: 2px solid var(--ppt-border-strong); border-radius: 50%; color: transparent; }
+.qe__correct:hover span { color: var(--ppt-text-muted); }
+.qe__correct input:checked + span { border-color: var(--ppt-success); background: var(--ppt-success); color: var(--ppt-surface); }
+.qe__correct input:focus-visible + span { outline: var(--ppt-border-focus) solid var(--ppt-focus-ring); outline-offset: 2px; }
+.qe__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ppt-space-3); }
+.qe__time { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ppt-space-2) var(--ppt-space-3); font-size: var(--ppt-text-sm); font-weight: var(--ppt-weight-medium); }
+.qe__gap { display: inline-flex; align-items: center; gap: 6px; margin: 0; font-size: var(--ppt-text-sm); font-weight: var(--ppt-weight-medium); color: var(--ppt-warning); }
+.qe__row { display: flex; align-items: center; }
+.qe__summary { flex: 1; display: flex; align-items: center; gap: var(--ppt-space-3); min-width: 0; min-height: 52px; padding: 6px var(--ppt-space-2); border: 0; border-radius: var(--ppt-radius-sm); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.qe__summary:hover .qe__title { text-decoration: underline; text-underline-offset: 3px; }
+.qe__summary:focus-visible { outline: var(--ppt-border-focus) solid var(--ppt-focus-ring); }
+.qe__n { flex: none; min-width: 1.5em; color: var(--ppt-text-muted); font-variant-numeric: tabular-nums; }
+.qe__line { display: grid; gap: 2px; min-width: 0; }
+.qe__title { overflow-wrap: anywhere; font-weight: var(--ppt-weight-semibold); }
+.qe__meta { font-size: var(--ppt-text-sm); color: var(--ppt-text-muted); }
+.qe__add { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ppt-space-3); }
+@media (max-width: 480px) { .qe .seg__btn span { position: static; } }
+
+/* ------------------------------------------------------ the room screen */
+/* 1em is 1/35 of the frame's height (or its 16:9 width): the whole stage scales as one. */
+.qs-room { position: fixed; inset: 0; z-index: 30; display: grid; grid-template-rows: minmax(0, 1fr) auto; background: var(--ppt-bg); color: var(--ppt-text); }
+.qs-frame { min-height: 0; container-type: size; overflow: hidden; }
+.qs { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); box-sizing: border-box; height: 100cqh; padding: 1.6em 2.2em; font-size: min(1.6cqw, 2.85cqh); line-height: 1.2; }
+.qs p, .qs ol, .qs ul { margin: 0; padding: 0; list-style: none; }
+.qs--message { place-content: center; text-align: center; }
+.qs-title { margin: 0; font-family: var(--ppt-font-display); font-size: 2.6em; font-weight: 500; line-height: 1.05; letter-spacing: -0.03em; overflow-wrap: anywhere; hyphens: manual; }
+.qs-text { font-size: 1.25em; color: var(--ppt-text-muted); }
+.qs-head { display: flex; align-items: start; justify-content: space-between; gap: 2em; }
+.qs-eyebrow { font-size: 1.1em; font-weight: 700; letter-spacing: 0.02em; color: var(--ppt-text-muted); }
+.qs-late { flex: none; max-width: 60%; font-size: 0.95em; color: var(--ppt-text-muted); text-align: right; overflow-wrap: anywhere; }
+.qs-late b { color: var(--ppt-text); font-family: var(--ppt-font-mono); font-weight: 600; font-variant-ligatures: none; }
+
+.qs--lobby { grid-template-rows: minmax(0, 1fr) auto; gap: 1.4em; }
+.qs-lobby { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 3em; min-height: 0; }
+.qs-plate { width: 21em; height: 21em; box-sizing: border-box; padding: 0.4em; border-radius: 1em; background: #fff; }
+.qs-plate svg { display: block; width: 100%; height: 100%; }
+.qs-invite { display: grid; gap: 0.8em; min-width: 0; }
+.qs-invite__quiz { font-size: 1.5em; font-weight: 600; overflow-wrap: anywhere; }
+.qs-invite__title { margin: 0; font-family: var(--ppt-font-display); font-size: 5.2em; font-weight: 700; line-height: 0.95; letter-spacing: -0.045em; text-wrap: balance; }
+.qs-invite__url { font-family: var(--ppt-font-mono); font-size: 2.1em; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; font-variant-ligatures: none; color: var(--ppt-accent); overflow-wrap: anywhere; }
+.qs-house { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 1.6em; height: 6.4em; padding-top: 1em; border-top: 1px solid var(--ppt-border); }
+.qs-house__count { max-width: 12em; font-size: 1.1em; color: var(--ppt-text-muted); }
+.qs-house__count b { display: block; font-family: var(--ppt-font-display); font-size: 2.9em; font-weight: 700; line-height: 1; letter-spacing: -0.03em; color: var(--ppt-text); font-variant-numeric: tabular-nums; }
+.qs .qs-names { display: flex; flex-wrap: wrap; align-content: start; gap: 0.5em; height: 5.2em; overflow: hidden; }
+.qs-names li { max-width: 100%; padding: 0.35em 0.85em; border-radius: 99em; background: var(--ppt-surface-2); font-size: 1.15em; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.qs--question, .qs--reveal { grid-template-rows: auto auto auto minmax(0, 1fr) auto; }
+.qs-ask { display: grid; grid-template-columns: minmax(0, 1fr) 8.6em; align-items: center; gap: 2em; min-height: 7.4em; padding: 0.6em 0 0.8em; }
+.qs-question { margin: 0; font-family: var(--ppt-font-display); font-size: 3.1em; font-weight: 700; line-height: 1.06; letter-spacing: -0.03em; overflow-wrap: anywhere; hyphens: manual; text-wrap: balance; }
+.qs-question[data-size="m"] { font-size: 2.4em; }
+.qs-question[data-size="s"] { font-size: 1.85em; line-height: 1.15; }
+.qs-clock { min-width: 1.3em; font-family: var(--ppt-font-display); font-size: 6em; font-weight: 700; line-height: 1; letter-spacing: -0.05em; text-align: right; font-variant-numeric: tabular-nums; }
+.qs-clock span { display: inline-block; }
+.qs-clock[data-low="true"] { color: var(--ppt-warning); }
+.qs-clock--over { color: var(--ppt-text-muted); }
+.qs-bar { height: 0.4em; border-radius: 1em; background: var(--ppt-surface-2); overflow: hidden; }
+.qs-bar i { display: block; height: 100%; border-radius: inherit; background: var(--ppt-text); transform-origin: left; }
+.qs--reveal .qs-bar { visibility: hidden; }
+.qs-answers { display: grid; min-height: 0; padding: 1.2em 0; }
+.qs-ready { display: grid; place-content: center; justify-items: center; gap: 0.6em; }
+.qs-ready p { font-size: 1.6em; color: var(--ppt-text-muted); }
+.qs-ready b { display: grid; place-items: center; width: 1.9em; height: 1.9em; border-radius: 50%; background: var(--ppt-accent); color: var(--ppt-on-accent); font-family: var(--ppt-font-display); font-size: 5em; font-weight: 700; line-height: 1; letter-spacing: -0.03em; }
+.qs-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 0.9em; min-height: 0; }
+.qs-option { --qk-size: 3.4em; position: relative; display: flex; align-items: center; gap: 1em; min-width: 0; padding: 0.6em 1.4em 0.6em 1.1em; border: 0.14em solid var(--q); border-radius: 1.1em; background: var(--ppt-surface); overflow: hidden; }
+.qs-option > :not(.qs-option__fill) { position: relative; }
+.qs-option__text { flex: 1; min-width: 0; font-size: 1.65em; font-weight: 650; line-height: 1.15; overflow-wrap: anywhere; hyphens: manual; }
+.qs-option[data-long="true"] .qs-option__text { font-size: 1.3em; }
+.qs-option__result { flex: none; display: grid; justify-items: end; gap: 0.3em; }
+.qs-option__fill { position: absolute; inset: 0; background: var(--q); opacity: 0.28; transform: scaleX(var(--share)); transform-origin: left; }
+.qs-option__n { font-family: var(--ppt-font-display); font-size: 2.4em; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.qs-option__right { display: inline-flex; align-items: center; gap: 0.35em; font-size: 1.1em; font-weight: 700; color: var(--ppt-success); }
+.qs-options[data-closed="true"] .qs-option { border-color: var(--ppt-border); }
+.qs-options[data-closed="true"] .qs-option:not([data-correct="true"]) > :not(.qs-option__fill) { opacity: 0.5; }
+.qs-options[data-closed="true"] .qs-option[data-correct="true"] { border-color: var(--ppt-success); }
+.qs-foot { display: flex; align-items: center; gap: 1.6em; min-height: 2.6em; }
+.qs-foot__text { flex: none; font-size: 1.35em; font-weight: 600; font-variant-numeric: tabular-nums; }
+/* The house: a seat per player, lit when they answer. */
+.qs-seats { flex: 1; display: flex; flex-wrap: wrap; justify-content: end; gap: 0.3em; }
+.qs-seats i { width: 0.95em; height: 0.85em; border-radius: 0.4em 0.4em 0.12em 0.12em; background: var(--ppt-surface-2); box-shadow: inset 0 0 0 1px var(--ppt-border-strong); }
+.qs-seats i[data-lit="true"] { background: var(--ppt-accent); box-shadow: none; }
+.qs-meter { flex: 1; height: 0.9em; border-radius: 1em; background: var(--ppt-surface-2); overflow: hidden; }
+.qs-meter i { display: block; height: 100%; background: var(--ppt-accent); transform: scaleX(var(--share)); transform-origin: left; }
+
+.qs--scores { grid-template-rows: auto auto minmax(0, 1fr); gap: 1em; }
+.qs-board { display: grid; align-content: center; gap: 0.6em; }
+.qs-row { position: relative; display: grid; grid-template-columns: 1.6em minmax(0, 1fr) 3.2em 4.6em 4.6em; align-items: center; gap: 0.7em; min-height: 2.7em; padding: 0 0.9em; border-radius: 0.6em; background: var(--ppt-surface); font-size: 1.65em; font-variant-numeric: tabular-nums; overflow: hidden; }
+.qs-row > :not(.qs-row__bar) { position: relative; }
+.qs-row__bar { position: absolute; inset: 0; background: var(--ppt-surface-2); transform: scaleX(var(--share)); transform-origin: left; }
+.qs-row__rank { font-family: var(--ppt-font-display); font-size: 1.25em; font-weight: 700; color: var(--ppt-text-muted); }
+.qs-row[data-first="true"] .qs-row__rank { color: var(--ppt-accent-text); }
+.qs-row__name { font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.qs-row__move { font-size: 0.8em; font-weight: 700; text-align: right; color: var(--ppt-text-muted); }
+.qs-row__move[data-dir="up"] { color: var(--ppt-success); }
+.qs-row__gained { font-size: 0.85em; text-align: right; color: var(--ppt-text-muted); }
+.qs-row__score { font-family: var(--ppt-font-display); font-size: 1.15em; font-weight: 700; text-align: right; }
+
+.qs--podium { grid-template-rows: auto minmax(0, 1fr) auto; overflow: hidden; }
+.qs--podium > :not(.qs-beams, .ppt-sr-only) { position: relative; }
+.qs-nobody { place-self: center; }
+.qs-beams { position: absolute; inset: 0; }
+.qs-beams i { position: absolute; top: -3em; left: 50%; width: 44em; height: 96em; margin-left: -22em; background: var(--ppt-accent); opacity: 0.1; clip-path: polygon(48% 0, 52% 0, 86% 100%, 14% 100%); transform-origin: 50% 0; transform: translateX(-9em) rotate(calc(var(--turn) * -1)); }
+.qs-beams i:last-child { transform: translateX(9em) rotate(calc(var(--turn) * -1)); }
+[data-lit="true"] .qs-beams i { opacity: 0.17; }
+.qs-podium { display: grid; grid-template-columns: 1fr 1.15fr 1fr; align-items: end; gap: 0.9em; width: 40em; max-width: 100%; margin: 0 auto !important; min-height: 0; }
+.qs-place { display: grid; justify-items: center; gap: 0.5em; min-width: 0; text-align: center; }
+.qs-place__name { max-width: 100%; font-family: var(--ppt-font-display); font-size: 1.9em; font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; overflow-wrap: anywhere; hyphens: manual; }
+.qs-place__score { font-family: var(--ppt-font-mono); font-size: 1.1em; color: var(--ppt-text-muted); font-variant-numeric: tabular-nums; }
+.qs-place__block { box-sizing: border-box; width: 100%; padding-top: 0.12em; border: 1px solid var(--ppt-border); border-bottom: 0; border-radius: 0.14em 0.14em 0 0; background: var(--ppt-surface-2); color: var(--ppt-text-muted); font-family: var(--ppt-font-display); font-size: 5.4em; font-weight: 800; line-height: 1; }
+.qs-place[data-place="1"] .qs-place__block { height: 2.35em; }
+.qs-place[data-place="2"] .qs-place__block { height: 1.65em; }
+.qs-place[data-place="3"] .qs-place__block { height: 1.15em; }
+.qs-place[data-place="1"] .qs-place__name { font-size: 2.6em; }
+[data-lit="true"] .qs-place[data-place="1"] .qs-place__block { border-color: transparent; background: var(--ppt-accent); color: var(--ppt-on-accent); }
+[data-lit="true"] .qs-place[data-place="1"] .qs-place__score { color: var(--ppt-accent-text); }
+.qs-place[data-shown="false"], .qs-rest[data-shown="false"] { visibility: hidden; opacity: 0; }
+.qs-rest { min-height: 5.6em; padding-top: 0.7em; border-top: 1px solid var(--ppt-border); }
+.qs-rest ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 2.4em; }
+.qs-rest li { display: grid; grid-template-columns: 1.6em minmax(0, 1fr) auto; gap: 0.5em; padding: 0.28em 0; font-size: 1.1em; font-variant-numeric: tabular-nums; }
+.qs-rest li span:nth-child(2) { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.qs-rest li span:not(:nth-child(2)) { color: var(--ppt-text-muted); }
+.qs-rest p { font-size: 1.35em; text-align: center; color: var(--ppt-text-muted); }
+
+.qs-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ppt-space-2) var(--ppt-space-3); padding: var(--ppt-space-2) var(--ppt-space-4); border-top: 1px solid var(--ppt-border); background: var(--ppt-surface); }
+.qs-controls__hint { flex: 1 1 260px; margin: 0; font-size: var(--ppt-text-sm); color: var(--ppt-text-muted); }
+
+/* A window taller than wide (a tablet, a phone held up): one column, larger type. */
+@container (max-aspect-ratio: 1/1) {
+  .qs { font-size: min(2.9cqw, 1.75cqh); }
+  .qs-lobby { grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: center; text-align: center; gap: 1.6em; }
+  .qs-options { grid-template-columns: minmax(0, 1fr); }
+  .qs-podium { width: 100%; }
+  .qs-rest ol { grid-template-columns: minmax(0, 1fr); }
+  .qs-row { grid-template-columns: 1.4em minmax(0, 1fr) 2.4em 3.6em; font-size: 1.4em; }
+  .qs-row__gained { display: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .qs-names li, .qs-options:not([data-closed="true"]) .qs-option, .qs-ready { animation: qs-in var(--ppt-motion-base) var(--ppt-ease) both; }
+  .qs-option[data-i="1"] { animation-delay: 60ms !important; }
+  .qs-option[data-i="2"] { animation-delay: 120ms !important; }
+  .qs-option[data-i="3"] { animation-delay: 180ms !important; }
+  .qs-option { transition: border-color var(--ppt-motion-base) var(--ppt-ease); }
+  .qs-option > * { transition: opacity var(--ppt-motion-base) var(--ppt-ease); }
+  .qs-option__fill { animation: qs-grow 700ms var(--ppt-ease) both; }
+  .qs-option__result { animation: qs-fade var(--ppt-motion-base) linear 500ms both; }
+  .qs-bar i { animation: qs-drain linear both; }
+  .qs-clock[data-low="true"] span, .qs-ready b { animation: qs-tick 320ms var(--ppt-ease) both; }
+  .qs-seats i { transition: background-color var(--ppt-motion-base) var(--ppt-ease); }
+  .qs-meter i { transition: transform var(--ppt-motion-base) var(--ppt-ease); }
+  .qs-beams i { transition: transform 850ms cubic-bezier(.45, 0, .55, 1), opacity 480ms var(--ppt-ease); }
+  [data-lit="true"] .qs-beams i { transition-duration: 480ms; }
+  .qs-place[data-shown="true"] { animation: qs-rise 640ms var(--ppt-ease) both; }
+  .qs-place[data-place="1"][data-shown="true"] { animation-duration: 700ms; }
+  .qs-place__block, .qs-place__score { transition: background-color var(--ppt-motion-slow) var(--ppt-ease) 200ms, color var(--ppt-motion-slow) var(--ppt-ease) 200ms; }
+  .qs-rest[data-shown="true"] { animation: qs-in 400ms var(--ppt-ease) both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* The seconds are still there as a number. */
+  .qs-bar { visibility: hidden; }
+}
+@keyframes qs-in { from { opacity: 0; transform: translateY(var(--ppt-motion-rise)); } }
+@keyframes qs-fade { from { opacity: 0; } }
+@keyframes qs-grow { from { transform: scaleX(0); } }
+@keyframes qs-drain { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+@keyframes qs-tick { from { opacity: 0.3; transform: scale(1.12); } }
+@keyframes qs-rise { from { opacity: 0; transform: translateY(5em); } }

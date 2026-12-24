@@ -10,6 +10,7 @@ export {
 export { runClockContract, runIdGeneratorContract } from "./contracts/ids.js";
 export { type LiveStoreHarness, runLiveSessionContract } from "./contracts/live.js";
 export { type QaStoreHarness, runQaStoreContract } from "./contracts/qa.js";
+export { type QuizStoreHarness, runQuizStoreContract } from "./contracts/quiz.js";
 export {
   runAssetRepositoryContract,
   runAuditLogContract,
@@ -60,3 +61,4 @@ export {
 } from "./memory.js";
 export { MemoryLiveSessionStore } from "./memory-live.js";
 export { MemoryQaStore } from "./memory-qa.js";
+export { MemoryQuizStore } from "./memory-quiz.js";

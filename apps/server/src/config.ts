@@ -53,6 +53,8 @@ export interface ServerConfig {
   vendorFetch: boolean;
   /** Audience questions (ADR-027, PPTAKEN_QUESTIONS): on by default. */
   questions: boolean;
+  /** Live quiz (ADR-028, PPTAKEN_QUIZ): on by default. */
+  quiz: boolean;
   /** PPTAKEN_VENDOR_ALLOW_HOSTS: when non-empty, only these hosts (and subdomains) are fetched. */
   vendorAllowHosts: string[];
   /** PPTAKEN_VENDOR_DENY_HOSTS: these hosts (and subdomains) are never fetched. */
@@ -256,6 +258,10 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
   if (questions !== "on" && questions !== "off") {
     throw new ConfigError('PPTAKEN_QUESTIONS must be "on" (default) or "off"');
   }
+  const quiz = (env.PPTAKEN_QUIZ || "on").toLowerCase();
+  if (quiz !== "on" && quiz !== "off") {
+    throw new ConfigError('PPTAKEN_QUIZ must be "on" (default) or "off"');
+  }
   const hostList = (name: string): string[] => {
     const list = (env[name] ?? "")
       .split(",")
@@ -273,6 +279,7 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
     ...(driver === "garage" ? { garage: true } : {}),
     vendorFetch: vendor === "on",
     questions: questions === "on",
+    quiz: quiz === "on",
     vendorAllowHosts: hostList("PPTAKEN_VENDOR_ALLOW_HOSTS"),
     vendorDenyHosts: hostList("PPTAKEN_VENDOR_DENY_HOSTS"),
     publicUrl,

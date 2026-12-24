@@ -1,0 +1,44 @@
+# ADR-028 · Live quiz
+
+**Status:** accepted and implemented (2026-12-24). Updates the quiz design in
+[architecture §8.3](../foundation/02-architecture.md). Related: [ADR-027](0027-audience-questions.md),
+[quiz spec](../spec/quiz.md).
+
+## Requirements (founder)
+
+- A synchronous multiple-choice quiz with a podium. It is called "Quiz".
+- A temporary room on the owner's instance, opened when they want to ask. People join with a QR code, with no account.
+- It ends when the owner closes it. An abandoned one is destroyed after 30 minutes. Nothing is kept.
+
+## Decision
+
+1. **Its own object, not a saved document.** The questions are written inside the room and destroyed with it. There is
+   no quiz library, no draft-and-approve flow and no MCP tool in v1. This replaces the `draft → approved` design: with
+   only the owner writing questions, there is nobody to approve.
+2. **Server-held game.** Phases `lobby → question → reveal → scores → … → podium`. The server holds the clock, the
+   score and the correct answer; no view carries the answer while a question is open. Each phase change increases
+   `step`; commands and answers name the step they were made for, so a double click or a late tap changes nothing.
+3. **Scoring.** A correct answer is worth 1000 points falling linearly to 500 at the time limit. Ties: faster correct
+   answers, then who joined first. A question closes when its time is up or everybody answered.
+4. **Lifetime.** Activity is a join, an answer or a presenter action. An open tab alone does not count. 30 minutes idle
+   or 12 h after creation.
+5. **Storage.** SQLite (migration `0010`), so a redeploy in the middle of a game loses nothing; the clock of an open
+   question is re-armed at start-up. Delete is real (`secure_delete`).
+6. **Transport.** Writes over HTTP; state pushed on `/ws/quiz`. Every frame is a whole state, so there is nothing to
+   resynchronise. Both audience sockets share the room-sized connection caps.
+7. **Identity.** The same signed participant ticket as questions, per quiz. A nickname is required and unique in the
+   quiz (compared without case or accents). The presenter can remove a player.
+8. **Short link.** `/play/abcd`, with the same alphabet and failed-guess limits as `/q/`.
+9. **No module runtime yet.** ADR-027 deferred the generic contract of [ADR-015](0015-compiled-audience-modules.md)
+   until a second user existed. Writing the second one showed little shared state beyond tickets, codes and sockets, so
+   both stay plain modules.
+
+## Not in v1
+
+Saving or importing quizzes, questions written by an agent, images in questions, several correct answers, teams,
+a shortcut inside the player, result export.
+
+## Consequences
+
+(+) No setup and nothing to clean up. (−) A quiz cannot be prepared days ahead: it has to be written shortly before
+use. If that hurts, the next step is saving the question list as a file or as an owner-only draft.

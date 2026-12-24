@@ -4,7 +4,7 @@
 // modules under `/_rt/` (the @pptaken/realtime ES modules, the phone stylesheet and the pinned QR encoder).
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { AUDIENCE_CSS, BROWSER_FILES, PHONE_CSS } from "@pptaken/realtime";
+import { AUDIENCE_CSS, BROWSER_FILES, PHONE_CSS, QUIZ_CSS } from "@pptaken/realtime";
 import { Hono } from "hono";
 import type { AppEnv, Services } from "./context.js";
 import { playerPagePolicy } from "./routes-content.js";
@@ -39,6 +39,19 @@ const root = document.getElementById("app");
 let storage;
 try { storage = localStorage; } catch { storage = undefined; }
 startAudience({ code: root.dataset.code, storage, render: createAudienceView({ doc: document, mount: root, labels: qaLabels(locale) }) });
+`;
+
+/** The quiz players' page script (`/play/<code>`, ADR-028). */
+export const QUIZ_PAGE_SCRIPT = `// PPTaken quiz (players).
+import { startQuizAudience } from "./quiz-audience.js";
+import { createQuizAudienceView } from "./quiz-audience-view.js";
+import { quizLabels } from "./quiz-i18n.js";
+const locale = /^es/i.test(navigator.language || "") ? "es" : "en";
+document.documentElement.lang = locale;
+const root = document.getElementById("app");
+let storage;
+try { storage = localStorage; } catch { storage = undefined; }
+startQuizAudience({ code: root.dataset.code, storage, render: createQuizAudienceView({ doc: document, mount: root, labels: quizLabels(locale), locale }) });
 `;
 
 function phonePage(): string {
@@ -80,6 +93,10 @@ export function remotePageRoutes(s: Services): Hono<AppEnv> {
     if (file === "audience-page.js") return c.body(AUDIENCE_PAGE_SCRIPT, 200, js);
     if (file === "audience.css") {
       return c.body(AUDIENCE_CSS, 200, { ...headers, "Content-Type": "text/css; charset=utf-8" });
+    }
+    if (file === "quiz-page.js") return c.body(QUIZ_PAGE_SCRIPT, 200, js);
+    if (file === "quiz.css") {
+      return c.body(QUIZ_CSS, 200, { ...headers, "Content-Type": "text/css; charset=utf-8" });
     }
     if (file === "qr.js") {
       qrSource ??= readFileSync(QR_FILE, "utf8");
