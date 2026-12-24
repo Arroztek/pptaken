@@ -1,6 +1,6 @@
 # ADR-028 · Live quiz
 
-**Status:** accepted and implemented (2026-12-24). Updates the quiz design in
+**Status:** accepted and implemented (2026-12-24); amended the same day so agents can write a quiz. Updates the quiz design in
 [architecture §8.3](../foundation/02-architecture.md). Related: [ADR-027](0027-audience-questions.md),
 [quiz spec](../spec/quiz.md).
 
@@ -13,8 +13,12 @@
 ## Decision
 
 1. **Its own object, not a saved document.** The questions are written inside the room and destroyed with it. There is
-   no quiz library, no draft-and-approve flow and no MCP tool in v1. This replaces the `draft → approved` design: with
-   only the owner writing questions, there is nobody to approve.
+   no quiz library and no draft-and-approve flow. This replaces the `draft → approved` design.
+1. **Agents may write it, only the owner runs it** (founder, amendment). The MCP tools `save_quiz` and `get_quiz` use the
+   existing `quiz:draft` scope and replace the planned `save_quiz_draft`. An agent creates a quiz and changes its title
+   and questions while it is in the lobby. It cannot start, move, reset or end it, remove players, or see the players or
+   the join code. There is no approval step: the owner reads the questions before pressing Start. The lifetime is the
+   same, so an agent's quiz is also gone after 30 idle minutes.
 2. **Server-held game.** Phases `lobby → question → reveal → scores → … → podium`. The server holds the clock, the
    score and the correct answer; no view carries the answer while a question is open. Each phase change increases
    `step`; commands and answers name the step they were made for, so a double click or a late tap changes nothing.
@@ -35,7 +39,7 @@
 
 ## Not in v1
 
-Saving or importing quizzes, questions written by an agent, images in questions, several correct answers, teams,
+Saving or importing quizzes, images in questions, several correct answers, teams,
 a shortcut inside the player, result export.
 
 ## Consequences

@@ -14,7 +14,8 @@ The HTTP layer (`apps/server`) builds one server per request (stateless) with th
 
 `whoami`, `get_authoring_guide`, `create_presentation`, `list_presentations`, `get_presentation`,
 `update_presentation`, `update_slides`, `delete_presentation`, `add_asset`, `get_presentation_links`.
-`create_share_link` and `save_quiz_draft` belong to later phases. The JSON of `tools/list` is snapshotted in
+`save_quiz` and `get_quiz` (ADR-028) write live quizzes and are offered only when quizzes are on. `create_share_link`
+belongs to a later phase. The JSON of `tools/list` is snapshotted in
 `test/__snapshots__/tools-list.json`: any schema or description change shows up in review.
 
 - **Inputs** are flat snake_case Zod schemas (`src/schemas.ts`) advertised as JSON Schema. The SDK's own argument

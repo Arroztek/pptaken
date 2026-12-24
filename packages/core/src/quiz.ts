@@ -2,6 +2,7 @@
 // Live quiz (ADR-028, docs/spec/quiz.md).
 //
 // - A quiz is a temporary room owned by the instance owner: its questions, players and answers live only there.
+// - An agent with `quiz:draft` may write its title and questions; only the owner runs it.
 // - It moves lobby → question → reveal → scores → … → podium. Only the owner moves it; a question also closes by
 //   itself when its time is up or everybody answered.
 // - The server holds the clock, the score and the correct answer. No view carries the answer while a question is open.
@@ -16,6 +17,7 @@ import {
   DEFAULT_WORKSPACE_ID,
   type Principal,
   requireOwner,
+  requireScope,
 } from "./principal.js";
 import { cleanName, cleanTitle, newCode, QA_CODE_PATTERN } from "./qa.js";
 import { isUlid, type RandomSource } from "./ulid.js";
@@ -422,7 +424,12 @@ export interface QuizData {
 }
 
 export interface Quizzes {
-  create(p: Principal, input: { title?: unknown }, call?: CallContext): Promise<QuizSessionRecord>;
+  /** Owner or an agent with `quiz:draft`, like `list`, `get` and `update`. Everything else is the owner's. */
+  create(
+    p: Principal,
+    input: { title?: unknown; questions?: unknown },
+    call?: CallContext,
+  ): Promise<QuizSessionRecord>;
   list(p: Principal): Promise<QuizSessionRecord[]>;
   get(p: Principal, id: string): Promise<QuizSessionRecord>;
   /** Title any time; questions only in the lobby. */
@@ -430,6 +437,7 @@ export interface Quizzes {
     p: Principal,
     id: string,
     patch: { title?: unknown; questions?: unknown },
+    call?: CallContext,
   ): Promise<QuizSessionRecord>;
   /** Moves to the next phase. `step` is the one the presenter saw: a repeated click changes nothing. */
   next(p: Principal, id: string, step: number): Promise<QuizSessionRecord>;
@@ -474,6 +482,7 @@ export function createQuizzes(deps: QuizDeps): Quizzes {
     action: string,
     call: CallContext | undefined,
     detail: Record<string, unknown> | null,
+    tokenId?: string,
   ): Promise<void> => {
     if (!deps.audit) return;
     try {
@@ -483,7 +492,7 @@ export function createQuizzes(deps: QuizDeps): Quizzes {
         id: ids.ulid(),
         at: clock.now(),
         actor,
-        tokenId: null,
+        tokenId: tokenId ?? null,
         action,
         target: `quiz:${s.id}`,
         ip: actor === "owner" ? (call?.ip ?? null) : null,
@@ -511,7 +520,11 @@ export function createQuizzes(deps: QuizDeps): Quizzes {
   };
 
   const ownerSession = async (p: Principal, id: string): Promise<QuizSessionRecord> => {
-    requireOwner(p, "manage quizzes");
+    requireOwner(p, "run a quiz");
+    return findSession(p, id);
+  };
+
+  const findSession = async (p: Principal, id: string): Promise<QuizSessionRecord> => {
     const s = isUlid(id) ? await store.getSession(p.workspaceId, id) : null;
     if (s === null || isGone(s)) throw notFound();
     return s;
@@ -548,7 +561,9 @@ export function createQuizzes(deps: QuizDeps): Quizzes {
 
   return {
     async create(p, input, call) {
-      requireOwner(p, "create a quiz");
+      requireScope(p, "quiz:draft");
+      // Checked before anything is stored: a bad question must not leave an empty quiz behind.
+      const questions = input.questions === undefined ? [] : cleanQuizQuestions(input.questions);
       if ((await live(p.workspaceId)).length >= QUIZ_MAX_SESSIONS) {
         throw new DomainError("LIMIT_EXCEEDED", `At most ${QUIZ_MAX_SESSIONS} open quizzes`, {
           hint: "End one of the open quizzes first.",
@@ -561,7 +576,7 @@ export function createQuizzes(deps: QuizDeps): Quizzes {
         id: ids.ulid(),
         code: newCode(random),
         title: cleanTitle(input.title),
-        questions: [],
+        questions,
         phase: "lobby",
         index: -1,
         step: 0,
@@ -578,19 +593,23 @@ export function createQuizzes(deps: QuizDeps): Quizzes {
         if (++attempts > 20) throw new DomainError("INTERNAL", "No free code", { hint: "Retry." });
         session.code = newCode(random);
       }
-      await audit(session, "owner", "quiz.create", call, null);
+      await audit(session, p.actor, "quiz.create", call, null, p.tokenId);
       return session;
     },
 
     async list(p) {
-      requireOwner(p, "read quizzes");
+      requireScope(p, "quiz:draft");
       return live(p.workspaceId);
     },
 
-    get: ownerSession,
+    async get(p, id) {
+      requireScope(p, "quiz:draft");
+      return findSession(p, id);
+    },
 
-    async update(p, id, patch) {
-      const s = await ownerSession(p, id);
+    async update(p, id, patch, call) {
+      requireScope(p, "quiz:draft");
+      const s = await findSession(p, id);
       const next: QuizSessionPatch = {};
       if (typeof patch.title === "string") next.title = cleanTitle(patch.title);
       if (patch.questions !== undefined) {
@@ -602,6 +621,10 @@ export function createQuizzes(deps: QuizDeps): Quizzes {
       const updated = await store.patchSession(s.workspaceId, s.id, next, s.step);
       if (updated === null) throw conflict("The quiz moved on", "Reload and try again.");
       await touch(updated);
+      if (p.actor === "agent") {
+        const detail = { questions: updated.questions.length };
+        await audit(updated, p.actor, "quiz.update", call, detail, p.tokenId);
+      }
       return updated;
     },
 

@@ -100,7 +100,9 @@ export function roomState(data: QuizData, role: "host" | "screen", origin: strin
     ...roomView(session, players, answers),
     code: session.code,
     joinUrl: playUrl(origin, session.code),
-    ...(role === "host" ? { roster: players.map((p) => ({ id: p.id, name: p.name })) } : {}),
+    ...(role === "host"
+      ? { version: session.version, roster: players.map((p) => ({ id: p.id, name: p.name })) }
+      : {}),
   };
 }
 

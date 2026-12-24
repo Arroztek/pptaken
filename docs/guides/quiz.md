@@ -9,6 +9,11 @@ screen shows who is ahead and, at the end, the podium. The decisions behind it a
 **Tools › Quiz** in the sidebar, then create a quiz. Add your questions, two to four answers each, mark the right one
 and choose how long people have.
 
+Or ask your agent. With PPTaken connected over MCP (Claude, ChatGPT), say for example "make a 10-question quiz about
+this talk in PPTaken". It creates the quiz and gives you its link; open it, check the answers and start it yourself. An
+agent cannot start or run a quiz. Ask for it when you are about to play: like any quiz, it is deleted after 30 minutes
+without activity.
+
 ## 2. Let people in
 
 Open the room screen and put it on the projector. People scan the QR code or type the short address

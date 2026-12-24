@@ -11,6 +11,7 @@ import {
   type Harness,
   listen,
   makeHarness,
+  mcpClient,
   ORIGIN,
   setupOwner,
 } from "./helpers.js";
@@ -239,5 +240,38 @@ describe("expiry and the switch", () => {
     const cookie = await setupOwner(h);
     expect((await h.api("POST", "/api/v1/quizzes", { cookie, body: {} })).status).toBe(403);
     expect((await h.server.app.request(`${ORIGIN}/play/abcd`)).status).toBe(404);
+  });
+});
+
+describe("agents (MCP)", () => {
+  const agent = async (env: Record<string, string> = {}) => {
+    const hh = await makeHarness(env);
+    h = hh;
+    const cookie = await setupOwner(hh);
+    const { secret } = await createToken(hh, cookie);
+    const server = await listen(hh.server);
+    stop = server.close;
+    return { h: hh, cookie, secret, ...(await mcpClient(server.base, secret)) };
+  };
+
+  it("writes a quiz that the owner finds in the panel, and cannot run it", async () => {
+    const { h, cookie, call, secret } = await agent();
+    const made = await call("save_quiz", { title: "From my agent", questions: QUESTIONS });
+    const quiz = made.body;
+    const path = `/api/v1/quizzes/${quiz.quiz_id}`;
+    const seen = await (await h.api("GET", path, { cookie })).json();
+    expect(seen.quiz.questions).toEqual(QUESTIONS);
+    expect(quiz.url.endsWith(`/quiz/${quiz.quiz_id}`)).toBe(true);
+    const run = await h.api("POST", `${path}/next`, {
+      headers: { Authorization: `Bearer ${secret}` },
+      body: { step: 0 },
+    });
+    expect(run.status).toBe(401);
+  });
+
+  it("offers no quiz tools while quizzes are off", async () => {
+    const { client } = await agent({ PPTAKEN_QUIZ: "off" });
+    const { tools } = await client.listTools();
+    expect(tools.map((t) => t.name).filter((n) => n.includes("quiz"))).toEqual([]);
   });
 });

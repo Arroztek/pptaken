@@ -3,6 +3,14 @@
 // advertised in `tools/list` as JSON Schema and enforced by the tool handlers themselves (so that a failure is a
 // structured VALIDATION_ERROR with `path` and `hint`, not the SDK's plain-text message). The core validates again.
 import {
+  QUIZ_MAX_QUESTIONS,
+  QUIZ_OPTION_MAX,
+  QUIZ_OPTIONS_MAX,
+  QUIZ_OPTIONS_MIN,
+  QUIZ_SECONDS,
+  QUIZ_TEXT_MAX,
+} from "@pptaken/core";
+import {
   FONT_CATALOG,
   fontFaceSchema,
   googleFontSchema,
@@ -325,6 +333,43 @@ export const importHtmlDeckInput = z.strictObject({
 export const presentationLinksInput = z.strictObject({ presentation_id: presentationId });
 
 export const emptyInput = z.strictObject({});
+
+const quizId = z.string().min(1).max(64).describe("Id returned by save_quiz or get_quiz.");
+
+const quizQuestion = z.strictObject({
+  text: z.string().min(1).max(QUIZ_TEXT_MAX).describe("The question, one line of plain text."),
+  options: z
+    .array(z.string().min(1).max(QUIZ_OPTION_MAX))
+    .min(QUIZ_OPTIONS_MIN)
+    .max(QUIZ_OPTIONS_MAX)
+    .describe("2 to 4 answers, plain text. Exactly one is correct."),
+  correct: z
+    .int()
+    .min(0)
+    .max(QUIZ_OPTIONS_MAX - 1)
+    .describe("Position of the correct answer in options, starting at 0."),
+  seconds: z
+    .union(QUIZ_SECONDS.map((n) => z.literal(n)))
+    .default(20)
+    .describe("Time to answer."),
+});
+
+export const saveQuizInput = z.strictObject({
+  quiz_id: quizId.optional().describe("Omit to create a quiz; send it to change that quiz."),
+  title: z.string().max(80).optional(),
+  questions: z
+    .array(quizQuestion)
+    .min(1)
+    .max(QUIZ_MAX_QUESTIONS)
+    .optional()
+    .describe(
+      "The whole list, in order: it replaces the previous one. Required to create. Vary the position of the correct answer.",
+    ),
+});
+
+export const getQuizInput = z.strictObject({
+  quiz_id: quizId.optional().describe("Omit to list the open quizzes."),
+});
 
 export type CreatePresentationArgs = z.infer<typeof createPresentationInput>;
 export type ListPresentationsArgs = z.infer<typeof listPresentationsInput>;

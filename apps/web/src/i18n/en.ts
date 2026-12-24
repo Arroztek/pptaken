@@ -450,7 +450,7 @@ export const webEn = {
     scopesHint: "Untick anything you do not want to allow.",
     scopeRead: "List and read your presentations",
     scopeWrite: "Create, edit and move presentations to the trash",
-    scopeQuiz: "Create and edit quiz drafts",
+    scopeQuiz: "Create and edit quizzes",
     neverTitle: "It will never be able to",
     neverText:
       "Create public links, delete presentations for good, allow interactive parts, create access keys or change your password.",

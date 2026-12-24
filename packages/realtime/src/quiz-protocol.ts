@@ -44,6 +44,8 @@ export interface QuizRoomState extends QuizStateBase {
   standings: QuizStandingView[];
   /** Presenter only: who can be removed. */
   roster?: { id: string; name: string }[];
+  /** Host only: grows whenever the quiz changes, so the page reads its questions again. */
+  version?: number;
 }
 
 /** One player's phone. */

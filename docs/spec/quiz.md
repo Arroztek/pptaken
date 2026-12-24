@@ -32,6 +32,18 @@ Decisions in [ADR-028](../adr/0028-live-quiz.md). `PPTAKEN_QUIZ=off` turns it of
 `quiz` is `{ id, code, joinUrl, title, questions, phase, step, index, playerCount, createdAt, expiresAt }`; a question
 is `{ text, options, correct, seconds }`.
 
+## Agents (MCP, scope `quiz:draft`)
+
+Offered only while quizzes are on. An agent writes the quiz; running it stays with the owner.
+
+| Tool | Input | Result |
+| --- | --- | --- |
+| `save_quiz` | `{ quiz_id?, title?, questions? }` | Without `quiz_id` creates (questions required); with it changes the title and/or replaces every question, only in the lobby. Invalid questions store nothing |
+| `get_quiz` | `{ quiz_id? }` | Without `quiz_id`, `{ quizzes }`; with it, the quiz and its `questions` |
+
+A quiz is `{ quiz_id, title, question_count, phase, expires_at, url }`; `url` is the owner's page `/quiz/<id>`. Players
+and the join code are never returned.
+
 ## Players (no account, no cookies)
 
 `GET /play/:code` is the page. The calls after `join` send `Authorization: Participant <ticket>`.
@@ -50,4 +62,5 @@ Unknown, ended and expired quizzes are all the same `404`. A repeated answer kee
 The first frame is `{ v: 1, type: "auth", role, credential }` (`audience` uses the participant ticket, `host` and
 `screen` an owner ticket); then only `ping`. The server sends `welcome`, `pong`, `room` (presenter and screen),
 `player` (one phone), `removed` and `ended` (close 4004). `room` and `player` carry `now` (server clock) and the whole
-`state`; the shapes are in `packages/realtime/src/quiz-protocol.ts`.
+`state`; the shapes are in `packages/realtime/src/quiz-protocol.ts`. A presenter's `room` carries `version`, which grows
+when the quiz changes, so the page reads the questions again after an agent or another window wrote them.

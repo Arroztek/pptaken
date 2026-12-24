@@ -141,6 +141,7 @@ export function startQuizHost(options: QuizHostOptions): {
   };
   let offset: number | null = null;
   let movedAt = Number.NEGATIVE_INFINITY;
+  let version: number | undefined;
   let socket: SocketClient | null = null;
   let pollTimer: ReturnType<typeof setTimeout> | undefined;
   let tickTimer: ReturnType<typeof setTimeout> | undefined;
@@ -236,6 +237,11 @@ export function startQuizHost(options: QuizHostOptions): {
         if (frame.type !== "room") return;
         offset = clockOffset(offset, frame.now, localNow());
         set({ room: takeRoom(frame.state) });
+        // A frame carries no questions: when the quiz itself changed (another window, an agent), read it again.
+        if (frame.state.version !== undefined && frame.state.version !== version) {
+          version = frame.state.version;
+          void load();
+        }
       },
       terminalCodes: [4004],
       onStatus: (status, reason) => {

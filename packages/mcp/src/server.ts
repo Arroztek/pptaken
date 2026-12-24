@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// The PPTaken MCP server: tools 1-10 of architecture §5.2 on top of @pptaken/core, independent of the transport.
+// The PPTaken MCP server: the tools of architecture §5.2 and the live quiz ones (ADR-028) on top of @pptaken/core, independent of the transport.
 // The HTTP layer builds one server per request (stateless) with the caller's Principal.
 import {
   type CallToolResult,
@@ -17,6 +17,9 @@ import {
   type DomainErrorBody,
   isDomainError,
   type Principal,
+  type QuizSessionRecord,
+  type Quizzes,
+  quizExpiresAt,
   requireScope,
   SCRIPT_ERROR_HINT_TEXT,
   SCRIPT_ERROR_LIMITS,
@@ -43,9 +46,11 @@ import {
   deletePresentationInput,
   emptyInput,
   getPresentationInput,
+  getQuizInput,
   importHtmlDeckInput,
   listPresentationsInput,
   presentationLinksInput,
+  saveQuizInput,
   updatePresentationInput,
   updateSlidesInput,
 } from "./schemas.js";
@@ -100,6 +105,12 @@ export interface CreateMcpServerOptions {
   config: McpServerConfig;
   /** IP and request id, for the audit log and INTERNAL errors. */
   call?: CallContext;
+  /** Live quiz (ADR-028). Absent when the instance turned quizzes off: the quiz tools are not offered. */
+  quizzes?: {
+    core: Quizzes;
+    /** An agent changed this quiz: tell the pages that have it open. */
+    onChange?: (quizId: string) => Promise<void>;
+  };
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -1034,6 +1045,71 @@ export function createMcpServer(options: CreateMcpServerOptions): McpServer {
     },
   });
 
+  const quizzes = options.quizzes;
+  if (quizzes !== undefined) {
+    const quizOf = (quiz: QuizSessionRecord) => ({
+      quiz_id: quiz.id,
+      title: quiz.title,
+      question_count: quiz.questions.length,
+      phase: quiz.phase,
+      expires_at: iso(quizExpiresAt(quiz)),
+      url: `${base}/quiz/${encodeURIComponent(quiz.id)}`,
+    });
+
+    // 12. save_quiz (ADR-028)
+    register({
+      name: "save_quiz",
+      title: "Create or change a live quiz",
+      description:
+        "Writes a live multiple-choice quiz (audience answers from their phones, with a podium) that the user presents from PPTaken. Without quiz_id it creates one; with quiz_id it changes the title and/or replaces all the questions, only while the quiz has not started. You only write it: the user opens `url` to check it and start it, and you cannot. A quiz is temporary: it is deleted 30 minutes after its last activity (`expires_at`), so create it when the user is about to use it, and tell them to open `url` before then.",
+      schema: saveQuizInput,
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: true,
+        idempotentHint: false,
+        openWorldHint: false,
+      },
+      write: true,
+      run: async (a) => {
+        const patch = defined({ title: a.title, questions: a.questions });
+        if (a.quiz_id === undefined && a.questions === undefined) {
+          throw new DomainError("VALIDATION_ERROR", "Send the questions of the new quiz", {
+            path: "questions",
+            hint: "To change an existing quiz, send its quiz_id (get_quiz lists them).",
+          });
+        }
+        const quiz =
+          a.quiz_id === undefined
+            ? await quizzes.core.create(principal, patch, call)
+            : await quizzes.core.update(principal, a.quiz_id, patch, call);
+        try {
+          await quizzes.onChange?.(quiz.id);
+        } catch {
+          // The quiz is saved; open pages catch up on their next read.
+        }
+        return quizOf(quiz);
+      },
+    });
+
+    // 13. get_quiz (ADR-028)
+    register({
+      name: "get_quiz",
+      title: "Get the open live quizzes",
+      description:
+        "Without quiz_id, lists the quizzes open right now (they are temporary, so there may be none). With quiz_id, returns its questions and correct answers: read them before changing a quiz, because save_quiz replaces the whole list. It never returns players or the join code.",
+      schema: getQuizInput,
+      annotations: READ,
+      write: false,
+      run: async (a) => {
+        if (a.quiz_id === undefined) {
+          return { quizzes: (await quizzes.core.list(principal)).map(quizOf) };
+        }
+        const quiz = await quizzes.core.get(principal, a.quiz_id);
+        return { ...quizOf(quiz), questions: quiz.questions };
+      },
+    });
+  }
+
   return server;
 }
 
@@ -1050,6 +1126,8 @@ export const TOOL_NAMES = [
   "add_asset",
   "get_presentation_links",
   "import_html_deck",
+  "save_quiz",
+  "get_quiz",
 ] as const;
 
 /** Tools that write (rate-limited separately). */
@@ -1060,4 +1138,5 @@ export const WRITE_TOOLS: ReadonlySet<string> = new Set([
   "delete_presentation",
   "add_asset",
   "import_html_deck",
+  "save_quiz",
 ]);

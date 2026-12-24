@@ -31,7 +31,7 @@
   import QuizKey from "./QuizKey.svelte";
 
   interface Props {
-    /** The saved questions when the editor opens. */
+    /** The saved questions. They can change under the editor: another window or an agent wrote them. */
     initial: readonly QuizQuestionInput[];
     save: (questions: QuizQuestionInput[]) => Promise<boolean>;
     /** How many questions are complete. */
@@ -64,11 +64,30 @@
   let timer: ReturnType<typeof setTimeout> | undefined;
   let running: Promise<boolean> | null = null;
   let savedAs = JSON.stringify(completeQuestions(first));
+  /** The list being saved right now. */
+  let sending = "";
 
   const complete = $derived(completeQuestions(drafts));
   const unfinished = $derived(drafts.filter((d) => !isBlank(d) && gapOf(d) !== null).length);
   $effect(() => {
     ready = complete.length;
+  });
+
+  /** As the server stores text, so that its tidying of our own save does not look like someone else's edit. */
+  const tidy = (json: string) => json.normalize("NFC").replace(/\s+/g, " ").replace(/ ?" ?/g, '"');
+
+  // Questions saved by someone else replace these; the ones still being written here stay at the end.
+  $effect(() => {
+    const incoming = initial.map(draftOf);
+    const next = JSON.stringify(completeQuestions(incoming));
+    untrack(() => {
+      if (tidy(next) === tidy(savedAs) || tidy(next) === tidy(sending)) return;
+      clearTimeout(timer);
+      savedAs = next;
+      drafts = [...incoming, ...drafts.filter((d) => !isBlank(d) && gapOf(d) !== null)];
+      if (drafts.length === 0) drafts = [newDraft()];
+      open = null;
+    });
   });
 
   // Every edit ends here: the complete questions, saved a moment after the last keystroke.
@@ -87,6 +106,7 @@
     const next = JSON.stringify(list);
     if (next === savedAs) return true;
     status = "saving";
+    sending = next;
     running = save(list);
     const ok = await running;
     running = null;

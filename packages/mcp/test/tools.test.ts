@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Contract tests: the SDK's own client over an in-memory transport, against a core on in-memory ports. Every tool,
 // every error code the tools can produce, the tools/list snapshot and response sizes.
+import { randomBytes } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { Client, InMemoryTransport } from "@modelcontextprotocol/client";
-import type { Principal } from "@pptaken/core";
-import { agentPrincipal, createTestCore, pngBytes } from "@pptaken/testing";
+import { createQuizzes, type Principal } from "@pptaken/core";
+import { agentPrincipal, createTestCore, MemoryQuizStore, pngBytes } from "@pptaken/testing";
 import { describe, expect, it } from "vitest";
 import {
   AUTHORING_GUIDE,
@@ -60,6 +61,14 @@ async function connect(
   const server = createMcpServer({
     core: t.core,
     principal,
+    quizzes: {
+      core: createQuizzes({
+        store: new MemoryQuizStore(),
+        clock: t.clock,
+        ids: t.ids,
+        random: (n) => new Uint8Array(randomBytes(n)),
+      }),
+    },
     config: { version: "0.1.0-test", baseUrl: "https://slides.example.com/", ...extra },
     call: { requestId: "req-1" },
   });
@@ -75,7 +84,7 @@ async function connect(
 }
 
 describe("server metadata", () => {
-  it("has seven lines of instructions and lists the eleven tools in a fixed order", async () => {
+  it("has seven lines of instructions and lists the thirteen tools in a fixed order", async () => {
     const { client } = await connect();
     expect(SERVER_INSTRUCTIONS.split("\n")).toHaveLength(7);
     expect(client.getInstructions()).toBe(SERVER_INSTRUCTIONS);
@@ -448,5 +457,40 @@ describe("errors are actionable", () => {
     });
     expect((await call("whoami")).isError).toBe(false);
     expect(seen).toEqual([{ tool: "whoami", clientName: "test-client 1.0.0" }]);
+  });
+});
+
+describe("live quiz", () => {
+  const question = { text: "2 + 2?", options: ["3", "4"], correct: 1 };
+
+  it("an agent writes a quiz, reads it back and changes it", async () => {
+    const { call } = await connect();
+    const made = await call("save_quiz", { title: "Math", questions: [question] });
+    expect(made.body).toMatchObject({ title: "Math", question_count: 1, phase: "lobby" });
+    expect(made.body.url).toBe(`https://slides.example.com/quiz/${made.body.quiz_id}`);
+    expect(made.text).not.toContain("code");
+    const read = await call("get_quiz", { quiz_id: made.body.quiz_id });
+    expect(read.body.questions).toEqual([{ ...question, seconds: 20 }]);
+    const changed = await call("save_quiz", {
+      quiz_id: made.body.quiz_id,
+      questions: [question, { ...question, seconds: 30 }],
+    });
+    expect(changed.body).toMatchObject({ title: "Math", question_count: 2 });
+    const list = await call("get_quiz");
+    expect(list.body.quizzes).toHaveLength(1);
+  });
+
+  it("leaves nothing behind when a question is wrong or missing", async () => {
+    const { call } = await connect();
+    const bad = await call("save_quiz", { questions: [{ ...question, correct: 3 }] });
+    expect(bad.body).toMatchObject({ code: "VALIDATION_ERROR", path: "questions.0.correct" });
+    expect((await call("save_quiz", { title: "Empty" })).body.path).toBe("questions");
+    expect((await call("get_quiz")).body.quizzes).toEqual([]);
+  });
+
+  it("needs the quiz:draft scope", async () => {
+    const { call } = await connect(agentPrincipal(["decks:read", "decks:write"]));
+    const r = await call("save_quiz", { questions: [question] });
+    expect(r.body.code).toBe("FORBIDDEN_SCOPE");
   });
 });

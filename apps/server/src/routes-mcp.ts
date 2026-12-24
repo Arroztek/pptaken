@@ -31,6 +31,9 @@ export function mcpRoutes(s: Services): Hono<AppEnv> {
         core: s.core,
         principal: extra.principal,
         call: { ip: extra.ip, requestId: extra.requestId },
+        ...(s.config.quiz
+          ? { quizzes: { core: s.quizzes, onChange: (id: string) => s.quizRunner.publish(id) } }
+          : {}),
         config: {
           version: s.config.version,
           baseUrl: extra.baseUrl,

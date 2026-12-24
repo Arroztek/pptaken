@@ -457,7 +457,7 @@ export const webEs: WebDictionary = {
     scopesHint: "Desmarca lo que no quieras permitir.",
     scopeRead: "Ver y leer tus presentaciones",
     scopeWrite: "Crear, editar y mover presentaciones a la papelera",
-    scopeQuiz: "Crear y editar borradores de quiz",
+    scopeQuiz: "Crear y editar quizzes",
     neverTitle: "Nunca podrá",
     neverText:
       "Crear enlaces públicos, eliminar presentaciones para siempre, permitir partes interactivas, crear claves de acceso ni cambiar tu contraseña.",

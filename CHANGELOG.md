@@ -14,6 +14,7 @@ changes; they are always listed under "Changed" or "Removed". See [`docs/releasi
   people scan a QR code or open `/play/<code>`, pick a nickname and answer from their phones. The room screen shows the
   countdown, the answers, the ranking and a podium. Nothing is kept: ending the quiz deletes it, and so do 30 minutes
   without activity.
+- MCP tools `save_quiz` and `get_quiz` (scope `quiz:draft`): an agent can write a live quiz; only the owner runs it.
 - `PPTAKEN_QUIZ=on|off` (default `on`) and migration `0010_quiz`.
 
 ## [0.2.1] - 2026-12-19

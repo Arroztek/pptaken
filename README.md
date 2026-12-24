@@ -19,7 +19,7 @@ PPTaken does not try to be a slide designer. It is the stagehand behind the curt
 - [Image attachments, local Garage, external S3 and migration](docs/guides/images-and-storage.md).
 - Self-hosted with Docker Compose, SQLite and local Garage; works behind Dokploy, Coolify or Traefik.
 - Or on your own computer with one command, no Docker: `npx pptaken`.
-- MCP server so ChatGPT web and Claude (Desktop, web, Code) can create, update and list presentations, and move them to the trash;
+- MCP server so ChatGPT web and Claude (Desktop, web, Code) can create, update and list presentations, move them to the trash, and write live quizzes;
   sign-in with an access key or with OAuth.
 - Sandboxed player with speaker notes, clock, overview, print and offline presenting.
 - Phone remote (QR pairing with approval, laser pointer) that works on a local network.
