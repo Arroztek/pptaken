@@ -22,14 +22,14 @@ Decisions in [ADR-028](../adr/0028-live-quiz.md). `PPTAKEN_QUIZ=off` turns it of
 | `GET /api/v1/quizzes` | | `{ quizzes }` |
 | `POST /api/v1/quizzes` | `{ title? }` | `201 { quiz }` |
 | `GET /api/v1/quizzes/:id` | | `{ quiz }` |
-| `PATCH /api/v1/quizzes/:id` | `{ title?, questions? }` | `{ quiz }`; questions only in the lobby |
+| `PATCH /api/v1/quizzes/:id` | `{ title?, questions?, showOnPhones? }` | `{ quiz }`; questions and `showOnPhones` only in the lobby |
 | `POST /api/v1/quizzes/:id/next` | `{ step }` | `{ quiz }`; a stale `step` changes nothing |
 | `POST /api/v1/quizzes/:id/reset` | | `{ quiz }`; lobby, same players, no points |
 | `DELETE /api/v1/quizzes/:id/players/:playerId` | | `204` |
 | `POST /api/v1/quizzes/:id/ticket` | `{ role: "host" \| "screen" }` | `{ ticket }` for the socket, 60 s |
 | `DELETE /api/v1/quizzes/:id` | | `204`; destroys it |
 
-`quiz` is `{ id, code, joinUrl, title, questions, phase, step, index, playerCount, createdAt, expiresAt }`; a question
+`quiz` is `{ id, code, joinUrl, title, questions, showOnPhones, phase, step, index, playerCount, createdAt, expiresAt }`; a question
 is `{ text, options, correct, seconds }`.
 
 ## Agents (MCP, scope `quiz:draft`)
@@ -38,10 +38,10 @@ Offered only while quizzes are on. An agent writes the quiz; running it stays wi
 
 | Tool | Input | Result |
 | --- | --- | --- |
-| `save_quiz` | `{ quiz_id?, title?, questions? }` | Without `quiz_id` creates (questions required); with it changes the title and/or replaces every question, only in the lobby. Invalid questions store nothing |
+| `save_quiz` | `{ quiz_id?, title?, questions?, show_on_phones? }` | Without `quiz_id` creates (questions required); with it changes the title and/or replaces every question, only in the lobby. Invalid questions store nothing |
 | `get_quiz` | `{ quiz_id? }` | Without `quiz_id`, `{ quizzes }`; with it, the quiz and its `questions` |
 
-A quiz is `{ quiz_id, title, question_count, phase, expires_at, url }`; `url` is the owner's page `/quiz/<id>`. Players
+A quiz is `{ quiz_id, title, question_count, phase, show_on_phones, expires_at, url }`; `url` is the owner's page `/quiz/<id>`. Players
 and the join code are never returned.
 
 ## Players (no account, no cookies)
@@ -54,6 +54,9 @@ and the join code are never returned.
 | `POST /api/v1/play/:quizId/player` | `{ name }` | `{ name }`; `409 NAME_TAKEN`, `409 LIMIT_EXCEEDED` |
 | `GET /api/v1/play/:quizId` | | `{ now, state }`; `state` is `null` without a nickname |
 | `POST /api/v1/play/:quizId/answer` | `{ step, choice }` | `{ ok: true }`; `409 PAUSED` when closed |
+
+A player's `state.question` carries empty strings for `text` and every option (their number stays) unless the quiz has
+`showOnPhones`, which is off by default. The room screen always gets the text.
 
 Unknown, ended and expired quizzes are all the same `404`. A repeated answer keeps the first one.
 

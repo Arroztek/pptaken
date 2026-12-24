@@ -664,6 +664,11 @@ export const webEn = {
     peopleNone: "Names show up here as people join.",
     remove: "Remove {name}",
     removedToast: "{name} was removed.",
+    phonesLabel: "Show the questions on phones",
+    phonesOff:
+      "Off: phones show only the answer buttons. The question and the answers are read on the room screen, so someone who is not there cannot read or copy them.",
+    phonesOn:
+      "On: every phone also shows the question and the answers. Anyone who joins, from anywhere, can read and copy them.",
     // Ending
     end: "End quiz",
     endTitle: "End this quiz?",

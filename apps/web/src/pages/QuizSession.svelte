@@ -114,6 +114,14 @@
             <label class="ppt-field__label" for="quiz-title">{t("quizzes.titleLabel")}</label>
             <input class="ppt-input" id="quiz-title" maxlength="80" autocomplete="off" value={quiz.title} placeholder={t("quizzes.titlePlaceholder")} onchange={rename} />
           </div>
+          <div class="check-field">
+            <label class="check">
+              <input type="checkbox" checked={quiz.showOnPhones} onchange={(e) => act.save({ showOnPhones: e.currentTarget.checked })}
+                aria-describedby="quiz-phones-hint" />
+              <span>{t("quizzes.phonesLabel")}</span>
+            </label>
+            <p class="check-field__hint" id="quiz-phones-hint">{t(quiz.showOnPhones ? "quizzes.phonesOn" : "quizzes.phonesOff")}</p>
+          </div>
           <QuizEditor bind:this={editor} bind:ready initial={quiz.questions} save={(questions) => act.save({ questions })} />
         {/if}
       </div>

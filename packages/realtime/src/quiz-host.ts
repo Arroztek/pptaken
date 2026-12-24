@@ -37,6 +37,8 @@ export interface QuizInfo {
   title: string;
   /** With the right answers: never draw them while a question is open. */
   questions: QuizQuestionInput[];
+  /** Players' phones also get the text, not only the buttons. */
+  showOnPhones: boolean;
   phase: QuizPhaseName;
   step: number;
   index: number;
@@ -66,7 +68,11 @@ export interface QuizHostActions {
   /** Back to the lobby: same people, no points. */
   reset(): Promise<void>;
   /** Replaces the whole list. Resolves `false` when it was not saved. */
-  save(patch: { title?: string; questions?: QuizQuestionInput[] }): Promise<boolean>;
+  save(patch: {
+    title?: string;
+    questions?: QuizQuestionInput[];
+    showOnPhones?: boolean;
+  }): Promise<boolean>;
   remove(playerId: string): Promise<void>;
   end(): Promise<void>;
 }

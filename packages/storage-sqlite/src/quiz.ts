@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// SQLite adapter of the core's `QuizStore` port (ADR-028), on the tables of migration 0010_quiz.
+// SQLite adapter of the core's `QuizStore` port (ADR-028), on the tables of migrations 0010 and 0011.
 import type { QuizPlayerRecord, QuizSessionRecord, QuizStore } from "@pptaken/core";
 import { type Kysely, type Selectable, sql } from "kysely";
 import type { Database, QuizPlayerTable, QuizSessionTable } from "./repositories.js";
@@ -11,6 +11,7 @@ const toSession = (r: Selectable<QuizSessionTable>): QuizSessionRecord => ({
   code: r.code,
   title: r.title,
   questions: JSON.parse(r.questions) as QuizSessionRecord["questions"],
+  showOnPhones: r.show_on_phones === 1,
   phase: r.phase as QuizSessionRecord["phase"],
   index: r.question_index,
   step: r.step,
@@ -61,6 +62,7 @@ export function createSqliteQuizStore(storage: SqliteStorage): QuizStore {
             code: s.code,
             title: s.title,
             questions: JSON.stringify(s.questions),
+            show_on_phones: s.showOnPhones ? 1 : 0,
             phase: s.phase,
             question_index: s.index,
             step: s.step,
@@ -112,6 +114,9 @@ export function createSqliteQuizStore(storage: SqliteStorage): QuizStore {
           version: sql<number>`version + 1`,
           ...(patch.title === undefined ? {} : { title: patch.title }),
           ...(patch.questions === undefined ? {} : { questions: JSON.stringify(patch.questions) }),
+          ...(patch.showOnPhones === undefined
+            ? {}
+            : { show_on_phones: patch.showOnPhones ? 1 : 0 }),
           ...(patch.phase === undefined ? {} : { phase: patch.phase }),
           ...(patch.index === undefined ? {} : { question_index: patch.index }),
           ...(patch.step === undefined ? {} : { step: patch.step }),

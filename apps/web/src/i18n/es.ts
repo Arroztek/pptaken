@@ -606,6 +606,11 @@ export const webEs: WebDictionary = {
     screenHint: "Pon esta ventana en el proyector. Pulsa F11 o usa Pantalla completa.",
   },
   quizzes: {
+    phonesLabel: "Mostrar las preguntas en el celular",
+    phonesOff:
+      "Apagado: el celular solo muestra los botones de respuesta. La pregunta y las respuestas se leen en la pantalla de la sala, así que quien no está ahí no puede leerlas ni copiarlas.",
+    phonesOn:
+      "Encendido: cada celular muestra también la pregunta y las respuestas. Cualquiera que entre, desde donde sea, puede leerlas y copiarlas.",
     pageTitle: "Quiz",
     title: "Quiz",
     subtitle:

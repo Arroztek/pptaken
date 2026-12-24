@@ -14,6 +14,14 @@ this talk in PPTaken". It creates the quiz and gives you its link; open it, chec
 agent cannot start or run a quiz. Ask for it when you are about to play: like any quiz, it is deleted after 30 minutes
 without activity.
 
+### What phones show
+
+By default a phone is only a keypad: one button per answer, with its letter and shape. Everybody reads the question on
+the room screen. The text is not sent to the phones, so someone who is not there cannot read it or ask an assistant.
+
+If people cannot see a screen, turn on **Show the questions on phones** on the quiz page before you start (or ask your
+agent for a quiz with the questions on phones). Then anyone who joins, from anywhere, can read and copy them.
+
 ## 2. Let people in
 
 Open the room screen and put it on the projector. People scan the QR code or type the short address

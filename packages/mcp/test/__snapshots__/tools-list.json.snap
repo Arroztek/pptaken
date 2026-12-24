@@ -1031,7 +1031,7 @@
   {
     "name": "save_quiz",
     "title": "Create or change a live quiz",
-    "description": "Writes a live multiple-choice quiz (audience answers from their phones, with a podium) that the user presents from PPTaken. Without quiz_id it creates one; with quiz_id it changes the title and/or replaces all the questions, only while the quiz has not started. You only write it: the user opens `url` to check it and start it, and you cannot. A quiz is temporary: it is deleted 30 minutes after its last activity (`expires_at`), so create it when the user is about to use it, and tell them to open `url` before then.",
+    "description": "Writes a live multiple-choice quiz (audience answers from their phones, with a podium) that the user presents from PPTaken. The question is read on the big screen; phones show only the answer buttons unless show_on_phones is true. Without quiz_id it creates one; with quiz_id it changes the title and/or replaces all the questions, only while the quiz has not started. You only write it: the user opens `url` to check it and start it, and you cannot. A quiz is temporary: it is deleted 30 minutes after its last activity (`expires_at`), so create it when the user is about to use it, and tell them to open `url` before then.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1044,6 +1044,10 @@
         "title": {
           "type": "string",
           "maxLength": 80
+        },
+        "show_on_phones": {
+          "description": "Leave it out unless the user asks for it. By default (false) phones show only the answer buttons and everyone reads the question on the room screen, so it cannot be copied by someone who is not there. true: phones also show the question and the answers.",
+          "type": "boolean"
         },
         "questions": {
           "description": "The whole list, in order: it replaces the previous one. Required to create. Vary the position of the correct answer.",

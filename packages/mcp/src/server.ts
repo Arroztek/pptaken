@@ -1052,6 +1052,7 @@ export function createMcpServer(options: CreateMcpServerOptions): McpServer {
       title: quiz.title,
       question_count: quiz.questions.length,
       phase: quiz.phase,
+      show_on_phones: quiz.showOnPhones,
       expires_at: iso(quizExpiresAt(quiz)),
       url: `${base}/quiz/${encodeURIComponent(quiz.id)}`,
     });
@@ -1061,7 +1062,7 @@ export function createMcpServer(options: CreateMcpServerOptions): McpServer {
       name: "save_quiz",
       title: "Create or change a live quiz",
       description:
-        "Writes a live multiple-choice quiz (audience answers from their phones, with a podium) that the user presents from PPTaken. Without quiz_id it creates one; with quiz_id it changes the title and/or replaces all the questions, only while the quiz has not started. You only write it: the user opens `url` to check it and start it, and you cannot. A quiz is temporary: it is deleted 30 minutes after its last activity (`expires_at`), so create it when the user is about to use it, and tell them to open `url` before then.",
+        "Writes a live multiple-choice quiz (audience answers from their phones, with a podium) that the user presents from PPTaken. The question is read on the big screen; phones show only the answer buttons unless show_on_phones is true. Without quiz_id it creates one; with quiz_id it changes the title and/or replaces all the questions, only while the quiz has not started. You only write it: the user opens `url` to check it and start it, and you cannot. A quiz is temporary: it is deleted 30 minutes after its last activity (`expires_at`), so create it when the user is about to use it, and tell them to open `url` before then.",
       schema: saveQuizInput,
       annotations: {
         readOnlyHint: false,
@@ -1071,7 +1072,11 @@ export function createMcpServer(options: CreateMcpServerOptions): McpServer {
       },
       write: true,
       run: async (a) => {
-        const patch = defined({ title: a.title, questions: a.questions });
+        const patch = defined({
+          title: a.title,
+          questions: a.questions,
+          showOnPhones: a.show_on_phones,
+        });
         if (a.quiz_id === undefined && a.questions === undefined) {
           throw new DomainError("VALIDATION_ERROR", "Send the questions of the new quiz", {
             path: "questions",

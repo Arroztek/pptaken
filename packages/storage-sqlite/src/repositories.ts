@@ -320,6 +320,7 @@ export interface QuizSessionTable {
   code: string;
   title: string;
   questions: string;
+  show_on_phones: number;
   phase: string;
   question_index: number;
   step: number;

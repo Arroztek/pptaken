@@ -85,6 +85,7 @@ export async function quizView(s: Services, quiz: QuizSessionRecord, origin: str
     joinUrl: playUrl(origin, quiz.code),
     title: quiz.title,
     questions: quiz.questions,
+    showOnPhones: quiz.showOnPhones,
     phase: quiz.phase,
     step: quiz.step,
     index: quiz.index,

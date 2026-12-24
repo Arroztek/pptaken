@@ -14,7 +14,11 @@ import { ownerSession } from "./session.js";
 
 const createBody = z.object({ title: z.string().max(200).optional() }).strict();
 const updateBody = z
-  .object({ title: z.string().max(200).optional(), questions: z.array(z.unknown()).optional() })
+  .object({
+    title: z.string().max(200).optional(),
+    questions: z.array(z.unknown()).optional(),
+    showOnPhones: z.boolean().optional(),
+  })
   .strict();
 const nextBody = z.object({ step: z.number().int().min(0) }).strict();
 const ticketBody = z.object({ role: z.enum(["host", "screen"]) }).strict();

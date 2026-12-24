@@ -102,6 +102,15 @@ button.qz-opt{cursor:pointer;touch-action:manipulation}
 .qz-move{font-weight:700}
 .qz-foot{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-top:12px;border-top:1px solid var(--border);font-size:.9375rem;color:var(--muted)}
 .qz-foot b{color:var(--text);font-variant-numeric:tabular-nums}
+.qz-opts[data-keys="true"]{grid-template-columns:1fr 1fr;grid-auto-rows:minmax(128px,1fr)}
+.qz-opts[data-keys="true"] .qz-opt{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto;justify-items:center;align-items:center;gap:4px;padding:12px 8px;text-align:center}
+.qz-opts[data-keys="true"] .qz-key{width:min(24vw,104px);height:min(24vw,104px)}
+.qz-opts[data-keys="true"] .qz-key b{font-size:1.75rem}
+.qz-opts[data-keys="true"] li:last-child:nth-child(odd){grid-column:1/-1}
+.qz-opts[data-keys="true"][data-closed="true"]{grid-auto-rows:auto}
+.qz-opts[data-keys="true"][data-closed="true"] .qz-opt{grid-template-columns:minmax(0,1fr);min-height:104px}
+.qz-opts[data-keys="true"][data-closed="true"] .qz-key{width:56px;height:56px}
+.qz-opts[data-keys="true"][data-closed="true"] .qz-key b{font-size:1.125rem}
 @media (prefers-reduced-motion:no-preference){
 .qz-stage>*{animation:qz-in .2s cubic-bezier(.2,0,0,1) both}
 .qz-bar i{animation:qz-drain linear both}
@@ -215,9 +224,14 @@ export function createQuizAudienceView(
       softBreaks(text),
     );
 
+  /** The quiz sends no text to phones (ADR-028): they are a keypad for the room screen. */
+  const keysOnly = (p: QuizPlayerState) => p.question?.text === "";
+
   const optionParts = (text: string, i: number): Node[] => {
     const shape = quizShape(i);
     const spoken = fill(t.option, { letter: quizLetter(i), shape: t[shape] });
+    // Without a text after it, the name of the button must not end in the colon that introduces one.
+    const name = text === "" ? spoken.replace(/[:\s]+$/, "") : spoken;
     return [
       h(
         doc,
@@ -230,7 +244,7 @@ export function createQuizAudienceView(
         doc,
         "span",
         { class: "qz-opt__text" },
-        h(doc, "span", { class: "qz-sr" }, spoken),
+        h(doc, "span", { class: "qz-sr" }, name),
         softBreaks(text),
       ),
     ];
@@ -301,10 +315,11 @@ export function createQuizAudienceView(
 
   function readyScreen(p: QuizPlayerState): Screen {
     const count = h(doc, "p", { class: "qz-count", "aria-hidden": "true" });
+    const asked = keysOnly(p) ? t.lookUp : (p.question?.text ?? "");
     return {
       center: true,
-      nodes: [h(doc, "p", { class: "qz-text" }, t.ready), question(p.question?.text ?? ""), count],
-      say: `${t.ready}. ${p.question?.text ?? ""}`,
+      nodes: [h(doc, "p", { class: "qz-text" }, t.ready), question(asked), count],
+      say: `${t.ready}. ${asked}`,
       update(next) {
         const seconds = Math.min(3, next.timing?.seconds ?? 0);
         count.textContent = seconds > 0 ? String(seconds) : "";
@@ -314,7 +329,12 @@ export function createQuizAudienceView(
 
   function answerScreen(p: QuizPlayerState): Screen {
     const q = p.question;
-    const list = h(doc, "ul", { class: "qz-opts", "aria-labelledby": "qz-q" });
+    const keys = keysOnly(p);
+    const list = h(doc, "ul", {
+      class: "qz-opts",
+      "aria-labelledby": "qz-q",
+      "data-keys": keys ? "true" : undefined,
+    });
     const buttons = (q?.options ?? []).map((text, i) => {
       const mark = h(doc, "span", { class: "qz-mark" });
       const button = h(
@@ -333,7 +353,11 @@ export function createQuizAudienceView(
     const status = h(doc, "div", { role: "status" });
     let said = "";
     return {
-      nodes: [question(q?.text ?? ""), list, status],
+      nodes: [
+        keys ? h(doc, "h1", { class: "qz-sr", id: "qz-q" }, t.lookUp) : question(q?.text ?? ""),
+        list,
+        status,
+      ],
       say: "",
       update(next) {
         const choice = next.player?.choice ?? null;
@@ -388,6 +412,7 @@ export function createQuizAudienceView(
       "aria-labelledby": "qz-q",
       "data-locked": "true",
       "data-closed": "true",
+      "data-keys": keysOnly(p) ? "true" : undefined,
     });
     (p.question?.options ?? []).forEach((option, i) => {
       const correct = p.result?.correctChoice === i;
@@ -429,7 +454,9 @@ export function createQuizAudienceView(
           h(doc, "h1", { class: "qz-q" }, text),
           good ? value : null,
         ),
-        h(doc, "p", { class: "qz-text", id: "qz-q" }, softBreaks(p.question?.text ?? "")),
+        keysOnly(p)
+          ? h(doc, "p", { class: "qz-sr", id: "qz-q" }, t.correct)
+          : h(doc, "p", { class: "qz-text", id: "qz-q" }, softBreaks(p.question?.text ?? "")),
         list,
       ],
       say: `${text}${good ? ` ${spoken}.` : ""}`,

@@ -123,16 +123,23 @@ for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
       await api("POST", `${path}/next`, { step: current.step });
     };
     await next();
-    const option = (page, text) => page.getByRole("button", { name: text });
-    await option(phones[0], "Mercury").and(phones[0].locator(":enabled")).waitFor();
+    // By default a phone is a keypad: letters and shapes, never the question or the answers.
+    const option = (page, letter) => page.getByRole("button", { name: new RegExp(`^${letter},`) });
+    const noText = async (page, moment) => {
+      const body = await page.locator("body").innerText();
+      if (/planet|Mercury|Venus/i.test(body)) errors.push(`${moment}: the phone shows the text`);
+    };
+    await option(phones[0], "B").and(phones[0].locator(":enabled")).waitFor();
+    await noText(phones[0], "question");
     await shot(screen, "3-question");
     await shot(phones[0], "4-phone-question");
-    await option(phones[0], "Mercury").click();
-    await option(phones[1], "Mars").click();
+    await option(phones[0], "B").click();
+    await option(phones[1], "C").click();
 
     step = "reveal";
     await screen.waitForTimeout(1500);
     await shot(screen, "5-reveal");
+    await noText(phones[0], "reveal");
     await shot(phones[0], "6-phone-right");
 
     step = "podium";
@@ -140,6 +147,14 @@ for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
     await screen.waitForTimeout(9000);
     await shot(screen, "7-podium");
     await shot(phones[0], "8-phone-final");
+
+    step = "text on phones";
+    await api("POST", `${path}/reset`);
+    await api("PATCH", path, { showOnPhones: true });
+    await next();
+    await option(phones[0], "B").and(phones[0].locator(":enabled")).waitFor();
+    await phones[0].getByText("Mercury").waitFor();
+    await shot(phones[0], "8b-phone-with-text");
 
     step = "end";
     await api("DELETE", path);

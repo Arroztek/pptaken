@@ -357,6 +357,12 @@ const quizQuestion = z.strictObject({
 export const saveQuizInput = z.strictObject({
   quiz_id: quizId.optional().describe("Omit to create a quiz; send it to change that quiz."),
   title: z.string().max(80).optional(),
+  show_on_phones: z
+    .boolean()
+    .optional()
+    .describe(
+      "Leave it out unless the user asks for it. By default (false) phones show only the answer buttons and everyone reads the question on the room screen, so it cannot be copied by someone who is not there. true: phones also show the question and the answers.",
+    ),
   questions: z
     .array(quizQuestion)
     .min(1)

@@ -3,6 +3,7 @@
 //
 // - A quiz is a temporary room owned by the instance owner: its questions, players and answers live only there.
 // - An agent with `quiz:draft` may write its title and questions; only the owner runs it.
+// - Phones show only the answer buttons, and are not sent the text, unless the quiz has `showOnPhones`.
 // - It moves lobby → question → reveal → scores → … → podium. Only the owner moves it; a question also closes by
 //   itself when its time is up or everybody answered.
 // - The server holds the clock, the score and the correct answer. No view carries the answer while a question is open.
@@ -58,6 +59,8 @@ export interface QuizSessionRecord {
   code: string;
   title: string;
   questions: QuizQuestion[];
+  /** Players' phones also get the question and the answers. Off: the buttons only, to read on the room screen. */
+  showOnPhones: boolean;
   phase: QuizPhase;
   /** Current question; -1 in the lobby. */
   index: number;
@@ -99,7 +102,7 @@ export interface QuizAnswerRecord {
 export type QuizSessionPatch = Partial<
   Pick<
     QuizSessionRecord,
-    "title" | "questions" | "phase" | "index" | "step" | "opensAt" | "closesAt"
+    "title" | "questions" | "showOnPhones" | "phase" | "index" | "step" | "opensAt" | "closesAt"
   >
 >;
 
@@ -197,6 +200,7 @@ export interface QuizPlayerView {
   closesAt: number | null;
   playerCount: number;
   name: string;
+  /** Without `showOnPhones`, `text` and every option are empty: their number is all a phone needs. */
   question: { text: string; options: string[]; seconds: number } | null;
   /** The choice already sent for the current question. */
   choice: number | null;
@@ -313,7 +317,13 @@ export function playerViews(
         closesAt: s.closesAt,
         playerCount: players.length,
         name: r.name,
-        question: q ? { text: q.text, options: q.options, seconds: q.seconds } : null,
+        question: q
+          ? {
+              text: s.showOnPhones ? q.text : "",
+              options: s.showOnPhones ? q.options : q.options.map(() => ""),
+              seconds: q.seconds,
+            }
+          : null,
         choice: q ? (answer?.choice ?? null) : null,
         result:
           q && closed
@@ -427,16 +437,16 @@ export interface Quizzes {
   /** Owner or an agent with `quiz:draft`, like `list`, `get` and `update`. Everything else is the owner's. */
   create(
     p: Principal,
-    input: { title?: unknown; questions?: unknown },
+    input: { title?: unknown; questions?: unknown; showOnPhones?: unknown },
     call?: CallContext,
   ): Promise<QuizSessionRecord>;
   list(p: Principal): Promise<QuizSessionRecord[]>;
   get(p: Principal, id: string): Promise<QuizSessionRecord>;
-  /** Title any time; questions only in the lobby. */
+  /** Title any time; questions and `showOnPhones` only in the lobby. */
   update(
     p: Principal,
     id: string,
-    patch: { title?: unknown; questions?: unknown },
+    patch: { title?: unknown; questions?: unknown; showOnPhones?: unknown },
     call?: CallContext,
   ): Promise<QuizSessionRecord>;
   /** Moves to the next phase. `step` is the one the presenter saw: a repeated click changes nothing. */
@@ -577,6 +587,7 @@ export function createQuizzes(deps: QuizDeps): Quizzes {
         code: newCode(random),
         title: cleanTitle(input.title),
         questions,
+        showOnPhones: input.showOnPhones === true,
         phase: "lobby",
         index: -1,
         step: 0,
@@ -617,6 +628,12 @@ export function createQuizzes(deps: QuizDeps): Quizzes {
           throw conflict("The quiz is running", "Go back to the lobby to edit its questions.");
         }
         next.questions = cleanQuizQuestions(patch.questions);
+      }
+      if (typeof patch.showOnPhones === "boolean") {
+        if (s.phase !== "lobby") {
+          throw conflict("The quiz is running", "Go back to the lobby to change what phones show.");
+        }
+        next.showOnPhones = patch.showOnPhones;
       }
       const updated = await store.patchSession(s.workspaceId, s.id, next, s.step);
       if (updated === null) throw conflict("The quiz moved on", "Reload and try again.");

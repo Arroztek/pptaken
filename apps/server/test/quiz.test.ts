@@ -275,3 +275,26 @@ describe("agents (MCP)", () => {
     expect(tools.map((t) => t.name).filter((n) => n.includes("quiz"))).toEqual([]);
   });
 });
+
+describe("what a phone is sent", () => {
+  it("gets no text unless the presenter asks for it, and only in the lobby", async () => {
+    const { h, cookie, quiz, path, next } = await setup();
+    expect(quiz.showOnPhones).toBe(false);
+    const ana = await join(h, quiz.code, "Ana");
+    await next();
+    for (let i = 0; i < 2; i++) {
+      // The open question, then its reveal.
+      const state = await ana.state();
+      expect(state.question).toMatchObject({ text: "", options: ["", ""] });
+      expect(JSON.stringify(state)).not.toContain("2 + 2");
+      const busy = await h.api("PATCH", path, { cookie, body: { showOnPhones: true } });
+      expect(busy.status).toBe(409);
+      await next();
+    }
+    await h.api("POST", `${path}/reset`, { cookie });
+    const on = await h.api("PATCH", path, { cookie, body: { showOnPhones: true } });
+    expect((await on.json()).quiz.showOnPhones).toBe(true);
+    await next();
+    expect((await ana.state()).question).toMatchObject({ text: "2 + 2?", options: ["3", "4"] });
+  });
+});

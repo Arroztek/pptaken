@@ -264,6 +264,7 @@ const info = (patch: Partial<QuizInfo> = {}): QuizInfo => ({
   playerCount: 2,
   createdAt: "2026-01-01T00:00:00.000Z",
   expiresAt: "2026-01-01T00:30:00.000Z",
+  showOnPhones: false,
   ...patch,
 });
 

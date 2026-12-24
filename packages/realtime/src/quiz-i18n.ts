@@ -26,6 +26,7 @@ const en = {
   // Question
   questionOf: "Question {n} of {total}",
   ready: "Get ready",
+  lookUp: "Read the question on the big screen.",
   secondsLeft: "{n} seconds left",
   option: "{letter}, {shape}: ",
   triangle: "triangle",
@@ -96,6 +97,7 @@ const es: QuizLabels = {
   inAlone: "Eres la primera persona en entrar",
   questionOf: "Pregunta {n} de {total}",
   ready: "Prepárate",
+  lookUp: "Lee la pregunta en la pantalla grande.",
   secondsLeft: "Quedan {n} segundos",
   option: "{letter}, {shape}: ",
   triangle: "triángulo",
