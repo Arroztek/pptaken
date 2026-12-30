@@ -8,8 +8,31 @@ changes; they are always listed under "Changed" or "Removed". See [`docs/releasi
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-30
+
+### Changed
+
+- **Docker Compose now stores files in a private local [Garage](https://garagehq.deuxfleurs.fr/) by default** and
+  builds that second service from `docker/garage/`, so deploy from a checkout of the repository (Docker Compose 2.24.4
+  or newer). Before upgrading a Compose instance, run `pptaken backup` and leave room for a second copy of the files:
+  the first start copies and verifies them, and keeps the originals. To stay on local files set
+  `PPTAKEN_STORAGE_DRIVER=filesystem`. `npx pptaken` and the image run on its own still use local files.
+  See [`docs/guides/images-and-storage.md`](docs/guides/images-and-storage.md).
+
+### Fixed
+
+- ChatGPT web can sign in with OAuth, and connection status is shown per agent.
+- The documentation links printed by `npx pptaken` point to `https://docs.pptaken.app`.
+
 ### Added
 
+- Images attached in chat or embedded in a deck (`data:` URIs, including Claude artifacts) are checked, optimized and
+  stored with the presentation.
+- External S3-compatible storage, verified migration between providers (`pptaken migrate-blobs`) and backups that
+  include remote files.
+- Phone remote: one-handed controls for either hand, a two-button clicker mode and a preview of the next slide beside
+  your notes.
+- Guided connection steps for each AI agent.
 - Live quiz (ADR-028, `docs/spec/quiz.md`). The presenter writes multiple-choice questions under **Tools › Quiz**;
   people scan a QR code or open `/play/<code>`, pick a nickname and answer from their phones. The room screen shows the
   countdown, the answers, the ranking and a podium. Nothing is kept: ending the quiz deletes it, and so do 30 minutes
@@ -97,6 +120,7 @@ import (including PowerPoint), interactive decks, the published Docker image and
   of an uncaught exception. Runtime file locations live in one module (`runtime-paths.ts`).
 - `scripts/bump-version.mjs` also sets the version of `packages/pptaken`.
 
-[Unreleased]: https://github.com/Arroztek/pptaken/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/Arroztek/pptaken/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/Arroztek/pptaken/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/Arroztek/pptaken/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/Arroztek/pptaken/compare/v0.1.0...v0.2.0

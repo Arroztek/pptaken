@@ -2,7 +2,7 @@
 # (the platform routes to container port 8080 over the internal Docker network).
 #
 # The image is pulled from the public registry (ghcr.io/arroztek/pptaken); the Garage sidecar is built locally.
-# Pin a release with PPTAKEN_VERSION (use compose.source.yaml until a Garage-aware release is available).
+# Pin a release with PPTAKEN_VERSION (Garage needs 0.3.0 or newer).
 #
 # Standalone, with plain commands (publishes 127.0.0.1:8080 by default):
 #   docker compose -f docker/compose.yaml -f docker/compose.standalone.yaml up -d
@@ -44,6 +44,8 @@ services:
       PPTAKEN_SCRIPTS: ${PPTAKEN_SCRIPTS:-}
       # Public links (ADR-026): "off" turns every shared /s/ link off; default "on".
       PPTAKEN_PUBLIC_LINKS: ${PPTAKEN_PUBLIC_LINKS:-}
+      PPTAKEN_QUESTIONS: ${PPTAKEN_QUESTIONS:-}
+      PPTAKEN_QUIZ: ${PPTAKEN_QUIZ:-}
       PPTAKEN_ALLOWED_HOSTS: ${PPTAKEN_ALLOWED_HOSTS:-}
       PPTAKEN_LANG: ${PPTAKEN_LANG:-}
       PPTAKEN_LOG_LEVEL: ${PPTAKEN_LOG_LEVEL:-}

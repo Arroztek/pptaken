@@ -376,7 +376,7 @@ try {
       server.stdout.includes(`Open          ${base}`),
       code,
       server.stdout.includes(data),
-      server.stdout.includes("https://docs-pkn.arroz.dev/connect/overview/"),
+      server.stdout.includes("https://docs.pptaken.app/connect/overview/"),
       server.stdout.includes("cannot reach"),
     ].every(Boolean),
     server.stdout,

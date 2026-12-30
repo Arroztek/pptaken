@@ -8,11 +8,16 @@ a clicker.
 
 PPTaken does not try to be a slide designer. It is the stagehand behind the curtain.
 
-> **Status: early, usable, pre-1.0.** The player, the MCP server, the owner panel, phone remote, offline
-> presenting, export/import, PowerPoint import, interactive decks and public links (watch or present without an
-> account) work today, with Docker or `npx pptaken`. Audience Q&A, quizzes and the hosted cloud are not built yet. Documentation:
-> https://docs.pptaken.app. Roadmap:
-> [`docs/foundation/07-roadmap-and-backlog.md`](docs/foundation/07-roadmap-and-backlog.md).
+[![npm](https://img.shields.io/npm/v/pptaken?logo=npm)](https://www.npmjs.com/package/pptaken)
+
+```bash
+npx pptaken
+```
+
+Or deploy it with [Docker](#install-with-docker) or [Dokploy](https://docs.pptaken.app/deploy/dokploy/).
+
+> Pre-1.0: minor versions may change things, so read the [changelog](CHANGELOG.md) before upgrading.
+> Website: https://pptaken.app · Documentation: https://docs.pptaken.app
 
 ## What works today
 
@@ -32,13 +37,6 @@ PPTaken does not try to be a slide designer. It is the stagehand behind the curt
   [`docs/guides/audience-questions.md`](docs/guides/audience-questions.md).
 - Live quiz: multiple-choice questions answered from phones, with a ranking and a podium on the big screen; nothing
   is kept. Guide: [`docs/guides/quiz.md`](docs/guides/quiz.md).
-
-## Coming next
-
-- Background service, auto-update and a tunnel helper for the `npx` version.
-
-A hosted cloud service is planned for people who do not want to self-host. The open-source core stays
-open: see [`docs/foundation/06-open-source-guide.md`](docs/foundation/06-open-source-guide.md).
 
 ## Try it on your computer with npx
 
@@ -72,15 +70,17 @@ Apple Silicon). Nothing is built on your machine:
 
 ```bash
 git clone https://github.com/Arroztek/pptaken.git && cd pptaken
-docker compose -f docker/compose.yaml -f docker/compose.standalone.yaml up -d
+docker compose -f docker/compose.yaml -f docker/compose.standalone.yaml up -d --build
 docker compose -f docker/compose.yaml logs pptaken   # prints the install code
 ```
 
-Then open http://localhost:8080. Pin a release with `PPTAKEN_VERSION=0.1.0`. Update with
-`docker compose -f docker/compose.yaml pull && docker compose -f docker/compose.yaml up -d`, and add
-`-f docker/compose.standalone.yaml` to both commands when you started with it. Build from source by adding
-`-f docker/compose.build.yaml` and `--build`. Behind Dokploy or Coolify use `docker/compose.yaml` alone. Details,
-HTTPS and OAuth notes: [`docker/README.md`](docker/README.md). Releases: [`docs/releasing.md`](docs/releasing.md).
+Then open http://localhost:8080. Compose also builds a small private [Garage](docs/guides/images-and-storage.md)
+service for your files, so it needs Docker Compose 2.24.4 or newer. Pin a release with `PPTAKEN_VERSION=0.3.0`.
+Update with `git pull`, then `docker compose -f docker/compose.yaml pull` and
+`docker compose -f docker/compose.yaml up -d --build`; add `-f docker/compose.standalone.yaml` when you started with it.
+Build the app from source by adding `-f docker/compose.build.yaml`. Behind Dokploy or Coolify use
+`docker/compose.yaml` alone. Details, HTTPS and OAuth notes: [`docker/README.md`](docker/README.md). Releases:
+[`docs/releasing.md`](docs/releasing.md).
 
 ## Development
 

@@ -308,12 +308,12 @@ Data folder (default): Windows %LOCALAPPDATA%\\PPTaken, macOS ~/Library/Applicat
 Linux $XDG_DATA_HOME/pptaken or ~/.local/share/pptaken. --data-dir also applies to backup and reset-password.
 
 Environment variables work too (PPTAKEN_PORT, PPTAKEN_HOST, PPTAKEN_DATA_DIR, PPTAKEN_PUBLIC_URL, PPTAKEN_SCRIPTS,
-PPTAKEN_ADMIN_PASSWORD_FILE, PPTAKEN_LOG_LEVEL and the rest of https://docs-pkn.arroz.dev/reference/configuration/);
+PPTAKEN_ADMIN_PASSWORD_FILE, PPTAKEN_LOG_LEVEL and the rest of https://docs.pptaken.app/reference/configuration/);
 an option on the command line wins over the variable.
 
 Exit codes: 0 stopped normally, 1 unexpected error, 2 invalid option or setting, 3 port busy (or PPTaken already
 running with this data folder), 4 data folder not usable, 5 Node.js too old, 6 the SQLite module cannot load on
 this system, 130 stopped at once by a second Ctrl+C.
 
-Docs: https://docs-pkn.arroz.dev   Source: https://github.com/Arroztek/pptaken
+Docs: https://docs.pptaken.app   Source: https://github.com/Arroztek/pptaken
 `;

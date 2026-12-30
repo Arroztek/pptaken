@@ -42,7 +42,7 @@ export const EXIT = {
   sqlite: 6,
 } as const;
 
-const SQLITE_DOCS = "https://docs-pkn.arroz.dev/start/requirements/";
+const SQLITE_DOCS = "https://docs.pptaken.app/start/requirements/";
 
 /** A problem explained to the person: printed without a stack trace. */
 class Friendly extends Error {

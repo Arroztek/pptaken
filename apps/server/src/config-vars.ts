@@ -262,7 +262,7 @@ export const CONFIG_VARS: readonly ConfigVar[] = [
     allowed: ["on", "off"],
     required: false,
     example: "on",
-    since: "0.2.0",
+    since: "0.3.0",
     group: "interactive",
     description:
       "on: the presenter can run a live quiz with the audience. off: no quizzes, and /play/ addresses answer not found.",

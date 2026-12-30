@@ -1,7 +1,7 @@
 # Running PPTaken with Docker
 
 The image is published at `ghcr.io/arroztek/pptaken` (`linux/amd64` and `linux/arm64`, public, no login needed).
-Compose defaults to **Garage local S3**. Use the repository checkout (including `docker/garage/`) and Docker Compose 2.24.4+. Until a Garage-aware image is published, use `compose.source.yaml` with `--build`. Before upgrading an existing filesystem instance, back up and allow space for the automatic verified copy. [Switch storage or migrate to an external S3 bucket](../docs/guides/images-and-storage.md).
+Compose defaults to **Garage local S3**. Use the repository checkout (including `docker/garage/`) and Docker Compose 2.24.4+. Garage support needs PPTaken 0.3.0 or newer. Before upgrading an existing filesystem instance, back up and allow space for the automatic verified copy. [Switch storage or migrate to an external S3 bucket](../docs/guides/images-and-storage.md).
 
 Just trying PPTaken on your own computer, without Docker? `npx pptaken` runs the same server with Node.js 22+; see
 [`docs/guides/npx.md`](../docs/guides/npx.md). Its data folder has the same layout as the `/data` volume, so you can
@@ -16,11 +16,11 @@ move to Docker later by copying it.
 
 ```sh
 # from the repository root, standalone on http://localhost:8080
-docker compose -f docker/compose.yaml -f docker/compose.standalone.yaml up -d
+docker compose -f docker/compose.yaml -f docker/compose.standalone.yaml up -d --build
 docker compose -f docker/compose.yaml logs pptaken   # "PPTaken ready at … · Install code: XXXX-XXXX"
 ```
 
-In Dokploy or Coolify deploy the repository with `docker/compose.source.yaml` and route your domain to port 8080 of `pptaken`.
+In Dokploy or Coolify deploy the repository with `docker/compose.yaml` (the published image; `docker/compose.source.yaml` builds `main` instead) and route your domain to port 8080 of `pptaken`.
 
 **Pin a version.** The default tag is `latest` (the newest stable release). In production pin one: set
 `PPTAKEN_VERSION` to a release supporting your storage driver. Pre-releases (`0.2.0-rc.1`) are never `latest`.

@@ -11,7 +11,7 @@ PPTaken or presenting from their laptop. For a server that other people and Clau
   (inside the `better-sqlite3` package), so nothing is compiled. On other systems (32-bit ARM, FreeBSD, ...) PPTaken
   stops with exit code 6 and a message; use Docker there, or build better-sqlite3 from source yourself
   (`npx node-gyp rebuild` inside its folder, with Python and a C++ compiler).
-- About 35 MB of disk for the installed packages, plus your data.
+- Disk space for the installed packages, plus your data.
 
 ## Quick start
 
@@ -22,7 +22,7 @@ npx pptaken
 It prints a block like this:
 
 ```text
-  PPTaken 0.1.0 is running.
+  PPTaken 0.3.0 is running.
   ----------------------------------------------------------------
   Open          http://localhost:8080
   Install code  CE7B-D8T4
@@ -30,7 +30,7 @@ It prints a block like this:
   Data          C:\Users\ana\AppData\Local\PPTaken
   Stop          press Ctrl+C
   ----------------------------------------------------------------
-  Next step: connect Claude -> https://docs-pkn.arroz.dev/connect/overview/
+  Next step: connect Claude -> https://docs.pptaken.app/connect/overview/
   ...
 ```
 
@@ -59,7 +59,7 @@ shown only until the owner account exists; later starts say "Sign in" instead.
 | `--json-logs`                  |                               | human lines on stderr                    |
 | `--open`                       |                               | do not open a browser                    |
 
-An option wins over its variable. Every other [configuration variable](https://docs-pkn.arroz.dev/reference/configuration/)
+An option wins over its variable. Every other [configuration variable](https://docs.pptaken.app/reference/configuration/)
 works as with Docker. A port you chose (option or variable) is never changed: if it is busy, PPTaken stops with exit
 code 3. `--host 0.0.0.0` makes PPTaken reachable from your network over plain HTTP and prints a warning; without
 `--public-url` the address is then taken from each request, so links work from other devices.
@@ -104,21 +104,20 @@ starts PPTaken with an IPC channel can send the message `pptaken:shutdown`.
 ## Updating
 
 `npx pptaken@latest` (a bare `npx pptaken` may reuse a copy npx cached earlier). Pin a version with
-`npx pptaken@0.2.0`. Database migrations run at start after a backup copy, as with Docker; read the
+`npx pptaken@0.3.0`. Database migrations run at start after a backup copy, as with Docker; read the
 [changelog](../../CHANGELOG.md) before a minor update while PPTaken is below 1.0. Going back to an older version needs a
 backup made by that version.
 
 ## Checking what you install
 
-Version 0.1.0 was published by hand by the maintainer, so it carries **no** npm provenance statement. The release
-workflow is set up to publish later versions from GitHub Actions with npm provenance (the npm page then links the
-commit and the workflow run, and `npm audit signatures` verifies it); this guide will say so once that has happened.
+Versions from 0.2.0 on are published from GitHub Actions with npm provenance: the npm page links the commit and the
+workflow run, and `npm audit signatures` verifies it. 0.1.0 was published by hand and has none.
 The package has two direct dependencies (`better-sqlite3` and `sharp`), no install scripts, and its
 `THIRD-PARTY-NOTICES.md` lists every bundled component.
 
 ## Limits
 
-- Runs while the terminal is open: no service, auto-start or auto-update yet.
+- Runs while the terminal is open: no service, auto-start or auto-update.
 - HTTP only; HTTPS needs a reverse proxy or a tunnel in front.
 - Interactive decks run by default, in your own session, after you approve them. Use `--scripts off` to never run them.
 

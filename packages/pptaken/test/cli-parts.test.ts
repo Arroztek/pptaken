@@ -48,7 +48,7 @@ describe("banner", () => {
     expect(text).toContain("Install code  ABCD-EFGH");
     expect(text).toContain("Data          /home/ana/.local/share/pptaken");
     expect(text).toContain("press Ctrl+C");
-    expect(text).toContain("https://docs-pkn.arroz.dev/connect/overview/");
+    expect(text).toContain("https://docs.pptaken.app/connect/overview/");
     expect(text).toContain("http://localhost:8080/mcp");
     expect(text).toMatch(/Claude Desktop and claude\.ai .* cannot reach/s);
     expect(text).not.toContain("WARNING");

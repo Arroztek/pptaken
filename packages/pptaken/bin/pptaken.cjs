@@ -21,7 +21,7 @@ function checkNodeVersion(version) {
     "Install the current LTS version from https://nodejs.org/ and run the command again\n" +
     "(with nvm: nvm install " +
     MIN_NODE_MAJOR +
-    "). Or run PPTaken with Docker: https://docs-pkn.arroz.dev/deploy/standalone/\n"
+    "). Or run PPTaken with Docker: https://docs.pptaken.app/deploy/standalone/\n"
   );
 }
 
