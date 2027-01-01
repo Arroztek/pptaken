@@ -19,20 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-Scope of this licence
-
-The MIT licence above covers the source code of this website only. It does NOT
-grant any right to use the PPTaken name, the PPTaken logo, or the other PPTaken
-brand assets in this repository (logo and isotype SVGs, illustrations, Open Graph
-images, app icons and favicons). Those are not licensed for reuse; see the trademark
-policy of the product repository:
-https://github.com/Arroztek/pptaken/blob/main/TRADEMARKS.md
-
-Third-party material keeps its own licence:
-- Fonts in public/fonts (Bricolage Grotesque, Inter, JetBrains Mono): SIL Open Font
-  License 1.1, see the OFL.txt file next to each family.
-- Icons in src/components/icons.ts (Phosphor Icons): MIT, see
-  src/components/LICENSE-phosphor.txt.

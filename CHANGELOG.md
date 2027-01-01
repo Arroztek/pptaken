@@ -8,6 +8,11 @@ changes; they are always listed under "Changed" or "Removed". See [`docs/releasi
 
 ## [Unreleased]
 
+### Fixed
+
+- The `LICENSE` files carried a paragraph that belongs to the website ("covers the source code of this website only").
+  They now hold the plain MIT text. The `0.3.1` npm package still contains that paragraph.
+
 ## [0.3.1] - 2027-01-01
 
 ### Changed
