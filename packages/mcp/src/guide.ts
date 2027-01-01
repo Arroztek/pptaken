@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // The authoring guide returned by `get_authoring_guide`: everything an agent needs to write a deck that renders
 // well on the first try. Kept under 2,500 tokens (checked by a test). Facts come from @pptaken/schema (limits,
 // font catalog) and the sanitizer policy (packages/sanitizer/README.md); keep them in sync when either changes.

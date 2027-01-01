@@ -2,7 +2,7 @@
   "name": "@pptaken/import-pptx",
   "version": "0.0.0",
   "description": "PPTaken PowerPoint importer: converts a .pptx file into a pptaken.deck and its images (pure, no I/O), plus an isolated worker runner.",
-  "license": "AGPL-3.0-or-later",
+  "license": "MIT",
   "type": "module",
   "exports": {
     ".": {

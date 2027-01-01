@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // HTML/SVG sanitizing: the input is parsed with parse5 (the WHATWG parsing algorithm, the same one browsers use)
 // as the children of a <section>, a brand-new tree is built from allowlisted nodes only, and it is serialized
 // with parse5. The output is then re-parsed and re-sanitized until it is a fixed point (mutation-XSS defense).

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Remote control (F4) against a real listening server and a real WebSocket client: the upgrade controls (Host,
 // Origin, connection cap), first-frame auth and its timeout, oversize frames, pairing (one-time, rate limited,
 // pending devices inert until approved), relaying, kick and revocation, newest-screen-wins, shutdown, persistence of

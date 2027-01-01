@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 # Run from the repository root with a local Docker engine. Only disposable test volumes are removed.
 set -eu
 project="pptaken-garage-test-$$"

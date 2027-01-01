@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // Interactive mode (ADR-020): adversarial corpus of author scripts against the REAL builder, runtime (with the
 // lockdown), CSP and shell, in Chromium, Firefox and WebKit (plus Chromium with site isolation and Firefox with
 // Fission). Like the S5 harness, "reached" always means an attacker server logged the request.

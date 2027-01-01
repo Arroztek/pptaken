@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Client-side checks before uploading an import, and the grouping of import warnings for the results summary.
 // The server checks everything again; the checks only save a pointless upload and give a clearer message.
 import { type ImportKind, type ImportWarning, MAX_IMPORT_MB } from "./api";

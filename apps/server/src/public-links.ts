@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Public links (ADR-026), the credentials a guest page carries after `/s/<secret>` resolved:
 //
 // - the LINK GRANT (`X-PPTaken-View`, purpose `link`, subject `<deck>:<link id>:<kind>`, 8 h, content subkey): what a

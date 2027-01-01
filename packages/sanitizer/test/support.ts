@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Shared test support: corpus loading and output invariants. The invariants re-parse the sanitized output with
 // the same parsers (parse5 for HTML, css-tree for CSS) and walk the trees; they never grep the output text.
 

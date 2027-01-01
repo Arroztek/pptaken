@@ -1,4 +1,4 @@
--- SPDX-License-Identifier: AGPL-3.0-or-later
+-- SPDX-License-Identifier: MIT
 -- 0010_quiz: live quiz (ADR-028). Rows are deleted when a quiz ends or expires; `id` of a player is a random
 -- per-quiz id, not personal data. No IP address is stored.
 

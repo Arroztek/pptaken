@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // The in-memory RealtimeHub (architecture §9 port "RealtimeHub"): publish/subscribe per live session ("room"). It
 // keeps one `RoomState` per room, runs the pure reducer and executes its effects on the connections' sinks. It
 // knows nothing about WebSocket: the server wraps each socket in a `Sink`. State lives in memory only; after a

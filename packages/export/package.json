@@ -2,7 +2,7 @@
   "name": "@pptaken/export",
   "version": "0.0.0",
   "description": "PPTaken portability: single-file HTML export and the .pkn archive (hardened ZIP reader and writer).",
-  "license": "AGPL-3.0-or-later",
+  "license": "MIT",
   "type": "module",
   "exports": {
     ".": {

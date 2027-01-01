@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Basic performance sanity with in-memory ports (the SQLite adapter has its own). Bounds are generous: they catch
 // accidental quadratic behaviour, not small regressions. Numbers are printed for the record.
 import { agentPrincipal, createTestCore } from "@pptaken/testing";

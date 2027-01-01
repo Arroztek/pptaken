@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // The converter: a .pptx package in, a pptaken.deck envelope plus images and warnings out. Pure (no I/O besides
 // reading the bytes it is given), deterministic, and bounded by the limits in `types.ts`.
 //

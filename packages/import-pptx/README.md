@@ -2,7 +2,7 @@
 
 Converts a PowerPoint `.pptx` (also `.pptm`, `.potx`, `.ppsx`) into a `pptaken.deck` envelope, its images and a
 list of warnings. Phase 1 of the PowerPoint import: [docs/spec/pptx-import.md](../../docs/spec/pptx-import.md),
-[ADR-0019](../../docs/adr/0019-powerpoint-import.md). License: AGPL-3.0-or-later (open core).
+[ADR-0019](../../docs/adr/0019-powerpoint-import.md). License: MIT.
 
 ```sh
 pnpm --filter @pptaken/import-pptx build

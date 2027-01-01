@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // The composition-friendly facade: `createCore(deps)` binds every use case to its ports.
 import { type CoreConfig, type CoreConfigInput, resolveConfig } from "./config.js";
 import { validationError } from "./errors.js";

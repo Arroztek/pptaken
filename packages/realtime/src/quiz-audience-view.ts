@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // What a player's phone shows at `/play/<code>` (ADR-028, docs/brand/preview/quiz.html). quiz-audience.ts owns the
 // state and calls the function returned by `createQuizAudienceView` on every change; this file only draws.
 //

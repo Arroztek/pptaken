@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Data factories for tests. Every factory returns a fresh object; pass overrides for the fields that matter.
 import {
   type AssetRecord,

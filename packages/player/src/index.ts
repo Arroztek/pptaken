@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // @pptaken/player: the presentation player engine (phase F1, minimal player).
 //
 // - builder (server): `buildDeckDocument` turns a sanitized deck into the content document; `contentHeaders`,

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Migration runner: from an empty database, from a database created by 0001 holding data (the pattern every later
 // migration follows), refusal on a newer schema, atomic failure and the pre-migration backup.
 import { existsSync, readdirSync } from "node:fs";

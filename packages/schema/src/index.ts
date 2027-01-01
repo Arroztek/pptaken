@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 import { z } from "zod";
 import { FONT_CATALOG, LIB_CATALOG, LIB_IDS, LIMITS, type LibId } from "./limits.js";
 

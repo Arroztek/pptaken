@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // The postMessage protocol between the shell (trusted page) and the runtime (sandboxed content iframe), version 1.
 // Hand-written strict validators, no dependencies. Message types and the shell -> iframe validator live in
 // `messages.ts` (compiled into the runtime); this module adds the iframe -> shell validator used by the shell.

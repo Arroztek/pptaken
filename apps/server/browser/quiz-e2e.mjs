@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Live quiz end to end (ADR-028) against the REAL server (built dist and built panel), a temp data dir and a random
 // port: the owner's room screen runs the game, two fresh phone contexts with no cookies join and answer, up to the
 // podium, and ending the quiz closes the phones. With SHOTS=<dir> it saves a picture of each step.

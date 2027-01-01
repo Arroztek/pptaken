@@ -2,7 +2,7 @@
   "name": "@pptaken/blob-s3",
   "version": "0.0.0",
   "description": "Private content-addressed S3-compatible object storage for PPTaken.",
-  "license": "AGPL-3.0-or-later",
+  "license": "MIT",
   "type": "module",
   "exports": {
     ".": {

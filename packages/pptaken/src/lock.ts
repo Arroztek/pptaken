@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // One running PPTaken per data folder: a second `npx pptaken` in another terminal would otherwise start on the next
 // free port against the same database. The lock file holds the process id and the address; a lock whose process
 // is gone is stale and replaced.

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // Test server for the player browser test, adapted from the S1 spike and sanitizer harnesses. It reproduces the
 // recommended production layout with two origins:
 //   - app origin     http://localhost:<A>   the trusted shell page (with a session cookie and a fake API) and

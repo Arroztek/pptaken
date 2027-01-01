@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Full-stack first-run test: the REAL server serving the REAL built web app, driven by Chromium like a person.
 // Setup wizard -> "Copy setup prompt" -> extract the token from the copied prompt -> an MCP client uses it
 // -> the page flips to "connected" -> the deck created through MCP shows up in the list -> Present opens the player.

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // A tiny structured JSON logger (one line per record) with redaction of secrets (security §8). Chosen over pino to
 // avoid a dependency for ~40 lines: we need levels, JSON lines and redaction, nothing else.
 import { redact } from "@pptaken/auth-local";

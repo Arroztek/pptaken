@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // Speaker notes renderer: features, a hostile vector corpus, output invariants checked by parsing the output
 // (a strict tokenizer here, plus the content sanitizer's HTML parser), and time on adversarial input.
 

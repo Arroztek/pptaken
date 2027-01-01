@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // The storage port of @pptaken/auth-local. Implemented by `createSqliteAuthStore` in @pptaken/storage-sqlite (the
 // production adapter) and by `MemoryAuthStore` below (tests). Conventions follow the core's ports: async methods,
 // explicit `workspaceId`, epoch-millisecond timestamps, plain records returned as copies. No secret is ever stored

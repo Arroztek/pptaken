@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // Interactive mode (ADR-020), the parts testable without a browser: the scripted document and its hash-only CSP,
 // the author-script wrapper, the vendored libraries, the protocol additions and the shell's key policy. The
 // browser behaviour (lockdown, port, watchdog, forgery) is covered by browser/scripts.mjs in three engines.

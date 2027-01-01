@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Interactive mode (ADR-020): status, approval and revocation of a deck's author scripts. Approval is a human-only
 // action (the owner's panel session); agents can write scripts but never approve them. Every approve and revoke
 // is audited with the digest, and so is every refused attempt.

@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: MIT -->
 <!-- The slim bar of the focused pages (setup, sign-in, OAuth consent, signed-out screens): logo and preferences
      only. Signed-in pages use AppShell's sidebar instead. -->
 <script lang="ts">

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Contract suite of the `QaStore` port, run through the core's audience-questions use cases (ADR-027). Every adapter
 // (in memory, SQLite, a future Postgres) must pass it.
 import {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // The `.pkn` archive: a ZIP with `manifest.json`, `deck.json` (the stored, sanitized `pptaken.deck`
 // envelope) and `assets/<sha256>` (raw asset bytes, named by their SHA-256). Used to back up a presentation or to
 // move it between instances. The reader only checks the container (structure, sizes, hashes); the deck and the

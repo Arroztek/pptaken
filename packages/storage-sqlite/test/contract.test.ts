@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // The SQLite adapter must pass the same storage contract as the in-memory reference implementation, both with an
 // in-memory database and with a real file in WAL mode. The core's use cases also run end to end on it.
 import { join } from "node:path";

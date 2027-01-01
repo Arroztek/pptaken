@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // Presenter-password unlock (ADR-021), pure parts: the key that opens the dialog, the unlock request and its
 // answers, the token store (sessionStorage only), the guest content-url options and the presenter data flag. The
 // dialog itself is covered in real browsers (apps/server/browser/unlock-e2e.mjs). Tests run against the build.

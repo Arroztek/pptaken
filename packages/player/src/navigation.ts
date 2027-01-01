@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // Pure navigation over a deck shape: which position comes next. No DOM, no state.
 //
 // A position is `{ slide, step }`: `slide` is a 0-based index and `step` is the number of revealed steps of that

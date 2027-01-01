@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Export menu and import button of the presentation list, against the mock server.
 import type { Page } from "@playwright/test";
 import { expect, signIn, test } from "./fixtures";

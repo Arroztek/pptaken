@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: MIT -->
 <!-- Sets @pptaken/ui's translator for everything below. The parent re-creates this scope
      (with {#key}) when the language changes, because the ui translator is read once per component. -->
 <script lang="ts">

@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: MIT -->
 # @pptaken/web
 
 The owner panel of PPTaken: first-run setup, "Connect your agent", the presentation list, "Access & connections"

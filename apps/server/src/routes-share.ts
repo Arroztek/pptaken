@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Public link pages (ADR-026): `GET /s/<secret>` (the player for a view or presenter link) and
 // `GET /s/<secret>/presenter` (the presenter window of a presenter link). No session, no cookie, no login prompt.
 //

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // The remote-control WebSocket protocol, version 1 (ADR-0017, docs/spec/realtime.md). One socket per client on
 // `/ws`; JSON text frames of at most 1 KB; every frame is a plain object with exactly the listed keys plus `v: 1`
 // and `type`. Validators are hand-written (no zod: these modules also ship in the phone and player page bundles):

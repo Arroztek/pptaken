@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // SSRF-safe outbound fetch (threat T8, security §6): used for OAuth client metadata documents (CIMD) and meant for
 // `add_asset` by URL later. Rules: https only, port 443 only, no credentials in the URL; the host name is resolved
 // here and EVERY resolved address must be public unicast (private, loopback, link-local, CGNAT, metadata,

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 import { forbiddenActor, forbiddenScope } from "./errors.js";
 
 /** Permission scopes of a token (`docs/foundation/04-security-and-auth.md` §3.3). */

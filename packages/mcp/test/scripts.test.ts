@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Interactive mode (ADR-020) through the MCP tools: agents can write `script` and `libs`, never approve them; tool
 // results say what the owner must do; whoami and the guide report the instance status and the library catalog.
 // The guide's allowed/removed lists come from the sanitizer policy and are checked against the sanitizer itself.

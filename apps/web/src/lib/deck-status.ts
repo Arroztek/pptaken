@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // The deck page's single status line (UX pass 2026-11): one plain label and at most one action. Pure, so the
 // rules are unit-tested: ready, ready with interactive parts, needs your OK (and why), had problems, or off.
 import type { ScriptErrors, ScriptsReview } from "./api";

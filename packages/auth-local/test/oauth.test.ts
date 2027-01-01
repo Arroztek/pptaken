@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // OAuth building blocks (token formats, PKCE, redirect URIs, scopes, resources, display names), the OAuthStore
 // contract on the memory store, and the OAuthService/LocalAuth seams (audience restriction, password reset).
 import { describe, expect, it } from "vitest";

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // ADR-027 on the server: the presenter manages pages with session + CSRF only; the audience asks and votes with a
 // signed ticket and no cookie; a whole room behind one IP works; dead pages answer one generic 404; changes reach
 // `/ws/q` with the right view per role; expired pages are destroyed.

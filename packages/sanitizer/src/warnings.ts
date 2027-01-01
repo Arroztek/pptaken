@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 
 /** Stable machine-readable codes of sanitizer warnings. Never rename a code: agents and tests depend on them. */
 export const WARNING_CODES = [

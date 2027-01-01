@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Copy text that may still be on its way (e.g. a token being created when the button is pressed).
 // Safari only allows clipboard writes inside the click, so a pending text goes through
 // ClipboardItem with a promise, which keeps the user activation. Other paths are fallbacks.

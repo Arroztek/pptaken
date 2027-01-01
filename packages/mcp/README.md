@@ -1,7 +1,7 @@
 # @pptaken/mcp
 
 The PPTaken MCP tools ([architecture §5](../../docs/foundation/02-architecture.md)) on top of `@pptaken/core`,
-independent of the transport. License: AGPL-3.0-or-later. SDK: `@modelcontextprotocol/server` 2.4.0 (tests use
+independent of the transport. License: MIT. SDK: `@modelcontextprotocol/server` 2.4.0 (tests use
 `@modelcontextprotocol/client` 2.4.0).
 
 ```ts

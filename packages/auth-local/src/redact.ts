@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Log redaction: secrets never reach the logs (security §8). Applied by the server's logger to every record.
 
 const SENSITIVE_KEY =

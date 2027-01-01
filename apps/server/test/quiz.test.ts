@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // ADR-028 on the server: the presenter runs the quiz with session + CSRF only; players join with a signed ticket and
 // no cookie; the correct answer is not sent while a question is open; the server keeps the clock and the score; an
 // abandoned quiz is destroyed after 30 minutes.

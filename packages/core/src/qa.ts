@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Audience questions (ADR-027, docs/spec/questions.md).
 //
 // - A questions page is its own object with an optional link to a deck. Only the owner creates, moderates and ends it.

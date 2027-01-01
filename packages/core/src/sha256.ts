@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Pure TypeScript SHA-256 (FIPS 180-4) and UTF-8 encoding, so the core needs no platform crypto API. Used to key
 // assets by content and to fingerprint idempotent requests. Tested against node:crypto.
 

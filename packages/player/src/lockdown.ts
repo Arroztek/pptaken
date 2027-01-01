@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // Script-mode lockdown (ADR-020), compiled into the runtime and run from <head> before any author script exists.
 // It removes every channel spike S5 (and the integrity-hash probe of ADR-020) showed an author script could use
 // to send data out or to load code: WebRTC and the other network constructors, beacons, workers, popups, and the

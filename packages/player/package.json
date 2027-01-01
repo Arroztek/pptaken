@@ -2,7 +2,7 @@
   "name": "@pptaken/player",
   "version": "0.0.0",
   "description": "PPTaken presentation player engine: deck document builder, in-iframe runtime, postMessage protocol and shell.",
-  "license": "Apache-2.0",
+  "license": "MIT",
   "type": "module",
   "exports": {
     ".": {

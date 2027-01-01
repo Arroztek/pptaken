@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Presenting: the trusted player page (/p/:deckId, owner session) and the isolated content routes (/c/…):
 // the deck document built from the stored, already sanitized revision, its assets and the bundled fonts.
 import { createHash, randomBytes } from "node:crypto";

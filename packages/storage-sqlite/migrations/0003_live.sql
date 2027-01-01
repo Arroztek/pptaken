@@ -1,4 +1,4 @@
--- SPDX-License-Identifier: AGPL-3.0-or-later
+-- SPDX-License-Identifier: MIT
 -- 0003_live: live sessions and remote pairing (phase F4, ADR-0017). The screen's position {slide, step, black} is
 -- NOT stored: it lives in the in-memory hub and the screen re-announces it after a restart. Secrets are never
 -- stored: only SHA-256 hashes of the one-time pairing secrets (128 bits) and of the device credentials (256 bits).

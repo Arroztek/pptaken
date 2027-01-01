@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Compact common-password data for the password policy. Passwords shorter than 12 characters are already refused
 // by the length rule, so this list targets what people type when forced to reach 12: a common base word or
 // keyboard walk, repeated or followed by a common suffix. `isCommonPassword` expands the bases with the suffixes

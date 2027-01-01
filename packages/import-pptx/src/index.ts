@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // @pptaken/import-pptx: converts a PowerPoint .pptx into a pptaken.deck envelope, its images and warnings.
 //
 // - `convertPptx(bytes, options)`: the pure converter (no I/O, deterministic, bounded by limits).

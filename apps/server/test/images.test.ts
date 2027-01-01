@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 import sharp from "sharp";
 import { describe, expect, it } from "vitest";
 import { optimizeImage } from "../src/images.js";

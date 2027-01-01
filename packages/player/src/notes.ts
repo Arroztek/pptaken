@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // Speaker notes: a small, hand-written Markdown subset to HTML renderer for the trusted interface (presenter
 // view). Pure function, no DOM, no dependencies, linear time.
 //

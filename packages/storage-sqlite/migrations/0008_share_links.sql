@@ -1,4 +1,4 @@
--- SPDX-License-Identifier: AGPL-3.0-or-later
+-- SPDX-License-Identifier: MIT
 -- 0008_share_links: public links of a presentation (ADR-026).
 --
 -- secret_hash:     keyed lookup hash of the link secret (HMAC-SHA256 under an instance subkey), unique.

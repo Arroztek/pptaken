@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // Spike S5: hostile author script inside the sandboxed content frame. Runs Chromium, Firefox and WebKit through
 // Playwright and writes `last-run.json`.
 //

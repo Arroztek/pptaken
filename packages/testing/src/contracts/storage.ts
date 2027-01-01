@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Contract suites of the storage ports. Every adapter (in-memory, storage-sqlite, a future storage-postgres)
 // must pass them unchanged: they are the definition of the ports' behaviour.
 import type { ScriptErrorRecord, ShareLinkRecord, UnitOfWork } from "@pptaken/core";

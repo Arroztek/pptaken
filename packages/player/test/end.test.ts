@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // End of the talk: `isEnd` (where the presenter view shows its cue and Esc finishes), the help rows for the
 // presenter keys, and the end/finish texts in both languages. Tests run against the build (`dist`).
 

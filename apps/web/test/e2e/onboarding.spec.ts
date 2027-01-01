@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // First run (J1): install code → password → Connect Claude (three steps; Claude Code under Developer) → connected.
 import { clipboardText, expect, OWNER_PASSWORD, signIn, test } from "./fixtures";
 

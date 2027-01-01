@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // The owner page's script error reporter (ADR-023): batching, growth-only counts, caps, 429 back-off, keepalive on
 // page hide, and the exact request it sends.
 import { describe, expect, it } from "vitest";

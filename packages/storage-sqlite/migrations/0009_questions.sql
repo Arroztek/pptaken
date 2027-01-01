@@ -1,4 +1,4 @@
--- SPDX-License-Identifier: AGPL-3.0-or-later
+-- SPDX-License-Identifier: MIT
 -- 0009_questions: audience questions (ADR-027). Rows are deleted when a page ends or expires; `author` and
 -- `participant` are random per-page ids, not personal data. No IP address is stored.
 

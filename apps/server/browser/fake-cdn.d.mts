@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Types for fake-cdn.mjs (plain Node, shared by the vitest suite and the browser e2e).
 import type { ResolvedAddress } from "../src/safe-fetch.js";
 import type { VendorTransport } from "../src/vendor-fetch.js";

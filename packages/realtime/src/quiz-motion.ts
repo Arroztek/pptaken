@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // Timing of the quiz's staged moments (ADR-028, docs/brand: "the only celebration in the product"). The room screen
 // and the phones share it, so no phone tells the result before the podium does.
 

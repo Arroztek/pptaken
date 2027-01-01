@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: MIT -->
 <!--
   Every signed-in page: one container, one header, one rhythm (the --ppt-rhythm-* tokens). Pages never set
   their own outer margins; sections inside use PageSection.

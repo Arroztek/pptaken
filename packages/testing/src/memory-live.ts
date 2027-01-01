@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // In-memory reference implementation of the core's `LiveSessionStore` port (live sessions, pairing secrets, device
 // credentials). Returns copies, never live internal state.
 import type {

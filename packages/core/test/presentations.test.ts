@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 import { agentPrincipal, createTestCore, makeSlideInputs, ownerPrincipal } from "@pptaken/testing";
 import { beforeEach, describe, expect, it } from "vitest";
 import { type DomainError, isDomainError } from "../src/errors.js";

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // Tiny DOM and HTTP helpers shared by the browser modules. Text is always set with `textContent`; no innerHTML.
 
 export type Attrs = Record<string, string | boolean | undefined>;

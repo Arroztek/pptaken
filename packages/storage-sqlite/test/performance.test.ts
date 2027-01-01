@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Performance sanity on a real database file. Bounds are generous; numbers are printed for the record.
 import { join } from "node:path";
 import { agentPrincipal, createTestCore } from "@pptaken/testing";

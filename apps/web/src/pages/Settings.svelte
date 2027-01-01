@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: MIT -->
 <!--
   /settings: appearance (language, theme: also in the app bar), interactive presentations (ADR-024: allow
   interactive updates automatically, default on, stored on the server and changeable only from this session),

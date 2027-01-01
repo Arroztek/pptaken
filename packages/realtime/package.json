@@ -2,7 +2,7 @@
   "name": "@pptaken/realtime",
   "version": "0.0.0",
   "description": "PPTaken real-time remote control: the versioned WebSocket protocol (hand-written validators), the pure live-session reducer, the in-memory RealtimeHub, and the browser clients (screen, remote panel, phone).",
-  "license": "Apache-2.0",
+  "license": "MIT",
   "type": "module",
   "exports": {
     ".": {

@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: AGPL-3.0-or-later */
+/* SPDX-License-Identifier: MIT */
 /* The live quiz (ADR-028): the presenter's page (.qz-*, .qc-*, .qe-*) and the room screen (.qs-*). Loaded only by the
    quiz pages. An option is a shape, a colour and a letter everywhere (.qk, components/QuizKey.svelte). */
 

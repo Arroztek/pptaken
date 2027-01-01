@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // The in-memory implementations must pass the same contract suites as the real adapters.
 import { webcrypto } from "node:crypto";
 import { createUlidGenerator, systemClock } from "@pptaken/core";

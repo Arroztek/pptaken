@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Script error visibility in the panel (ADR-023): labels and the plain-text summary the owner copies for an agent.
 // Error text comes from code that ran in the sandboxed frame: it is untrusted. The summary labels it as data, quotes
 // every message as a JSON string (clear boundaries, no raw line breaks or control characters), caps each one and

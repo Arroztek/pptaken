@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Public types and default limits of the PowerPoint importer.
 import type { DeckInput } from "@pptaken/schema";
 import type { PackageLimits } from "./package.js";

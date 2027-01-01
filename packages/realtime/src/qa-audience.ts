@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // The audience page's logic (ADR-027): join with the code, keep the question list live, ask and vote. It draws
 // nothing: every change calls `render` with the whole state (qa-audience-view.ts draws it). No DOM here.
 

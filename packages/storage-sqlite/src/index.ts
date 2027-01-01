@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // @pptaken/storage-sqlite: the core's repository ports on SQLite (better-sqlite3 + Kysely).
 
 export {

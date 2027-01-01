@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Test server for the browser test, adapted from the S1 isolation spike harness (docs/spikes/s1-harness).
 // It serves a parent page (the trusted shell, holding a "session" cookie and a fake API) and one content
 // document per vector, with the production isolation: `Content-Security-Policy: sandbox allow-scripts` plus the

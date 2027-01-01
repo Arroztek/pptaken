@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // The panel's trash routes (owner session + CSRF, audited) and the trust lineage on the server (ADR-024): the
 // owner-only setting, automatic approval of agent edits, the new-library exception, and guest contexts that never
 // run automatically approved code.

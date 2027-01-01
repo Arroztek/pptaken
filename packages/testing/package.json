@@ -2,7 +2,7 @@
   "name": "@pptaken/testing",
   "version": "0.0.0",
   "description": "PPTaken test kit: port contract suites, in-memory implementations of every port and data factories.",
-  "license": "AGPL-3.0-or-later",
+  "license": "MIT",
   "type": "module",
   "exports": {
     ".": {

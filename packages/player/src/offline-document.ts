@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // Server side: the offline deck document, the copy the service worker stores and the shell mounts with `srcdoc`
 // when the content route cannot be reached (offline layer 2). Pure function, no DOM.
 //

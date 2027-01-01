@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // ADR-024 in the panel: the one-click approval screen (the agents' approve_url) and approval automation (first
 // approval, an automatically allowed edit with "Review changes", the new-library exception, the setting off, revoke).
 // The mock mirrors the server's trust-lineage rule (agentEdit); the rule itself is tested in core and server.

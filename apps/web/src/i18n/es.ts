@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Español latinoamericano neutro. Mismo tono que en inglés: segunda persona (tú), frases cortas, verbos primero.
 // Glosario (docs/guides/ux-audit-2026-11.md): partes interactivas, clave de acceso, apps conectadas, archivos
 // guardados de la web, versión simple (sin las partes interactivas). Los términos técnicos solo en `dev`,

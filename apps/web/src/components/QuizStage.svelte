@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: MIT -->
 <!--
   The quiz on the projector (ADR-028), one phase at a time: the lobby, the question (first to read, then to answer),
   what the room answered, the scores and the podium. Everything is sized from the frame, to be read from the back

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Contract suite of the `OAuthStore` port. Every adapter must pass it (import from a Vitest test file):
 //   import { runOAuthStoreContract } from "@pptaken/auth-local/contract";
 //   runOAuthStoreContract("sqlite", async () => ({ store: createSqliteOAuthStore(storage), cleanup }));

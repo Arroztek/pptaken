@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Cover thumbnails of the grid view: a cache of the signed cover URLs (one request per page of decks, URLs reused
 // until shortly before they expire) and a small concurrency limiter so a long list never loads every cover at once.
 // Framework-free; the card component (components/DeckCover.svelte) draws the result.

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Unit tests cover the framework-free logic in src/lib; the UI itself is exercised by Playwright.
 // The Svelte plugin is here only because @pptaken/ui's entry re-exports its components.
 import { svelte } from "@sveltejs/vite-plugin-svelte";

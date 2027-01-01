@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // Display helper for untrusted audience text (ADR-027): a very long word with no spaces would stretch its box and
 // break the layout. `softBreaks` adds invisible soft hyphens (U+00AD) inside such words, so the browser may break
 // them and shows a hyphen at the break. Only for drawing: store, send and copy the original text.

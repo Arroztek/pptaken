@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: MIT -->
 <!--
   /security: your password, and the optional presenter password (ADR-021). Connected apps and access keys live in
   Connected apps (/apps).

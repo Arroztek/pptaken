@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: MIT -->
 <!--
   A titled block of a page: heading, optional description, then the content, always with the same gaps
   (--ppt-rhythm-title-text, --ppt-rhythm-section-head) and the same distance to the next section

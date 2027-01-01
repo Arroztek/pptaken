@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Browser tests run the built app (dist) against test/mock-server.mjs; each test starts its own server.
 import { defineConfig, devices } from "@playwright/test";
 

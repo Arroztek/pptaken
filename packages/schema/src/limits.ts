@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 
 /** Hard limits of the `pptaken.deck` format. String limits count UTF-16 code units, not bytes. */
 export const LIMITS = {

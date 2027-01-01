@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Panel strings that are not in @pptaken/ui's dictionaries. English is the source; es.ts must match
 // (enforced by the WebDictionary type and a unit test). Tone: second person, short, verbs first, calm.
 //

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Ports: the interfaces the core needs from the outside world. Adapters (storage-sqlite, blob-fs, the in-memory
 // implementations in @pptaken/testing, a future storage-postgres or blob-s3) implement them and must pass the
 // contract suites of @pptaken/testing.

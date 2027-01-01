@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: MIT -->
 <!-- A Button that copies text, possibly produced on click (a token created on demand).
      Announces the result through its own polite live region. -->
 <script lang="ts">

@@ -98,8 +98,8 @@ pnpm --filter @pptaken/server dev
 | ------------------ | -------------------------------------------------------------------------- |
 | `apps/server`      | HTTP server composition (Hono)                                             |
 | `apps/web`         | Owner panel (Svelte)                                                       |
-| `packages/schema`  | Deck format (Apache-2.0)                                                   |
-| `packages/player`  | Player engine (Apache-2.0)                                                 |
+| `packages/schema`  | Deck format                                                                |
+| `packages/player`  | Player engine                                                              |
 | `packages/ui`      | Design tokens, fonts and components                                        |
 | `packages/pptaken` | The npm package `pptaken` (`npx pptaken`): one bundle of all of the above  |
 | `docs/foundation`  | Foundational design documents                                              |
@@ -110,5 +110,5 @@ Every package under `packages/` is private and internal except `packages/pptaken
 
 ## License
 
-The application is licensed under **AGPL-3.0-or-later** (see [`LICENSE`](LICENSE)). The deck format and
-player engine packages are **Apache-2.0** (each carries its own `LICENSE`).
+PPTaken is released under the **MIT License** (see [`LICENSE`](LICENSE)). You can use it, change it and
+redistribute it, including in commercial and closed products, as long as you keep the copyright notice.

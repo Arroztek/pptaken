@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Text bodies: paragraphs, runs and bullets with PowerPoint's style inheritance (run -> paragraph -> shape list
 // style -> layout placeholder -> master placeholder -> master text styles -> presentation defaults).
 import type { FontName } from "@pptaken/schema";

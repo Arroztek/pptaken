@@ -4,7 +4,7 @@ The PPTaken presentation player engine: a server-side deck document builder with
 tiny in-iframe runtime (about 10.0 KB, under the 11 KB budget), a validated `postMessage` protocol, the trusted shell
 (`createPlayer`), the presenter view (`createPresenter`), window sync over `BroadcastChannel`, the presenter
 clock/pace logic, the speaker notes renderer, and offline presenting (in-memory preload with an indicator, an
-offline deck document builder and a service worker). Framework-free TypeScript. License: Apache-2.0.
+offline deck document builder and a service worker). Framework-free TypeScript. License: MIT.
 
 Specification, serving requirements, decisions and open questions: [`docs/spec/player.md`](../../docs/spec/player.md).
 

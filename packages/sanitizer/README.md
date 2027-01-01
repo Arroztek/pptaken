@@ -5,7 +5,7 @@ PPTaken content trust model ([ADR-001](../../docs/adr/0001-content-format.md),
 [security §4](../../docs/foundation/04-security-and-auth.md)). Barriers 2 and 3 (the sandboxed iframe with an
 opaque origin and the no-network CSP) must stay in place: a sanitizer is a single barrier and sanitizers fail.
 
-License: AGPL-3.0-or-later.
+License: MIT.
 
 ## Threat model
 

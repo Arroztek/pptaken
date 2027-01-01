@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // Declaration of the generated module `dist/runtime-source.js` (written by `scripts/build-runtime.mjs`).
 
 /** Source of the in-iframe runtime, a classic script for an inline `<script nonce>`. */

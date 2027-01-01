@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Remote control over HTTP (phase F4, ADR-0017). Owner routes (session + CSRF) create the live session of a deck
 // and its short-lived screen ticket, pairing codes, and approve / remove / kick devices; the phone redeems a pairing
 // code for a device credential and, once approved, reads the deck data (notes, titles, plan and a signed content

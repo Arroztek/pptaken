@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Delete and restore (UX pass 2026-11): move to the trash with one short confirmation and an Undo toast, the
 // Trash view with days left, Restore, and Delete forever after a confirmation that names the presentation.
 import { expect, noHorizontalOverflow, signIn, test } from "./fixtures";

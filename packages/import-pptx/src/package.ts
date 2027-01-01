@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // The Open Packaging Conventions layer: which parts of a .pptx are ever read (an allow-list), relationship
 // resolution confined to the package, and a cached part reader with size budgets.
 import { type OpenedZip, openZip, ZipError } from "@pptaken/zip";

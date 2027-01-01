@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Static side of the remote control (phase F4): the phone page `/r` (no session: the pairing secret travels in the
 // URL fragment, which the browser never sends; the page strips it and redeems it over HTTP) and the browser
 // modules under `/_rt/` (the @pptaken/realtime ES modules, the phone stylesheet and the pinned QR encoder).

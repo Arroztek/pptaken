@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // @pptaken/zip: the minimal ZIP writer and the hardened ZIP reader shared by the `.pkn` archive (@pptaken/export)
 // and the PowerPoint importer (@pptaken/import-pptx). Node's zlib only, no other dependency.
 

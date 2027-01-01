@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Prints a machine-readable JSON reference of every environment variable the server reads, taken from the
 // declarative table in src/config-vars.ts (built to dist/). Run with: pnpm -s --filter @pptaken/server docs:config
 // It also records which variables docker/compose.yaml passes through to the container, read from that file.

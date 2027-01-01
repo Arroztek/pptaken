@@ -2,7 +2,7 @@
 
 The WebSocket protocol of the remote control: a phone drives the presentation shown by the player page. Design
 background and decisions: [ADR-017](../adr/0017-remote-control.md). HTTP side (live sessions, pairing, device data):
-[HTTP API](http-api.md#remote-control-f4). License of the package: Apache-2.0.
+[HTTP API](http-api.md#remote-control-f4). License of the package: MIT.
 
 > Audience questions use a separate socket, `/ws/q`, with its own roles (`audience`, `host`, `screen`), frames and
 > connection caps: see [questions.md](questions.md#real-time-wsq) and [ADR-027](../adr/0027-audience-questions.md).

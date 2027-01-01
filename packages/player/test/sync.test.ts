@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // Window sync messages (BroadcastChannel), presenter data validation and overview navigation.
 
 import { afterEach, describe, expect, it } from "vitest";

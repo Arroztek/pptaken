@@ -1,6 +1,6 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // PowerPoint import: an owner-only use case that turns a .pptx file into a NEW presentation. The core knows nothing
-// about the file format: the composition root provides a `PptxConverter` (the AGPL `@pptaken/import-pptx` package,
+// about the file format: the composition root provides a `PptxConverter` (the `@pptaken/import-pptx` package,
 // run in an isolated worker by the server). Its output is treated exactly like an agent's or an archive's: the deck
 // is validated, sanitized and validated again, and every image is checked like `addAsset` (see `storeImported`).
 import { DomainError, validationError } from "../errors.js";

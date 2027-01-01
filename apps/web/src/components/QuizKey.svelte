@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: MIT -->
 <!--
   The badge of an answer option (ADR-028): its shape and colour with its letter inside, the same on the phone, the
   room screen and here. Decorative: the caller says the letter in words where it matters. Sized by --qk-size.

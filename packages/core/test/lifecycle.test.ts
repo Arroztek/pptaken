@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Trash, restore, purge, revisions, retention and assets.
 
 import { createHash } from "node:crypto";

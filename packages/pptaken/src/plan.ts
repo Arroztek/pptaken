@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // How `npx pptaken` turns its options into the server's PPTAKEN_* settings. Pure (environment and platform are
 // injected), unit tested. Precedence: command-line option > environment variable > npx default.
 import { resolve } from "node:path";

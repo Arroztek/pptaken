@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // The Presentations page shows a list or a grid of covers. The owner's choice is remembered in this browser only
 // (localStorage, guarded: it can throw or be empty). Without a stored choice the page is the list.
 import { readStored, writeStored } from "./storage";

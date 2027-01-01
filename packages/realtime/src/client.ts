@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // Browser side of the socket: one reconnecting WebSocket to `/ws` for a screen (player page) or a remote (phone).
 //
 // - The credential is fetched right before every connection attempt (a screen ticket is short-lived), then sent as

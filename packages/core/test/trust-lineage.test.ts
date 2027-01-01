@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // ADR-024: approval bound to a trust lineage. The owner's first click starts it; edits of already-approved code by
 // the owner's agent continue it without a click while the setting is on; a new library, the setting off, a revoke or
 // the instance switch off break it. No agent-callable input can approve anything.

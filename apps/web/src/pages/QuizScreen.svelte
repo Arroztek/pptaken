@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: MIT -->
 <!--
   /quiz/<id>/screen: what the room sees (ADR-028). Put this window on the projector: it follows the quiz by itself.
   It can also run it, for someone with a single screen: space, the right arrow, Page Down or a clicker do what the

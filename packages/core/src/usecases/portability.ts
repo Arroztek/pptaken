@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Portability (phase F3): export a presentation as data (deck + asset bytes) and import one as a NEW presentation.
 // Both are human-only (owner session) actions, never agent tools: an export can carry speaker notes out of the
 // instance, and an import writes a whole deck at once. The core does no I/O and knows nothing about file formats:

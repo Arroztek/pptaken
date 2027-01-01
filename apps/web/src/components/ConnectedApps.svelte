@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: MIT -->
 <!--
   Connected apps: the apps the owner allowed by signing in (OAuth grants, ADR-0018), in plain words. Disconnecting
   revokes the grant and everything under it. Return address and raw permissions only with Developer details.

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // HTTP headers of the content route (barriers 2 and 3 of ADR-001, with the findings of its two verifications).
 //
 // Production must serve deck documents and assets from a separate, cookie-less origin (for example

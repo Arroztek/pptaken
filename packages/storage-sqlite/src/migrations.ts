@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Numbered SQL migrations: `migrations/NNNN_name.sql`, applied in order at startup inside one transaction, with
 // a consistent copy of the database taken first (`VACUUM INTO`) when the database already holds data.
 import { chmodSync, readdirSync, readFileSync } from "node:fs";

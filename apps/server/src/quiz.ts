@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Server side of the live quiz (ADR-028): tickets, the shapes sent to browsers, the question clock and what is
 // pushed to whoever is connected. The rules live in core/quiz.ts; the routes in routes-quiz.ts and routes-play.ts.
 import { signToken, verifyToken } from "@pptaken/auth-local";

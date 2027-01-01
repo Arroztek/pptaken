@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Public-link secrets (ADR-026): 128 random bits written as 22 base64url characters, looked up by a keyed hash and
 // kept in a second, encrypted form so the owner's panel can show the link again.
 //

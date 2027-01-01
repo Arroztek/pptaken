@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Pure deck operations: validation with agent-friendly errors, sanitizing, slide edits, outline.
 import {
   checkDeckScripts,

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Attacks from security §6 that apply in F2: T3 (stolen/revoked token, never in a URL), T4 (takeover of a fresh
 // instance), T12 (body size, rate limits), T13 (CSRF), T14 (DNS rebinding), plus headers, CORS and scopes.
 import { mkdtempSync, readdirSync, rmSync } from "node:fs";

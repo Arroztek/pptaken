@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: MIT -->
 <script lang="ts">
   import { Button, Loader, Notice, ToastRegion } from "@pptaken/ui";
   import type { Component } from "svelte";

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Embedded images, pure part: finds raster `data:image/…;base64,` URIs where content uses an image (`<img src>`,
 // SVG `<image href>`, CSS `url()` in stylesheets and `style` attributes) and, with a resolver, replaces them. HTML
 // artifacts (Claude's included) embed their images this way because their sandbox cannot load other hosts. The core

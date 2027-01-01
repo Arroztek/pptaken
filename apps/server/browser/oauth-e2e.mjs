@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Full-stack OAuth consent test (ADR-0018): the REAL server serving the REAL built web app, driven by Chromium.
 // An MCP client (the official SDK's auth() with an in-memory provider, DCR, loopback redirect like Claude Code)
 // starts the flow; the signed-out owner is sent to sign in, returns to the consent page, checks what it shows,

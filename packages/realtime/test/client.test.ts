@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createSocketClient, type SocketLike } from "../dist/client.js";
 import { CLOSE, parseToRemote, type ToRemote } from "../dist/index.js";

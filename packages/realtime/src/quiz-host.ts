@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // The presenter's side of the live quiz (ADR-028), shared by the quiz page (role `host`) and the room screen (role
 // `screen`): the quiz kept live, its clock, and the owner's actions. It draws nothing. The owner's session cookie
 // authorizes every request.

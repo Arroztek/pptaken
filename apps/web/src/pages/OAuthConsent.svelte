@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: MIT -->
 <!--
   OAuth consent (ADR-0018). Reached from GET /oauth/authorize, which validated the client and the redirect URI and
   stored the request. The owner decides here; nothing is ever approved automatically. The headline is the redirect

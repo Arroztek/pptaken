@@ -1,4 +1,4 @@
--- SPDX-License-Identifier: AGPL-3.0-or-later
+-- SPDX-License-Identifier: MIT
 -- 0004_oauth: the OAuth 2.1 authorization server (ADR-0018). Clients (DCR registrations, and CIMD clients once the
 -- owner approved one), grants (one per approval; the grant id is the Principal's tokenId), one-time authorization
 -- codes and access/refresh tokens. Secrets are never stored: codes and tokens only as SHA-256 hex. Deleting a grant

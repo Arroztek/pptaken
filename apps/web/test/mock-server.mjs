@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // In-memory implementation of docs/spec/http-api.md for exercising the built web app without the real
 // server. Serves apps/web/dist with the SPA fallback and a strict CSP, like apps/server will.
 //

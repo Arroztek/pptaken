@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Shared fixtures: an isolated mock server per test, a stubbed clipboard, and guards that fail the
 // test on requests outside the app origin, console errors and CSP violations.
 import { test as base, expect, type Page } from "@playwright/test";

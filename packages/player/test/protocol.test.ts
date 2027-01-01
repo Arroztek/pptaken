@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // Protocol validators and key mapping. Tests run against the build (`dist`).
 
 import { LIMITS } from "@pptaken/schema";

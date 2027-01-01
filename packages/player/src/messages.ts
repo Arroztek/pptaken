@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // Core of the postMessage protocol between the shell (trusted page) and the runtime (sandboxed content iframe):
 // message types, limits and the validator of shell -> iframe messages. No dependencies besides types: this
 // module is compiled into the runtime bundle. The public module is `protocol.ts`, which re-exports it and adds

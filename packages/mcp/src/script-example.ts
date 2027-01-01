@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // The minimal, complete, WORKING slide script shown in the authoring guide (ADR-023). It is a tested fixture: the
 // MCP tests check it passes the static script check and is stored without warnings, and the browser end-to-end test
 // (apps/server/browser/script-errors-e2e.mjs) runs it in Chromium, Firefox and WebKit and checks that it reports no

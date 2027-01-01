@@ -2,7 +2,7 @@
   "name": "@pptaken/sanitizer",
   "version": "0.0.0",
   "description": "PPTaken content sanitizer: allowlist-based HTML, SVG and CSS sanitizing for untrusted slide content (barrier 1 of ADR-001).",
-  "license": "AGPL-3.0-or-later",
+  "license": "MIT",
   "type": "module",
   "exports": {
     ".": {

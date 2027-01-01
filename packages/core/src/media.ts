@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Image type detection by content signature plus a structural walk of the container, and width/height read from
 // the headers. Nothing is decoded: no image library, no native dependency. The declared media type and the file
 // name are never trusted (architecture §10).

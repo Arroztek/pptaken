@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // The lazy reader (`openZip`). The hostile-archive suite of the reader itself lives in @pptaken/export's tests
 // (`readZip` is built on `openZip`); these cover what `openZip` adds: entries that are skipped are validated but
 // never inflated or size-checked, and included entries are inflated and CRC-checked only when read.

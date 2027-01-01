@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // The presenter's side of the live quiz (ADR-028, docs/spec/quiz.md): owner session + CSRF. No MCP access.
 // Mounted at `/` before the panel API router, whose catch-all would otherwise answer these paths.
 import { checkCsrf } from "@pptaken/auth-local";

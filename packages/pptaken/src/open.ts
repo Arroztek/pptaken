@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // `--open`: opens the default browser on PPTaken's own address. No shell is involved: the program is called with
 // an argument vector, by absolute path where the OS has a fixed one, and the URL is validated first.
 import { spawn } from "node:child_process";

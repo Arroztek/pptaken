@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // The instance secret (`secret.key`, 256 bits): generated at first start in the data directory with mode 0600,
 // or injected through the environment (a hex/base64 value, or a file such as a Docker secret). Subkeys for each
 // purpose are derived with HKDF (see crypto.ts `deriveKey`).

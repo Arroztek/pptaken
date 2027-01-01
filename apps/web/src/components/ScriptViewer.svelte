@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: MIT -->
 <!--
   One piece of interactive code, read-only ("See what will run"): monospace with line numbers, collapsible. Long code
   shows the first lines and a "show all" button, so a 128 KB script does not render thousands of nodes before the

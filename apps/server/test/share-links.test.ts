@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // ADR-026 on the server: public links. Management is owner-session + CSRF only (never an API/OAuth token); every
 // dead link answers one generic page (byte for byte); view links never run scripts, never reveal notes and never
 // offer the unlock; presenter links reveal notes and unlock approved code with the presenter password; turning a

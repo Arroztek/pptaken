@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // Small pure helpers with an injected clock: a single token bucket (per connection and message kind: navigation
 // 10/s, pointer 30/s) and the reconnect backoff (250 ms .. 5 s with jitter).
 

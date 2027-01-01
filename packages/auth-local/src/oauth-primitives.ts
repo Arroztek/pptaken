@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Building blocks of the OAuth 2.1 authorization server (ADR-0018): token formats, PKCE S256, redirect URI rules,
 // scopes, resource indicators and the display of client-supplied names. Pure functions, no I/O.
 import { createHash } from "node:crypto";

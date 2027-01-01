@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // PowerPoint import end to end on real SQLite + blob-fs, with the real converter in its isolated worker: upload ->
 // the deck exists -> converter and sanitizer warnings are surfaced -> the image is served from the content origin.
 import type { PptxConverter } from "@pptaken/core";

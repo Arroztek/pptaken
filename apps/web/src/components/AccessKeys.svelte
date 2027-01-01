@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: MIT -->
 <!--
   Access keys (API tokens, ADR-009) for tools that connect without signing in, like Claude Code. Shown under the
   "Advanced" fold of Connected apps. A new key is shown once (memory only, cleared when the page is left).

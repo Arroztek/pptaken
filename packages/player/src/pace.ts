@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // Presenter clock and pace: pure functions over plain data. Time is passed in (`now` in milliseconds), so the
 // logic is tested with a fake clock and the presenter view only adds a timer that re-renders.
 //

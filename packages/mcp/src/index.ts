@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // @pptaken/mcp: the MCP tools of PPTaken (architecture §5) on top of @pptaken/core, independent of the transport.
 
 export {

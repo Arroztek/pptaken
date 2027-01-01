@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: MIT -->
 <!-- "Waiting for {name}…" → "{name} is connected." One persistent live region, so screen readers hear the change.
      The tool name of the last call only with Developer details. -->
 <script lang="ts">

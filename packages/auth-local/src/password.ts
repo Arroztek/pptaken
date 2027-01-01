@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Owner password: policy and hashing. Hashing uses scrypt from node:crypto (no native dependency). Node 22, the
 // runtime of the container image, has no Argon2id in node:crypto (`crypto.argon2` appeared in Node 24.7), so
 // scrypt with the OWASP-recommended parameters is the choice; the stored string carries its parameters, so a

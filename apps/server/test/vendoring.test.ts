@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Ingest-time vendoring and the HTML importer through the server (ADR-022): MCP tools, content route, asset route,
 // panel API, operator switch. The real fetcher runs over a fake network (browser/fake-cdn.mjs).
 import { afterEach, describe, expect, it } from "vitest";

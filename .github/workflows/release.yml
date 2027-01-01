@@ -120,7 +120,7 @@ jobs:
             type=semver,pattern={{version}}
           labels: |
             org.opencontainers.image.source=https://github.com/Arroztek/pptaken
-            org.opencontainers.image.licenses=AGPL-3.0-or-later
+            org.opencontainers.image.licenses=MIT
             org.opencontainers.image.title=PPTaken
             org.opencontainers.image.description=Self-hosted presentation player driven by AI agents over MCP.
             org.opencontainers.image.version=${{ needs.prepare.outputs.version }}
@@ -230,7 +230,7 @@ jobs:
             type=semver,pattern={{major}}
           labels: |
             org.opencontainers.image.source=https://github.com/Arroztek/pptaken
-            org.opencontainers.image.licenses=AGPL-3.0-or-later
+            org.opencontainers.image.licenses=MIT
             org.opencontainers.image.title=PPTaken
             org.opencontainers.image.description=Self-hosted presentation player driven by AI agents over MCP.
             org.opencontainers.image.version=${{ needs.prepare.outputs.version }}

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // The screen side of the remote control, in the player page (the window the audience sees).
 //
 // The shell stays the single source of truth for {slide, step, black}: remote commands are applied as LOCAL input

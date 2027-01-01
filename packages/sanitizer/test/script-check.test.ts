@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Static check of author scripts (ADR-023): a corpus of real mistakes, legitimate scripts that must stay silent,
 // and the budgets that keep the scan from being a denial-of-service vector.
 import { describe, expect, it } from "vitest";

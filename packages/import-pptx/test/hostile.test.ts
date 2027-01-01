@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Hostile corpus: every file must be refused with a PptxError or converted within limits, quickly, and nothing
 // else may escape (no crash, no hang, no unbounded memory). The isolated runner is checked for its time limit.
 import { sanitizeDeck } from "@pptaken/sanitizer";

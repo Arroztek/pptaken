@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Offline copies of presentations (stored by the player's service worker, see @pptaken/player sw.ts) hold private
 // content and speaker notes on this device. The web app deletes them all when the owner signs out, and offers a
 // control to delete them on demand. Cache Storage exists only in secure contexts (HTTPS or localhost); elsewhere

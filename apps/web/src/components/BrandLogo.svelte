@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: MIT -->
 <!-- Same output as @pptaken/ui's Logo, minus its inline style attribute, which the panel's CSP
      (style-src 'self') blocks. Styling comes from .ppt-logo in app.css. Proposed upstream fix:
      move Logo's inline style into components.css. -->

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // Server-side document builder: turns an already sanitized deck into the HTML document served by the content
 // route and shown in the sandboxed iframe. Pure function, no DOM.
 //

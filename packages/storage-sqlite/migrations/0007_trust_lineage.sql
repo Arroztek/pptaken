@@ -1,4 +1,4 @@
--- SPDX-License-Identifier: AGPL-3.0-or-later
+-- SPDX-License-Identifier: MIT
 -- 0007_trust_lineage: approvals bound to a trust lineage (ADR-024).
 --
 -- mode:              'owner' when the owner approved exactly approved_digest with a click; 'auto' when the server

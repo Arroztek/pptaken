@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 
 /**
  * Why a file cannot be imported at all. Stable codes; messages are English, short and safe to show (hostile names

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // The player's side of the live quiz (ADR-028): `GET /play/:code` (the page) and `/api/v1/play/*`. No account and
 // no cookies: a signed per-quiz participant ticket in `Authorization`. Same rules as the audience questions routes:
 // own limits sized for a room behind one IP, one generic 404 for any failed lookup, no IP stored.

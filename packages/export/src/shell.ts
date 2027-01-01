@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // The inline shell of the exported HTML file: the trusted outer page that owns navigation and drives the
 // sandboxed deck iframe through the player's postMessage protocol (version 1).
 //

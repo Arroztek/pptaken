@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // Frames and view shapes of audience questions on `/ws/q` (ADR-027, docs/spec/questions.md). Shared by the server
 // and the browser modules. Server frames are bounded at 8 KB; client frames keep the 1 KB cap of `/ws`.
 

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // The core's PowerPoint converter port, implemented with @pptaken/import-pptx in an isolated worker thread (heap
 // limit, hard timeout). Converter refusals become DomainErrors with a hint the panel shows as is.
 import { type ConverterLimits, DomainError, type PptxConverter } from "@pptaken/core";

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // End-to-end test of the PUBLISHABLE package, run against an INSTALLED copy, never against the repository:
 //
 //   1. `npm pack` packages/pptaken (or take --tarball <file>), then, in a fresh temp folder OUTSIDE the monorepo:

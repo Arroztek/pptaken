@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // The PPTaken runtime: the only script inside the sandboxed content iframe (authorized by the CSP nonce).
 // It shows one slide at a time, reveals steps, scales the logical canvas to the iframe with a black letterbox,
 // lays out the overview grid, forwards keys to the shell and talks to it only through the validated postMessage

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // Document builder, CSP and headers. Tests run against the build (`dist`). The sanitizer is a dev dependency
 // used only here, to build the example decks the way the server will.
 

@@ -1,4 +1,4 @@
--- SPDX-License-Identifier: AGPL-3.0-or-later
+-- SPDX-License-Identifier: MIT
 -- 0005_scripts: the owner's approval of a deck's author scripts (interactive mode, ADR-020).
 --
 -- One row per deck: the scripts digest the owner approved, when and by which actor. The current state

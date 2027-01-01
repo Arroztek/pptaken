@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // AI apps the Connect screen can guide. One entry per app; the screen renders whatever is listed here. To add an
 // app (Gemini, …): add an entry, its step texts in i18n/en.ts and i18n/es.ts, and, if it signs in from a redirect
 // address of its own, a matching entry in packages/auth-local/src/oauth-providers.ts (consent-screen badge).

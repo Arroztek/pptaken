@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // POST /mcp: Streamable HTTP, stateless (one McpServer per request). Credentials only in `Authorization: Bearer`:
 // API tokens (`ppt_`) or, when the built-in authorization server is on, OAuth access tokens (`ppto_`, ADR-0018)
 // issued for exactly this resource.

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // In-memory implementations of every port. They are the reference behaviour of the contract suites and what the
 // core's own tests run on. Not meant for production (no durability, everything in one process).
 import {

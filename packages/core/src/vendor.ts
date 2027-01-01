@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Ingest-time vendoring (ADR-022), pure helpers: the error type of the fetcher port, the content checks by kind
 // (magic bytes and structure, never the declared type) and library labels derived from CDN URLs.
 import {

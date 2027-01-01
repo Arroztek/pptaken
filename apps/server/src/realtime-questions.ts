@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // One `/ws/q` connection (ADR-027). The upgrade checks (Host, Origin, content host, connection caps) happen in
 // realtime.ts. The first frame authenticates; after that the client only pings. No IP is logged here.
 import { randomUUID } from "node:crypto";

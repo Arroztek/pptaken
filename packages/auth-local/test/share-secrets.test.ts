@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // ADR-026: public-link secrets. 128 CSPRNG bits as 22 base64url characters; a keyed lookup hash; an AES-256-GCM
 // sealed copy bound to the link id; a rotated instance secret opens nothing and matches nothing.
 import { randomBytes } from "node:crypto";

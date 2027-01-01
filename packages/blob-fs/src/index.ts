@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // @pptaken/blob-fs: the core's BlobStore port on the local file system.
 //
 // Layout under `root` (one volume, so renames are atomic):

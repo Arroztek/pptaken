@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // Reorder motion for the question lists (ADR-027). When a question gets votes and overtakes others, it jumps to its
 // new place in the DOM at once (the DOM order is always the true order); this module then plays a FLIP animation so
 // the eye can follow it: the row that rises slides over the ones it passes, lifted for a moment (shadow, a little

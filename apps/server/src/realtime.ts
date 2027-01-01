@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // The `/ws` endpoint (phase F4, ADR-0017): the `ws` package in noServer mode on the Node server's `upgrade` event
 // (@hono/node-server 2.1.8 has no upgrade hook). An upgrade bypasses every Hono middleware, so the controls are
 // re-applied here by hand with the request-agnostic helpers of http.ts: allowed Host (DNS rebinding, T14), content

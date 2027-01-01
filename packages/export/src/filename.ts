@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // File names derived from an untrusted deck title. Two forms: an ASCII slug (safe everywhere, used as the plain
 // `filename` and by `exportHtml`) and a Unicode name for RFC 6266 `filename*`. Neither can contain a path
 // separator, a quote, a control character or a name Windows reserves.

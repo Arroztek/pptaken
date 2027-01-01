@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // In-memory fan-out of audience questions (ADR-027): one room per page, one view per role, vote counts batched so a
 // whole room voting at once costs at most two frames per second per socket. The database is the source of truth; a
 // client that sees a gap in `seq` or a new `boot` fetches a snapshot.

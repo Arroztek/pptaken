@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // ADR-021 on the server: the approval screen API, the presenter password (set/change/remove, separate from the owner
 // password, audited, never logged), the unlock endpoint (generic failures, rate limits, lockouts), and what an
 // unlock token can and cannot do (bound to deck + approved digest + password epoch; no API, no panel; an edit, a

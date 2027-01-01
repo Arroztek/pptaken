@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // The ZIP layer moved to @pptaken/zip (shared with the PowerPoint importer); re-exported here for compatibility.
 export {
   crc32,

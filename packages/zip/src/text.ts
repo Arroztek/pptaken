@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Character classes shared by the ZIP reader, the archive manifest and the filename helpers. Written as code point
 // checks (no regular-expression escapes) so the rules are easy to audit.
 

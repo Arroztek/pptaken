@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Public links end to end (ADR-026), in Chromium, Firefox and WebKit, against the REAL server (built dist) with
 // PPTAKEN_SCRIPTS=owner, the app on localhost and the content on 127.0.0.1 (a separate site), a temp data dir and a
 // random port. No test routes: the links are the production /s/<secret> pages.

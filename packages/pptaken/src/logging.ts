@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Logs of `npx pptaken`: the server's structured logger (with its secret redaction) either as JSON lines on stdout
 // (`--json-logs`, the same format as the Docker image) or as short human lines on stderr, so they never mix with
 // the ready banner on stdout.

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // The panel API, phase F2 (docs/spec/http-api.md). JSON only; every state-changing request passes the CSRF check;
 // every input goes through Zod before it reaches the auth layer or the core.
 import {

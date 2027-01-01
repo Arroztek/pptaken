@@ -2,7 +2,7 @@
 
 Portability of presentations (phase F3): the **single-file HTML export** and the **`.pkn` archive** (export and
 import), on top of a minimal ZIP writer and a hardened ZIP reader. Node only (uses `node:zlib` and `node:crypto`);
-no runtime dependency outside the workspace. License: AGPL-3.0-or-later.
+no runtime dependency outside the workspace. License: MIT.
 
 This package does no storage I/O and does not import `@pptaken/core`: `apps/server` composes it with the core's
 `exportPresentation` / `importPresentation` use cases. HTTP contract: [`docs/spec/http-api.md`](../../docs/spec/http-api.md)

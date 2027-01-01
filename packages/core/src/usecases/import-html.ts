@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // HTML-artifact import (ADR-022): a whole HTML document, as an agent writes it in a Claude artifact, becomes a new
 // presentation. The pure importer (`@pptaken/sanitizer`) splits it into slides, theme CSS, library URLs and a deck
 // script; then it is created exactly like `createPresentation` input: validated, vendored, sanitized, audited.

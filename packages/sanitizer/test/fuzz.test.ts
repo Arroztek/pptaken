@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Seeded, deterministic mutation fuzzing of the corpus. Every mutated input must sanitize without throwing,
 // satisfy the output invariants and be idempotent.
 

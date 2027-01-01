@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Server side of audience questions (ADR-027): tickets, the shapes sent to browsers, and what is published to the
 // hub after each change. The rules live in core/qa.ts; the routes in routes-questions.ts and routes-audience.ts.
 import { randomBytes, randomUUID } from "node:crypto";

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // What `npm publish` would upload: `npm pack --dry-run --json` must list exactly the runtime files (no sources, tests,
 // maps, screenshots or secrets), every file the program needs, and stay within the size budget. Needs the build.
 import { spawnSync } from "node:child_process";
@@ -63,7 +63,6 @@ describe("npm pack (the files allowlist)", () => {
       "package.json",
       "README.md",
       "LICENSE",
-      "LICENSE-APACHE-2.0.txt",
       "THIRD-PARTY-NOTICES.md",
       "npm-shrinkwrap.json",
       "bin/pptaken.cjs",
@@ -102,7 +101,6 @@ describe("npm pack (the files allowlist)", () => {
       "package.json",
       "README.md",
       "LICENSE",
-      "LICENSE-APACHE-2.0.txt",
       "THIRD-PARTY-NOTICES.md",
       "npm-shrinkwrap.json",
       "bin",
@@ -131,7 +129,7 @@ describe("npm pack (the files allowlist)", () => {
     expect(manifest.private).toBeUndefined();
     expect(manifest.engines.node).toBe(">=22");
     expect(manifest.bin).toEqual({ pptaken: "bin/pptaken.cjs" });
-    expect(manifest.license).toBe("AGPL-3.0-or-later");
+    expect(manifest.license).toBe("MIT");
     expect(manifest.publishConfig).toEqual({ access: "public", provenance: true });
     for (const spec of Object.values({ ...manifest.dependencies, ...manifest.devDependencies })) {
       expect(spec, "exact versions only").toMatch(/^\d+\.\d+\.\d+$/);

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Live quiz (ADR-028, docs/spec/quiz.md).
 //
 // - A quiz is a temporary room owned by the instance owner: its questions, players and answers live only there.

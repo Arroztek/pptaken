@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 import { describe, expect, it } from "vitest";
 import { QA_WORD_CHUNK, softBreaks } from "../src/qa-text.js";
 

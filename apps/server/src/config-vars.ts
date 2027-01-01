@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // The environment variables the server reads, as data. config.ts takes the numeric bounds from this table, a test
 // keeps the table and the code in step, and `pnpm -s --filter @pptaken/server docs:config` prints it as JSON for the
 // documentation site (scripts/config-reference.mjs). Behaviour lives in loadConfig(); this file only describes it.

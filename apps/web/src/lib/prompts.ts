@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Text the owner copies into an agent. Pure functions: easy to test, no DOM, no secrets kept.
 
 export const SECRET_PATTERN = /^ppt_[A-Za-z0-9_-]{43}$/;

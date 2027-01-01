@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // SQLite adapter of the core's `QuizStore` port (ADR-028), on the tables of migrations 0010 and 0011.
 import type { QuizPlayerRecord, QuizSessionRecord, QuizStore } from "@pptaken/core";
 import { type Kysely, type Selectable, sql } from "kysely";

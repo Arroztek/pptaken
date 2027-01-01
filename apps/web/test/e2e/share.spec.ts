@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Public links (ADR-026) in the panel: the Share dialog (two plain choices, the notes warning, the presenter
 // password line, expiry, name, freeze), the ready state with Copy and a QR code, the list with Stop sharing (asked
 // inline), Stop all, extending an expired link, the off states, the quiet "Shared" chip, and the trash confirmations

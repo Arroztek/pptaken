@@ -60,7 +60,7 @@ the same rules: a stable `X.Y.Z` gets the `latest` dist-tag, a pre-release `X.Y.
    digest** (no tag yet). Layers are cached in the GitHub Actions cache, one scope per architecture.
 3. **Publish manifest**: merges the two digests into one multi-arch manifest list with `docker buildx imagetools
    create` and applies the tags (`X.Y.Z`, `X.Y`, `X`, `latest`; only the exact tag for a pre-release). The image
-   carries OCI labels (source, licenses `AGPL-3.0-or-later`, title, description, version, revision, created). It
+   carries OCI labels (source, licenses `MIT`, title, description, version, revision, created). It
    then attaches a signed build provenance attestation to the manifest list (first-party
    `actions/attest-build-provenance`, free for public repositories). Verify it with
    `gh attestation verify oci://ghcr.io/arroztek/pptaken:0.2.0 --owner Arroztek`. No SBOM is generated yet.
@@ -128,7 +128,7 @@ maintainer's computer. Use a clean checkout of the release tag.
    pnpm --filter pptaken test:installed
    ```
 3. Look at what will be uploaded: `cd packages/pptaken && npm pack --dry-run` (only `bin/pptaken.cjs`, `dist/`,
-   `LICENSE`, `LICENSE-APACHE-2.0.txt`, `THIRD-PARTY-NOTICES.md`, `npm-shrinkwrap.json`, `README.md`,
+   `LICENSE`, `THIRD-PARTY-NOTICES.md`, `npm-shrinkwrap.json`, `README.md`,
    `package.json`; about 6.5 MB unpacked).
 4. Log in and publish from `packages/pptaken`:
    ```sh

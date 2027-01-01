@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: MIT -->
 <!--
   The scores after a question, on the projector: first the board as it was, so the room finds its names; then the
   points arrive and the rows slide to their new places. The bar behind a row is its score next to the leader's.

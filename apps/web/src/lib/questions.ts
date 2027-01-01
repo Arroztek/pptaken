@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Audience questions (ADR-027): listing and opening pages. A single page is kept live by `startHost`
 // (@pptaken/realtime/qa-host), which the presenter window uses too.
 import type { QaSessionView } from "@pptaken/realtime/qa-host";

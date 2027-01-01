@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: MIT -->
 <!--
   /quiz: the open quizzes (ADR-028) and "New quiz" with an optional title. A quiz is temporary, and the page says so
   before one is created.

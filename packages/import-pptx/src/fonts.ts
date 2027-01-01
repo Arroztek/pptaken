@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Font substitution: PowerPoint fonts are mapped to the closest family of the bundled catalog by category. Line
 // breaks can change with a different font; the importer reports every substitution once.
 import { FONT_CATALOG, type FontName } from "@pptaken/schema";

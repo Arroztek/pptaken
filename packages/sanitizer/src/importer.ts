@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // HTML-artifact importer, pure part (ADR-022): turns a whole HTML document, as an agent writes it in a Claude
 // artifact, into the parts of a deck (slides, theme CSS, library URLs, one deck script), best effort and with
 // explicit warnings. The document is parsed with parse5 (never with regular expressions). External resources are

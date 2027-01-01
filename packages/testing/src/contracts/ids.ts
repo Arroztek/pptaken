@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Contract suites of the Clock and IdGenerator ports.
 import { type Clock, type IdGenerator, isUlid, ulidTime } from "@pptaken/core";
 import { describe, expect, it } from "vitest";

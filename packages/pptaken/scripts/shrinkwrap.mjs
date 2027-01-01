@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // npm-shrinkwrap.json for the published package, generated from the workspace's pnpm lockfile (no network).
 //
 // npm honours a published npm-shrinkwrap.json when the package is installed as a dependency or by npx: the

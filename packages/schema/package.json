@@ -2,7 +2,7 @@
   "name": "@pptaken/schema",
   "version": "0.0.0",
   "description": "PPTaken deck format: schemas and types.",
-  "license": "Apache-2.0",
+  "license": "MIT",
   "type": "module",
   "exports": {
     ".": {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // Offline presenting, page side (`@pptaken/player/offline-client`), used by the server's player and presenter
 // pages: where the deck document comes from (the signed content URL online, the stored offline document when the
 // network is gone), and the conversation with the service worker (layer 2, secure contexts only).

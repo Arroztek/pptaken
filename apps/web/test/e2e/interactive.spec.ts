@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // The calm presentation page (UX pass 2026-11): one status line, one primary action, "See what will run", and the
 // presenter password card, against the mock server, in every engine.
 import { expect, noHorizontalOverflow, signIn, test } from "./fixtures";

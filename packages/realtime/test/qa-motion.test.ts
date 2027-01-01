@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // The reorder motion of the question lists: what moves, and a pressed pointer holding the update. A small fake
 // window and rows stand in for the DOM (the package has no DOM library); the real thing runs in
 // apps/server/browser/questions-e2e.mjs.

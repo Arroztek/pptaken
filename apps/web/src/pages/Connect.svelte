@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: MIT -->
 <!--
   /welcome (signed in): "Connect {app}". The shortest path first: three steps (copy the address, add it to the chosen AI
   app, allow access), with the live connection status. The apps come from lib/connectors.ts (Claude by default). Claude Code and

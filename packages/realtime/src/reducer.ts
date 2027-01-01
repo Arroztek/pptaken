@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // The live-session reducer: `(state, event) -> { state, effects }`, pure (no I/O, no clock, no sockets). The hub
 // keeps one `RoomState` per live session and executes the effects (send a frame to a connection, close it).
 //

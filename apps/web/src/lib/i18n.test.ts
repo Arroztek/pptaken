@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 import { en as uiEn, es as uiEs } from "@pptaken/ui";
 import { describe, expect, it } from "vitest";
 import { ApiError, type ErrorCode } from "./api";

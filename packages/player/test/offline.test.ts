@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // Offline presenting, pure logic: the `preload` message validator, the indicator state machine, the offline
 // document shape check and builder, and the service worker's allowlist, cache keys, response checks, cache
 // names, eviction and quota handling, and page <-> worker messages. Tests run against the build (`dist`).

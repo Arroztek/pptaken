@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Script error visibility (ADR-023) after the UX pass: one plain status line for everyone; the raw list (as text,
 // with hints) under Developer details; the copy for Claude; Clear; the list's single chip; and code with a mistake
 // that needs one extra, explicit "Allow anyway".

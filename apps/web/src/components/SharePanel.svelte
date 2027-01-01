@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: MIT -->
 <!--
   The Share panel of a presentation (ADR-026), shown in a dialog from the deck page. Two plain choices: "Anyone with
   the link can watch" (the simple version, no notes) and "For the person who will present" (includes the notes; it

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 import { readFileSync } from "node:fs";
 import { sanitizeDeck } from "@pptaken/sanitizer";
 import { type Deck, parseDeck } from "@pptaken/schema";

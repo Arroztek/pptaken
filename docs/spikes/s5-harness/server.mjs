@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // Spike S5 harness servers: what can hostile author script do inside the sandboxed, no-network content frame?
 //
 //   app       http://localhost:<A>   shell pages (harness shell, real createPlayer page), /_player/ (player dist),

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // Window-to-window sync of the player and the presenter view over a same-origin `BroadcastChannel` (works without
 // network). Both windows are trusted pages of the app origin; messages are still validated strictly, versioned,
 // and anything unknown is ignored.

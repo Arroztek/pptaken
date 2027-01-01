@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // The single write path for new revisions: check the revision, insert the immutable snapshot, move the head.
 import type { Deck } from "@pptaken/schema";
 import type { CoreWarning } from "../deck.js";

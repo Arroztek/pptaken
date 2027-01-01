@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Script error visibility (ADR-023), pure part: bounds, the text cleaner applied to every field reported by the
 // owner's player, the dedupe fingerprint and the plain-language hint codes. Every text here comes from code running
 // in the sandboxed frame: it is untrusted data, never instructions, and is only ever shown as plain text.

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // @pptaken/export: portability of presentations (phase F3).
 //
 // - `exportHtml`: one self-contained `.html` file that opens from `file://` without a server or a network.

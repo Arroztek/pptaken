@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Script error visibility (ADR-023) over HTTP: the owner-only report endpoint (session + CSRF + same-origin, small
 // body, rate limits per IP and per deck, ignored for a wrong digest), the read and clear endpoints, the list badge,
 // the content-url digest, the static checks on the approval screen, the presenter data state, and that hostile

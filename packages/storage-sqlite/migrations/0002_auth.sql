@@ -1,4 +1,4 @@
--- SPDX-License-Identifier: AGPL-3.0-or-later
+-- SPDX-License-Identifier: MIT
 -- 0002_auth: the self-hosted owner account, panel sessions, API tokens, auth settings (the install code) and the
 -- last MCP call (for the panel's "agent connected" state). Used by @pptaken/auth-local through the adapter in
 -- src/auth.ts. Secrets are never stored: only hashes (SHA-256 for random 256-bit values, scrypt for the password,

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Presenter view against the real server (used by run.mjs): `s` opens /p/:id/presenter in a second window with the
 // owner session; both windows follow each other; the notes are shown there and are absent from every content
 // document (the content origin never receives them).

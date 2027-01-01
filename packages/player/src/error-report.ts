@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // Script error visibility, page side (ADR-023): the owner's player page sends the author-script failures the shell
 // reported (`onScriptError`) to `POST /api/v1/decks/:id/script-errors`, so the owner sees them in the panel and the
 // agent can read them with `get_presentation`. Only the owner's page runs it (never a guest page, never the offline

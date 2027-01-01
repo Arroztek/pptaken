@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 import {
   MAX_SLIDES as PLAYER_MAX_SLIDES,
   MAX_STEPS as PLAYER_MAX_STEPS,

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // SQLite adapter of the core's `LiveSessionStore` port, on the tables of migration 0003_live. The two operations
 // that must be atomic are single statements: redeeming a pairing (`UPDATE … RETURNING` with the conditions in the
 // WHERE clause) and inserting a device under the per-session limit (`INSERT … SELECT … WHERE count < max`).

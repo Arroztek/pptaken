@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // The CommonJS entry point bin/pptaken.cjs: the Node.js version gate must work, and the file must stay parseable
 // by old Node.js versions (so people with one get the message, not a syntax error).
 import { readFileSync } from "node:fs";

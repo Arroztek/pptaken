@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: MIT -->
 <!--
   /questions/<id>: one questions page (ADR-027), kept live by startHost (the presenter window uses the same logic).
   Left: how people join (QR, code, link), what the room screen shows, the switches, the download and "End and

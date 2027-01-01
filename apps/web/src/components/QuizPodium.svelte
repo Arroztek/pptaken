@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: MIT -->
 <!--
   The podium (ADR-028, docs/brand/preview/podium.html): the only celebration in the product. Two follow spots search
   the dark stage while the third and the second place rise; then the first one, still unlit, and both lights land on

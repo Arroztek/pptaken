@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // The remote-control panel of the laptop (player page and presenter window): the pairing QR code, the LAN address
 // picker, the paired devices with approve / remove, "disconnect all", and the approval prompt.
 //

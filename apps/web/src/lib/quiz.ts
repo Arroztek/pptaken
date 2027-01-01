@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Live quizzes (ADR-028): listing and opening them, and the question editor's pure logic. One quiz is kept live by
 // `startQuizHost` (@pptaken/realtime/quiz-host).
 import type { QuizInfo, QuizQuestionInput } from "@pptaken/realtime/quiz-host";

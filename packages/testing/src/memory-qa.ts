@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // In-memory reference implementation of the core's `QaStore` port (ADR-027). Returns copies.
 import type { QaSessionPatch, QaSessionRecord, QaStore, QuestionRecord } from "@pptaken/core";
 import { expiresAtOf } from "@pptaken/core";

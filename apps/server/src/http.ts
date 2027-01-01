@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Cross-cutting HTTP helpers: error shape, client IP, host validation (DNS rebinding), origins, security headers.
 import { isIP } from "node:net";
 import type { Context } from "hono";

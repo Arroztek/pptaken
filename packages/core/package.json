@@ -2,7 +2,7 @@
   "name": "@pptaken/core",
   "version": "0.0.0",
   "description": "PPTaken domain core: entities, use cases and ports (interfaces). Zero I/O.",
-  "license": "AGPL-3.0-or-later",
+  "license": "MIT",
   "type": "module",
   "exports": {
     ".": {

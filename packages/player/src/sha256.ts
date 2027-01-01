@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // SHA-256 (FIPS 180-4) of a string's UTF-8 bytes, synchronous and dependency-free, so the document builder stays a
 // pure function that runs anywhere (the server, tests). Used for CSP hash sources of scripted documents (ADR-020).
 

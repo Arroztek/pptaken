@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // A minimal ZIP writer and a hardened ZIP reader (PKWARE APPNOTE 6.3, no ZIP64, no encryption), built on Node's
 // zlib only. The reader treats every archive as hostile: it trusts the central directory only after checking it
 // against the local headers, refuses unsafe names, symlinks, duplicates, overlapping entries and anything it does

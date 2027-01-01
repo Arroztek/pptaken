@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Screenshots of every screen at 360, 768 and 1280 px, light and dark, English and Spanish (Chromium only).
 // Also checks for horizontal overflow on each. Files go to test/.screenshots (git-ignored).
 import { mkdirSync } from "node:fs";

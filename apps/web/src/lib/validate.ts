@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Tiny hand-written response guards. Zod would add ~13 KB gzip to every page for a dozen shapes.
 // Unknown extra fields are allowed (the server may add fields); missing or mistyped ones are not.
 

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // Offline layer 2, pure logic shared by the service worker (`sw.ts`), the page client (`offline-client.ts`) and
 // the unit tests: which routes may be cached and under which key, which responses may be stored, when a response
 // means "signed out", cache names and versions, eviction under a storage quota, and the page <-> worker messages.

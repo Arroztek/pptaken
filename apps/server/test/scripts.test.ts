@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Interactive mode (ADR-020) on the server: the instance switch, the content origin capability, which document
 // each path serves (scripted only for the owner's approved session, static everywhere else), the approval API
 // (owner session + CSRF, never tokens), exports and offline copies, the player page CSP, and the rule that every

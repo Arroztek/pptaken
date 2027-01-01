@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // Presenter-password unlock, trusted side (ADR-021). Runs in the player PAGE (outside the content iframe) when the
 // page is served without an owner session (future presenter/public links; today the test-only guest page).
 //

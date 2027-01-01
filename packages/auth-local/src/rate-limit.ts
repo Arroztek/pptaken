@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // In-memory token buckets (security §7) and the sign-in throttle (per IP and global, with an increasing delay
 // after failures). Time comes from an injected clock, so tests drive it with a fake clock.
 

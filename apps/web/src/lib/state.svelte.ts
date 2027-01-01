@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Shared app state (Svelte 5 runes). Lives at module level so it survives the remount
 // that happens when the language changes (see App.svelte).
 import { type Locale, readTheme, type ThemeChoice } from "@pptaken/ui";

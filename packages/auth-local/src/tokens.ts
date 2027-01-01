@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Secret formats: API tokens, session ids, the install code and short-lived signed tokens (content routes).
 import { randomInt } from "node:crypto";
 import { constantTimeEqual, hmacBase64Url, randomBase64Url, sha256Hex } from "./crypto.js";

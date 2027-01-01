@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Pure helpers of audience questions (ADR-027). The use cases run under the `QaStore` contract in @pptaken/testing.
 import { describe, expect, it } from "vitest";
 import {

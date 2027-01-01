@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Presenter view (phase F3): the presenter data API (`GET /api/v1/decks/:id/presenter`) and the presenter page
 // (`GET /p/:deckId/presenter`), both on the app origin and only for the owner session. This is the only place
 // speaker notes leave the server, rendered to safe HTML by `renderNotes` (T7: never on `/c/*`, never on public

@@ -8,6 +8,12 @@ changes; they are always listed under "Changed" or "Removed". See [`docs/releasi
 
 ## [Unreleased]
 
+### Changed
+
+- **PPTaken is now released under the MIT License.** It replaces AGPL-3.0-or-later for the application and
+  Apache-2.0 for the deck format, player and remote-control packages. Versions up to 0.3.0 keep the licences they
+  were published with.
+
 ## [0.3.0] - 2026-12-30
 
 ### Changed

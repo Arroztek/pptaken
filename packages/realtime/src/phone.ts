@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // The phone page (`/r`): pairing, navigation, black screen, laser, and (once approved) notes, the next slide and a
 // local clock. Framework-free; the page script injects the player modules it needs (served from /_player/).
 //

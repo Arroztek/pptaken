@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: MIT -->
 <!--
   The questions of a quiz while it is in the lobby (ADR-028). One question is open at a time; the others are one
   line each, without their right answer (the laptop may be mirrored). Always four answer rows: the ones left empty

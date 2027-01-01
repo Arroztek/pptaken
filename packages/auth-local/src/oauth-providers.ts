@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Known MCP client providers (ADR-0018 addendum). The authorization server itself is provider-neutral: every
 // client uses the same standard flow (RFC 9728 metadata, DCR or CIMD, PKCE S256, public client, `resource`).
 // This table only adds two things on top of that:

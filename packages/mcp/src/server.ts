@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // The PPTaken MCP server: the tools of architecture §5.2 and the live quiz ones (ADR-028) on top of @pptaken/core, independent of the transport.
 // The HTTP layer builds one server per request (stateless) with the caller's Principal.
 import {

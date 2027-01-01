@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: MIT -->
 <!--
   /questions: audience questions pages (ADR-027). The open ones (for a presentation, or on their own) with their
   count and what waits for review, each linking to its page; then "Open a questions page" with an optional title, for

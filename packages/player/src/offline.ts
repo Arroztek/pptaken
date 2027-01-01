@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // Offline presenting, shell side (pure): the indicator state machine and the shape check of an offline deck
 // document (the one delivered through `srcdoc` when the content route cannot be reached).
 //

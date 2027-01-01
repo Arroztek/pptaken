@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Public links (ADR-026): read-only VIEW links and PRESENTER links that open a deck without an account.
 //
 // Rules this module enforces (the HTTP layer adds sessions, CSRF, rate limits and the instance switches):

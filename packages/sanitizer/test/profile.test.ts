@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // The interactive profile (ADR-020) and the static fallback. The interactive profile is a strict superset of the
 // safe one that still contains nothing executable or navigating; the static fallback re-sanitizes a scripted deck
 // with the safe profile and drops its scripts and libraries.

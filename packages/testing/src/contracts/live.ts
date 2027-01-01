@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Contract suite of the `LiveSessionStore` port, run through the core's live-session use cases (pairing lifetime,
 // one-time secrets, pending devices, the two-remote limit, revocation, expiry) with a fake clock. Every adapter
 // (in memory, SQLite, a future Postgres) must pass it.

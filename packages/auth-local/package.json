@@ -2,7 +2,7 @@
   "name": "@pptaken/auth-local",
   "version": "0.0.0",
   "description": "PPTaken auth adapter for self-hosted instances: single owner, install code, sessions, API tokens, CSRF, rate limits and secrets.",
-  "license": "AGPL-3.0-or-later",
+  "license": "MIT",
   "type": "module",
   "exports": {
     ".": {

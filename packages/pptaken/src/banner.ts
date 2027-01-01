@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // What `npx pptaken` prints when it is ready: where to open it, the one-time install code, where the data lives,
 // how to stop, and how to connect Claude. Pure text formatting (style is injected), unit tested.
 

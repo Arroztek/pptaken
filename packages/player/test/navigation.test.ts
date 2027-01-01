@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // Navigation is pure: exhaustive checks over many deck shapes, no browser. Tests run against the build (`dist`).
 
 import { describe, expect, it } from "vitest";

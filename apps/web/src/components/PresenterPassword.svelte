@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: MIT -->
 <!--
   The presenter password (ADR-021), optional: one instance-wide secret that unlocks interactive parts the owner
   allowed, on screens without the owner's session. Separate from the owner's password (the server refuses equal

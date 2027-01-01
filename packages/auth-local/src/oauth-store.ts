@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // The storage port of the OAuth authorization server (ADR-0018). Implemented by `createSqliteOAuthStore` in
 // @pptaken/storage-sqlite (production, migration 0004_oauth) and by `MemoryOAuthStore` below (tests). Same
 // conventions as `AuthStore`: async, explicit workspace, epoch-millisecond timestamps, copies. Secrets are stored

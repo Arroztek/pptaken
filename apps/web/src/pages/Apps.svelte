@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: MIT -->
 <!--
   /apps (and the old /tokens): Connected apps first, in plain words; access keys under an "Advanced" fold that is
   closed unless Developer details are on or the old /tokens address was used.

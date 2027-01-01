@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Ingest-time vendoring, pure part (ADR-022): finds the external resources a slide's HTML or a stylesheet refers to
 // and rewrites them to `asset:<sha256>` references once the server has fetched and stored them. Parsing is done
 // with parse5 and css-tree, never with regular expressions over markup. Nothing here touches the network: the core

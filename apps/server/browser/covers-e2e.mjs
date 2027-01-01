@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // The Presentations grid with real first-slide covers, end to end in Chromium, Firefox and WebKit, against the REAL
 // server (built dist) and the REAL built web app, in a temp data dir on a random port. Two layouts of the content
 // origin: the same origin as the app, and a separate one (app on localhost, content on 127.0.0.1).

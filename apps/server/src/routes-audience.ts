@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // The audience side of questions (ADR-027): `GET /q/:code` (the page) and `/api/v1/q/*`. No account and no cookies:
 // a signed per-page participant ticket in `Authorization`. These routes have their own limits, sized for a whole room
 // behind one IP, and never use the panel's per-IP API limit.

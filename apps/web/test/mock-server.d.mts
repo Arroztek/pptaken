@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Types for mock-server.mjs (plain Node, no build step), used by the Playwright tests.
 
 export const INSTALL_CODE: string;

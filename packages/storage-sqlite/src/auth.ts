@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // SQLite adapter of the auth storage port of @pptaken/auth-local (`AuthStore`), on the tables of migration
 // 0002_auth. This package does not depend on @pptaken/auth-local: the records below mirror its port types and
 // TypeScript's structural typing checks the match where the two are wired (apps/server). Keeping the dependency

@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: MIT -->
 <!--
   The cover of a presentation in the grid: its first slide as rendered, in a 16:9 (or 4:3) frame with a hairline.
 

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // One translate function over two dictionaries: the panel's own (src/i18n) first, then @pptaken/ui's.
 import { createTranslator, type Locale, type MessageKey } from "@pptaken/ui";
 import { webEn } from "../i18n/en";

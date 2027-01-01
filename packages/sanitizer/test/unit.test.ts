@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Targeted behavior tests of the public API: policy decisions, warning format, deck handling and limits.
 
 import { readdirSync, readFileSync } from "node:fs";

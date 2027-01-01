@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Ingest-time vendoring (ADR-022): when a deck is written, every external resource it references (stylesheets,
 // fonts, images, classic scripts) is fetched ONCE through the `VendorFetcher` port, checked by content, stored as a
 // content-addressed asset of the deck, and the deck is rewritten to `asset:<sha256>` references. Viewers never

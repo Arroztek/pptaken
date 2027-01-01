@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Offline presenting against the real server (used by run.mjs): the F3 definition of done. Open the 20-slide deck,
 // wait for "ready offline", cut the network (context offline + every request aborted + the server stopped), go
 // through every slide and step, open the overview and select a slide, use the presenter window (opened before the

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // The audience page's view (ADR-027): what a phone shows at `/q/<code>`. qa-audience.ts owns the state and calls the
 // function returned by `createAudienceView` on every change; this file only draws.
 //

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Interactive mode (ADR-020), pure part: the digest that the owner's consent binds to, and the derived state.
 import type { Deck, VendoredScript } from "@pptaken/schema";
 import { sha256Hex, utf8Encode } from "./sha256.js";

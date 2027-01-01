@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // In-memory fan-out of the live quiz (ADR-028). It holds sockets only: the server builds every frame from storage.
 
 import type { QuizRole } from "./quiz-protocol.js";

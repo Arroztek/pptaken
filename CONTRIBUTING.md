@@ -16,8 +16,7 @@ bug reports, ideas and feedback on the design documents in `docs/foundation`.
 3. Run `pnpm check` locally; it must pass.
 4. Open a pull request describing what and why.
 
-## Contributor agreement
+## Licence of contributions
 
-Before we accept the first external pull request, a Contributor License Agreement (CLA) will be in
-place so the maintainer can also use contributions in the hosted service. The CLA does not transfer
-your authorship. Details will be published here before the first public release.
+Contributions are accepted under the [MIT License](LICENSE), the same licence as the project. There is no
+contributor agreement to sign. By opening a pull request you confirm you have the right to contribute the code.

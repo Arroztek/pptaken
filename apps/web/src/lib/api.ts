@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Typed client for the panel HTTP API (docs/spec/http-api.md). Every response is validated before use.
 import {
   arrayOf,

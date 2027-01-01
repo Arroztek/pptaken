@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // Texts of the audience questions browser modules (ADR-027), English and Spanish.
 
 export type QaLocale = "en" | "es";

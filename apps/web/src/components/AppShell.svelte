@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: MIT -->
 <!--
   The signed-in dashboard frame.
   Desktop and tablet (>= 768 px): a left sidebar (logo, navigation, and Sign out alone at the bottom) and the page

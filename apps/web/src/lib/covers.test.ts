@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 import { describe, expect, it } from "vitest";
 import type { DeckCover } from "./api";
 import { COVER_EXPIRY_MARGIN_MS, COVER_RETRY_MS, createCoverStore, createLimiter } from "./covers";

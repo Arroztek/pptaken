@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.3.0",
   "description": "PPTaken: self-hosted presentation player driven by AI agents over MCP.",
-  "license": "AGPL-3.0-or-later",
+  "license": "MIT",
   "type": "module",
   "packageManager": "pnpm@10.24.0",
   "engines": {

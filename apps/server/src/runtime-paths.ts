@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Where the server finds the files it reads at runtime: its own package.json (the version), the built web app, the
 // bundled fonts, the browser modules of @pptaken/player and @pptaken/realtime, and the QR encoder served to phones.
 //

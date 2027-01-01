@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // The built web app (apps/web/dist), served only if the directory exists, with SPA fallback to index.html for
 // non-API paths. Paths are resolved inside the root; anything that escapes it is a 404.
 import { existsSync, readFileSync, statSync } from "node:fs";

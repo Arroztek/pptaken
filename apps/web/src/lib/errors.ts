@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Translate API errors by code (the server's English message is never shown as-is).
 import { ApiError } from "./api";
 import type { T } from "./translate";

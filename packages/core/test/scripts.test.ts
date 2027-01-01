@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Interactive mode (ADR-020) in the core: the digest the owner's consent binds to, the derived state, the
 // sanitizer profile chosen on ingest, approval and revocation (human only, audited), and every path that creates
 // a revision or a deck (edits, restore, import, PowerPoint, purge).

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // The Presentations page as a grid of covers (mock server): the view switch and its memory, one covers request per
 // page, lazy and capped loading, the sandboxed frames, the fallback and keyboard reach. Runs in all three engines.
 import { expect, noHorizontalOverflow, signIn, test } from "./fixtures";

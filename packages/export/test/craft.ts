@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Builds deliberately malformed ZIP archives for the reader's tests. Every field can be overridden; nothing is
 // validated (that is the point).
 import { deflateRawSync } from "node:zlib";

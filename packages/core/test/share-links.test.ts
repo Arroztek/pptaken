@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // ADR-026: public links. Only the human owner creates, lists, changes or turns off links; agents may only count
 // them. Secrets resolve through one generic failure; expiry, pinning, revocation, the trash (turns links off),
 // restore (keeps them off unless the owner asks) and purge (removes them) behave as documented; limits and label

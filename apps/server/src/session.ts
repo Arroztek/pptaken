@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // The panel session cookie: `__Host-pptaken_session` over HTTPS (the prefix requires Secure), `pptaken_session`
 // over plain HTTP. HttpOnly, SameSite=Lax, Path=/, 30-day Max-Age refreshed while the session slides.
 import { SESSION_TTL_MS } from "@pptaken/auth-local";

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // npm-shrinkwrap.json generation from the pnpm lockfile: exact versions and integrity, or the build stops.
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
@@ -60,7 +60,7 @@ snapshots:
 const root = {
   name: "pptaken",
   version: "1.0.0",
-  license: "AGPL-3.0-or-later",
+  license: "MIT",
   dependencies: { "better-sqlite3": "13.1.1" },
   bin: { pptaken: "bin/pptaken.cjs" },
   engines: { node: ">=22" },

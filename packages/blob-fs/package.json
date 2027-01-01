@@ -2,7 +2,7 @@
   "name": "@pptaken/blob-fs",
   "version": "0.0.0",
   "description": "PPTaken blob adapter: the core's BlobStore port on the local file system, content-addressed by SHA-256.",
-  "license": "AGPL-3.0-or-later",
+  "license": "MIT",
   "type": "module",
   "exports": {
     ".": {

@@ -27,6 +27,6 @@ Maintainers are listed in [`MAINTAINERS.md`](MAINTAINERS.md).
 
 PPTaken is open source, and we intend to keep it that way.
 
-- The community edition (the code in this repository) will remain under an OSI-approved license: AGPL-3.0-or-later for the application, and Apache-2.0 for the format and player packages.
+- The community edition (the code in this repository) will remain under an OSI-approved license: the MIT License.
 - Features that already exist in this repository will not be moved behind a paywall.
 - Paid offerings will be about hosting and operating services for people, not about locking away features that the community already has.

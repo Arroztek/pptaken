@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Command line of `npx pptaken`: a small, strict parser with messages written for people who are not developers.
 // Pure (no I/O), so every rule is unit tested. Long options only, as `--name value` or `--name=value`.
 

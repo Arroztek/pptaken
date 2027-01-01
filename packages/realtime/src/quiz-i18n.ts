@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // Texts of the quiz page on the players' phones (ADR-028), English and Spanish. The presenter's page and the room
 // screen are part of the panel and use its dictionaries.
 

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // The licence gate of the build: unknown or incompatible licences and missing licence texts stop the build.
 import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -102,7 +102,7 @@ describe("the gate", () => {
     expect(
       L.gateProblems({
         thirdParty: [ok("a", "MIT"), ok("b", "(MIT OR Apache-2.0)")],
-        firstParty: [{ name: "@pptaken/core", version: "0.0.0", license: "AGPL-3.0-or-later" }],
+        firstParty: [{ name: "@pptaken/core", version: "0.0.0", license: "MIT" }],
       }),
     ).toEqual([]);
   });
@@ -115,14 +115,14 @@ describe("the gate", () => {
         ok("weird", "WTFPL"),
         ok("bare", "MIT", []),
       ],
-      firstParty: [{ name: "@pptaken/x", version: "0.0.0", license: "MIT" }],
+      firstParty: [{ name: "@pptaken/x", version: "0.0.0", license: "Apache-2.0" }],
     });
     expect(problems).toEqual([
       'gpl@1.0.0: licence "GPL-3.0-only" is not on the allowlist',
       "none@1.0.0: no licence declared",
       'weird@1.0.0: licence "WTFPL" is not on the allowlist',
       "bare@1.0.0: no LICENSE/NOTICE file to ship with it",
-      '@pptaken/x: first-party licence "MIT" is neither AGPL-3.0-or-later nor Apache-2.0',
+      '@pptaken/x: first-party licence "Apache-2.0" is not MIT',
     ]);
     expect(() =>
       L.enforceGate({ thirdParty: [ok("gpl", "GPL-3.0-only")], firstParty: [] }),
@@ -139,7 +139,7 @@ describe("components from an esbuild metafile", () => {
   };
   write(
     "packages/core/package.json",
-    JSON.stringify({ name: "@pptaken/core", version: "0.0.0", license: "AGPL-3.0-or-later" }),
+    JSON.stringify({ name: "@pptaken/core", version: "0.0.0", license: "MIT" }),
   );
   write("packages/core/dist/index.js", "");
   write(
@@ -189,7 +189,7 @@ describe("components from an esbuild metafile", () => {
         ok("zeta", "MIT"),
         ok("alpha", "ISC", [{ name: "LICENSE", text: "has ``` fences" }]),
       ],
-      firstParty: [{ name: "@pptaken/core", version: "0.0.0", license: "AGPL-3.0-or-later" }],
+      firstParty: [{ name: "@pptaken/core", version: "0.0.0", license: "MIT" }],
     };
     const text = L.renderNotices(input);
     expect(L.renderNotices(input)).toBe(text);

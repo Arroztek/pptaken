@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Script error visibility end to end (ADR-023), in Chromium, Firefox and WebKit, against the REAL server (built dist)
 // with PPTAKEN_SCRIPTS=owner. App on localhost, content on 127.0.0.1 (a separate site), temp data dir, random port.
 //

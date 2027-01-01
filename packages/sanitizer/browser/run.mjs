@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Browser test: renders every corpus vector, raw and sanitized, inside the production isolation (sandboxed
 // iframe + CSP sandbox + no-network CSP) in Chromium, Firefox and WebKit, and checks that no canary fires and
 // that nothing leaves the content over the network.

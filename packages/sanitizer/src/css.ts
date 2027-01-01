@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // CSS sanitizing: the input is parsed with css-tree and the output is rebuilt from allowlisted nodes only.
 // Nothing from the input reaches the output unless it was parsed into a node type we understand and validated.
 

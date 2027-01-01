@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // Spike S4: runs the harness in Chromium, Firefox and WebKit and writes `last-run.json`.
 // Usage (from the repository root): node docs/spikes/s4-harness/run.mjs
 

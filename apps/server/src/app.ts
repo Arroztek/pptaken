@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Composition root: opens the data directory (secret key, SQLite, blobs), wires core + auth + MCP and builds the
 // Hono app with the cross-cutting controls (Host validation, security headers, body limits, rate limits, logs).
 

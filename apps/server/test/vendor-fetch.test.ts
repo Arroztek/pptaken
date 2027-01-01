@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // The vendoring fetcher (ADR-022) over a fake network: SSRF checks on every hop, DNS rebinding, caps, timeouts,
 // concurrency, caching, host lists and the operator switch. No real network.
 import { TokenBucketLimiter } from "@pptaken/auth-local";

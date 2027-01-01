@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Cover mode (the panel's grid view): the signed cover URLs of a page of decks (owner session only) and the cover
 // document of a revision's first slide. Static, no script of any kind, a sandbox that grants nothing, framable only
 // by the app origin, and a token of its own that opens nothing else.

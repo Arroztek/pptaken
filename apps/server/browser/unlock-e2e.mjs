@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Presenter-password unlock end to end (ADR-021), in Chromium, Firefox and WebKit, against the REAL server (built
 // dist) with PPTAKEN_SCRIPTS=owner and the test-only guest page (`testRoutes`; phase F5's links do not exist yet).
 // App on localhost, content on 127.0.0.1 (a separate site), temp data dir, random port.

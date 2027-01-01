@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: MIT -->
 <!--
   /questions/<id>/screen: the room view (ADR-027) for someone presenting with another tool. Put this window on the
   projector; the questions page decides what it shows (the join card or one question), through the same overlay the

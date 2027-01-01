@@ -2,7 +2,7 @@
   "name": "@pptaken/zip",
   "version": "0.0.0",
   "description": "PPTaken ZIP layer: a minimal writer and a hardened, lazy reader for hostile archives (Node zlib only).",
-  "license": "AGPL-3.0-or-later",
+  "license": "MIT",
   "type": "module",
   "exports": {
     ".": {

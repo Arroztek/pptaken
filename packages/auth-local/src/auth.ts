@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // LocalAuth: the self-hosted AuthProvider. One owner per workspace (created with the install code), panel
 // sessions (cookie), API tokens (Bearer) and the agent-connection status. Fails closed: anything malformed,
 // unknown, expired or revoked authenticates as nobody.

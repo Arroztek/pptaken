@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: MIT -->
 <!--
   /trash: presentations moved to the trash, newest first, with the days left before they go for good. Restore is
   one click (one question first when the trash turned off shared links: turn them back on?); Delete forever asks

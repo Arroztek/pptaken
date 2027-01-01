@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Contract suite of the BlobStore port.
 import { type BlobStore, isDomainError, sha256Hex } from "@pptaken/core";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";

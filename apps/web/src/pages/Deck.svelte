@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: MIT -->
 <!--
   /decks/:id: one presentation, calm. Title, Present, and ONE status line with at most one primary action:
   Ready · Needs your OK for its interactive parts (Allow) · Some interactive parts had problems (Copy a message for

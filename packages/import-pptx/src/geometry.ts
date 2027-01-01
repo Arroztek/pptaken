@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Shape geometry: which preset shapes render as a styled box (rect, rounded rect, ellipse), a small set of preset
 // polygons drawn as SVG paths, and custom geometry paths. Anything else falls back to a rectangle (reported).
 import { attr, child, children, type XmlElement } from "./xml.js";

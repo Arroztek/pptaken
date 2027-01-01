@@ -1,6 +1,6 @@
 # @pptaken/blob-fs
 
-The core's `BlobStore` port on the local file system. License: AGPL-3.0-or-later.
+The core's `BlobStore` port on the local file system. License: MIT.
 
 ```ts
 import { openFsBlobStore } from "@pptaken/blob-fs";

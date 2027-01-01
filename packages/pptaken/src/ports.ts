@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Port selection: the default port moves to the next free one when it is busy; a port the person chose does not.
 import { connect, createServer } from "node:net";
 

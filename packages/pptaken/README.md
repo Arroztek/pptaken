@@ -91,6 +91,5 @@ pins `better-sqlite3`, `sharp` and their transitive dependencies to exact, hash-
 
 ## License
 
-PPTaken is licensed under **AGPL-3.0-or-later** (`LICENSE`). The deck format, player and remote-control packages
-included in it are Apache-2.0 (`LICENSE-APACHE-2.0.txt`). Third-party components and their licences are listed in
+PPTaken is released under the **MIT License** (`LICENSE`). Third-party components and their licences are listed in
 `THIRD-PARTY-NOTICES.md`.

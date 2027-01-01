@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: MIT -->
 <!--
   /decks/:id/approve: the one-click approval screen (the agents' approve_url, ADR-024). One plain sentence of what
   is being allowed, one primary button (Allow), a quiet "See what will run", then "Done. You can present." with

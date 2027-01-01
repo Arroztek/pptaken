@@ -1,4 +1,4 @@
--- SPDX-License-Identifier: AGPL-3.0-or-later
+-- SPDX-License-Identifier: MIT
 -- 0006_script_errors: author-script failures reported by the owner's player (script error visibility, ADR-023).
 --
 -- One row per distinct error (fingerprint = SHA-256 of kind, slide, name and message) per deck and scripts digest.

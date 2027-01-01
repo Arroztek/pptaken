@@ -1,7 +1,7 @@
 # @pptaken/core
 
 The domain and use cases of PPTaken, and the **ports** (interfaces) that adapters implement
-([architecture §1, §3, §9](../../docs/foundation/02-architecture.md)). License: AGPL-3.0-or-later.
+([architecture §1, §3, §9](../../docs/foundation/02-architecture.md)). License: MIT.
 
 - **Zero I/O.** The core never touches the network, the file system, a database or a platform API. Time, ids,
   storage and blobs come in through ports. SHA-256 and ULID are implemented here in plain TypeScript.

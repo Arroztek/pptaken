@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Remote control (F4) end to end on the real server, two browser contexts per engine (Chromium, Firefox, WebKit):
 // a laptop (owner session, the player page) and a phone (no cookies, the /r page).
 //

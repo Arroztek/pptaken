@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // End to end on a real SQLite file, real blob-fs and a real listening port: first run → setup → session → token →
 // MCP client over Streamable HTTP → panel API → content route.
 import { afterEach, describe, expect, it } from "vitest";

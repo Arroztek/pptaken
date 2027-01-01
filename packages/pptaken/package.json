@@ -2,7 +2,7 @@
   "name": "pptaken",
   "version": "0.3.0",
   "description": "PPTaken in one command: a self-hosted presentation player your AI agent (Claude) drives over MCP. Runs locally with Node.js, no Docker needed.",
-  "license": "AGPL-3.0-or-later",
+  "license": "MIT",
   "type": "module",
   "bin": {
     "pptaken": "bin/pptaken.cjs"
@@ -18,7 +18,6 @@
     "bin/pptaken.cjs",
     "dist/",
     "LICENSE",
-    "LICENSE-APACHE-2.0.txt",
     "THIRD-PARTY-NOTICES.md",
     "npm-shrinkwrap.json"
   ],

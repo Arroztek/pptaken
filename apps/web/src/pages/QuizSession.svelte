@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: MIT -->
 <!--
   /quiz/<id>: one live quiz (ADR-028), kept live by startQuizHost. On top, the control with its one main button. In
   the lobby, the question editor under it. At the side, how people join, who is in (each can be removed) and the end

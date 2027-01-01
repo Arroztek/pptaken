@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // @pptaken/testing: contract suites for adapters, in-memory implementations of every core port, and data
 // factories. Contract suites call Vitest's `describe`/`it`, so import them from a Vitest test file.
 

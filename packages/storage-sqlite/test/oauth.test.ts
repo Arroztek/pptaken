@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // The SQLite OAuth store against the OAuthStore contract of @pptaken/auth-local, on :memory: and on a WAL file.
 // The assignment to `OAuthStore` also checks at compile time that the adapter matches the port.
 import { join } from "node:path";

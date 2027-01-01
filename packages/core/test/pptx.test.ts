@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // importPptx: owner only, converter output treated as untrusted (validated, sanitized, assets verified), the
 // converter's warnings passed through with slide paths, the core's added after them, audited.
 import {

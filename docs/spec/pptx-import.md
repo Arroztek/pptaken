@@ -7,7 +7,7 @@ approximated is reported as a warning naming the slide and the feature; nothing 
 
 Decision record: [ADR-0019](../adr/0019-powerpoint-import.md). HTTP contract:
 [http-api.md](http-api.md#post-apiv1decksimport-pptx). Code: [`@pptaken/import-pptx`](../../packages/import-pptx)
-(AGPL-3.0-or-later, open core).
+(MIT).
 
 ## Pipeline
 

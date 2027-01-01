@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // @pptaken/core: the domain and use cases of PPTaken, and the ports (interfaces) adapters implement.
 // Zero I/O: this package never touches the network, the file system or a database (see README "Dependency rules").
 

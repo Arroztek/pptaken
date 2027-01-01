@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // localStorage for per-browser preferences only (language, theme). Never for secrets or session data.
 // Storage can throw (private mode, blocked site data): every access is guarded.
 import { type Locale, pickLocale } from "@pptaken/ui";

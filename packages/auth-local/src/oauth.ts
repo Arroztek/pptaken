@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // The OAuth 2.1 authorization server of a self-hosted instance (ADR-0018, amending ADR-009). Deliberately small:
 // authorization code + PKCE S256 for public clients only, CIMD (client_id metadata documents) preferred and DCR
 // (RFC 7591) for compatibility, rotated refresh tokens with reuse detection, `iss` in the authorization response

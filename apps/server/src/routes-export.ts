@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Export and import (phase F3, docs/spec/http-api.md "Export and import"). Owner-session actions, never agent
 // tools: the core refuses any other actor, and these routes only accept the panel session cookie.
 //

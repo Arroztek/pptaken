@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 
 /**
  * Stable error codes of the domain, matching the MCP error catalog (`docs/foundation/02-architecture.md` §5.4).

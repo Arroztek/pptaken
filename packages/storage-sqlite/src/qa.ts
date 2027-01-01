@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // SQLite adapter of the core's `QaStore` port (ADR-027), on the tables of migration 0009_questions. Every change to
 // a page or its questions bumps `qa_session.version` in the same transaction; a vote and its counter move together.
 import type { QaSessionRecord, QaStore, QuestionRecord } from "@pptaken/core";

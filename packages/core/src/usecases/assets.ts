@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Assets: images uploaded for a presentation, verified by content signature and stored by SHA-256.
 import { DomainError, internalError, limitExceeded, notFound, validationError } from "../errors.js";
 import { normalizeMediaType, RASTER_MEDIA_TYPES, sniffImage } from "../media.js";

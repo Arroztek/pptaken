@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // Laser pointer geometry (remote control, F4): where the dot goes on the shell, which draws it in a trusted layer
 // above the content iframe (the content is never touched and the iframe protocol does not change).
 //

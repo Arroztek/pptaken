@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Contract tests: the SDK's own client over an in-memory transport, against a core on in-memory ports. Every tool,
 // every error code the tools can produce, the tools/list snapshot and response sizes.
 import { randomBytes } from "node:crypto";

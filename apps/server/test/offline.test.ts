@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Offline presenting (F3): the offline document API (owner only, notes removed, images inlined, no-network CSP
 // first), the service worker script and its headers, and the player/presenter page CSP.
 import { RUNTIME_SHA256 } from "@pptaken/player";

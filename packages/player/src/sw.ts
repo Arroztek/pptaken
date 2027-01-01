@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // Offline layer 2: the service worker of the player pages (`/p/sw.js`, scope `/p/`), registered only in secure
 // contexts (HTTPS or localhost). Built by `scripts/build-runtime.mjs` into one classic script together with
 // `offline-cache.ts`; the server replaces BUILD_PLACEHOLDER with a hash of the shell files.

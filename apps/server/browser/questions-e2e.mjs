@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Audience questions end to end (ADR-027), in Chromium, Firefox and WebKit, against the REAL server (built dist and
 // built panel), a temp data dir and a random port. The owner shows the player, presses Q, and moderates from the
 // presenter window; two fresh phone contexts with no cookies ask and vote; the panel page ends everything.

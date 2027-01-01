@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // The app loader (@pptaken/ui Loader): the cue (lamp, signal, lit slide) while the panel boots, while a page or a
 // list loads, and a silent inline version inside busy buttons. Checked with requests held open on purpose: the
 // loader shows with its spoken text, after its short delay, and is gone once the content is in; under reduced

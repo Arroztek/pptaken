@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 import { LIMITS } from "@pptaken/schema";
 
 /** Configurable limits (`docs/foundation/02-architecture.md` §10). Format limits live in `@pptaken/schema`. */

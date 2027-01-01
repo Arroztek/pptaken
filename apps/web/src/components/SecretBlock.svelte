@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: MIT -->
 <!-- Copy field for text that contains a secret. The DOM only holds the masked version until the
      owner chooses Show; Copy always copies the real text. Same look as @pptaken/ui's CopyField. -->
 <script lang="ts">

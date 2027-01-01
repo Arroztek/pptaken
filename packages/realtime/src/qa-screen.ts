@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // The room screen's logic (ADR-027): what the projector shows on top of the slides. It only ever receives the join
 // code or the one question the presenter picked. It draws nothing (qa-screen-view.ts does).
 

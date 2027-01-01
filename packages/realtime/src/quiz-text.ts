@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // Pure view logic of the live quiz (ADR-028), shared by the phone page, the room screen and the presenter's page:
 // how an answer option is drawn (letter, shape), the countdown, scores, rank movement and the podium order. No DOM.
 

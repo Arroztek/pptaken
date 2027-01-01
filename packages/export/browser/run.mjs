@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Browser test of the single-file HTML export, opened from file:// (double click) in Chromium, Firefox and
 // WebKit, with no server and no network.
 // Usage: pnpm --filter @pptaken/export test:browser   (builds first; needs the Playwright browsers)

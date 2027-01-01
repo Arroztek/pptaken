@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // Player browser test: the built shell, runtime and builder in Chromium, Firefox and WebKit, with the production
 // isolation (sandboxed iframe, CSP sandbox, no-network CSP, separate content origin).
 // Usage: pnpm --filter @pptaken/player test:browser   (builds first; needs the Playwright browsers)

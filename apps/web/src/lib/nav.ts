@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // The sidebar's navigation: groups of pages, in display order. Pure data so the shell, the tests and future
 // pages share one list. Labels are plain words (no "tokens", no "MCP").
 import type { IconName } from "@pptaken/ui";

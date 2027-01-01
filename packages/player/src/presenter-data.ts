@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // Shape of the presenter data (`GET /api/v1/decks/:id/presenter`, owner session only) and its validator. The
 // server builds it from the stored deck (notes rendered by `renderNotes`); the presenter view validates it again
 // before use. It is never sent to the content iframe or over the window sync channel.

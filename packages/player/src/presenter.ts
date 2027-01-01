@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // The presenter view (`@pptaken/player/presenter`): a trusted page in a second window with the current slide, the
 // next slide, the speaker notes, the clock and the pace per section. Framework-free.
 //

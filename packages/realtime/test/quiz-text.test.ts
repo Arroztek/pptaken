@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 import { describe, expect, it, vi } from "vitest";
 import { QUIZ_LABELS } from "../dist/quiz-i18n.js";
 import { countUp, QUIZ_FINAL_DELAY_MS, QUIZ_PODIUM_CUES } from "../dist/quiz-motion.js";

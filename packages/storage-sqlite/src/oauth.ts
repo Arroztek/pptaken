@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // SQLite adapter of the OAuth storage port of @pptaken/auth-local (`OAuthStore`), on the tables of migration
 // 0004_oauth. Like ./auth.ts it mirrors the port's record types instead of importing them (adapters depend on core
 // only); apps/server and the contract test check the structural match at compile time. The operations that must

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Builds small but structurally complete .pptx files in memory (the parts and relationships PowerPoint writes:
 // content types, package and presentation relationships, a master with a theme and text styles, a layout with
 // title/body placeholders, slides, notes and media), so every converter feature is tested without binary fixtures.

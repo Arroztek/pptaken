@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Entry point: `pptaken` (serve, the default), `pptaken reset-password`, `pptaken backup <dir>`.
 import { migrateBlobs } from "./blobs.js";
 import { backup, resetPassword } from "./cli.js";

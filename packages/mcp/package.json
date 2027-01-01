@@ -2,7 +2,7 @@
   "name": "@pptaken/mcp",
   "version": "0.0.0",
   "description": "PPTaken MCP tools on top of @pptaken/core, independent of the transport.",
-  "license": "AGPL-3.0-or-later",
+  "license": "MIT",
   "type": "module",
   "exports": {
     ".": {

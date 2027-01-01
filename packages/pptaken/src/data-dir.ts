@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Where `npx pptaken` keeps its data by default: the per-user application data folder of each operating system,
 // never the current directory (npx runs from anywhere, and a later run from another folder must find the same data).
 // Pure: the platform, environment and home directory are injected, so every platform is unit tested on any OS.

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // DrawingML colours: theme scheme colours through the colour map, the colour transforms PowerPoint writes most
 // (lumMod, lumOff, tint, shade, alpha, satMod), and fills turned into CSS values.
 import { attr, child, children, type XmlElement } from "./xml.js";

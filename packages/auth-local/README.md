@@ -2,7 +2,7 @@
 
 Authentication for self-hosted PPTaken ([security §3, §7, §8](../../docs/foundation/04-security-and-auth.md)):
 the single owner and its install code, password policy and hashing, panel sessions, API tokens, CSRF checks, rate
-limiting, signed tokens, the instance secret and log redaction. License: AGPL-3.0-or-later. Depends on
+limiting, signed tokens, the instance secret and log redaction. License: MIT. Depends on
 `@pptaken/core` only (for `Principal`, scopes and `ownerPrincipal`).
 
 ```ts

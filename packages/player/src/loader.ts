@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // The presentation loader: what the player, presenter and public-link pages show while a deck loads, before the
 // content frame reports `ready`. Server-rendered markup plus one stylesheet fragment, so it is on screen before any
 // script runs (the shell modules, the content URL request and the frame all happen under it).

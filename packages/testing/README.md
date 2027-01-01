@@ -1,6 +1,6 @@
 # @pptaken/testing
 
-Test kit for PPTaken adapters and the core. License: AGPL-3.0-or-later.
+Test kit for PPTaken adapters and the core. License: MIT.
 
 - **Contract suites** (call them from a Vitest test file; each test gets a fresh instance from your factory):
   `runStorageContract` (= `runDeckRepositoryContract`, `runRevisionRepositoryContract`,

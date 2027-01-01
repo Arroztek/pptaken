@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Maintenance commands run inside the container: `pptaken reset-password` and `pptaken backup <dir>`.
 
 import { randomBytes } from "node:crypto";

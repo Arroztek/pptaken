@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // @pptaken/realtime: the remote control (phase F4).
 //
 // - protocol (shared): frame types and hand-written validators, version 1.

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Revision history: list, read, restore (human only) and retention.
 import type { Deck } from "@pptaken/schema";
 import { sanitizeAndCheck } from "../deck.js";

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // The SSRF-safe fetcher (threat T8): address classification and target validation with an injected resolver, so
 // nothing here touches the network.
 import { describe, expect, it } from "vitest";

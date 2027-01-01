@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Locale-aware formatting helpers. Pure: pass `now` explicitly in tests.
 
 export type When = { kind: "relative"; text: string } | { kind: "date"; text: string };

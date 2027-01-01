@@ -2,7 +2,7 @@
 
 The PPTaken server: one Node.js process that composes Hono, the panel API ([`docs/spec/http-api.md`](../../docs/spec/http-api.md)),
 the MCP endpoint (`@pptaken/mcp`), the player page and the isolated content routes, on top of `@pptaken/core`,
-`@pptaken/auth-local`, `@pptaken/storage-sqlite` and `@pptaken/blob-fs`. License: AGPL-3.0-or-later.
+`@pptaken/auth-local`, `@pptaken/storage-sqlite` and `@pptaken/blob-fs`. License: MIT.
 
 ```sh
 pnpm --filter @pptaken/server build

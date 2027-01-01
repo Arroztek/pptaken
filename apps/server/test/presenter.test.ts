@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Presenter view (F3): the presenter data API and page. Speaker notes are rendered to safe HTML and only ever
 // leave the server here, for the owner session (T7).
 import { afterEach, describe, expect, it } from "vitest";

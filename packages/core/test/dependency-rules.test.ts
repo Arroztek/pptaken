@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Dependency rule (architecture §3): the core performs no I/O and imports no adapter. Every import in the core's
 // production sources must be relative or one of the allowed workspace packages.
 import { readdirSync, readFileSync } from "node:fs";

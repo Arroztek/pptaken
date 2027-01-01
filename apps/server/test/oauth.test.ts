@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // The built-in OAuth authorization server (ADR-0018) against a real listening server:
 // (a) conformance with the official MCP client SDK (`auth()` + an in-memory OAuthClientProvider): 401 → resource
 //     metadata → AS metadata → CIMD or DCR → scripted consent through the panel API → token → tool call → forced

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Pure routing decisions: given the path and what we know about the instance, render a page or redirect.
 
 export type Page =

@@ -2,7 +2,7 @@
 
 The core's storage ports (`UnitOfWork` and every repository) on SQLite, with
 [`better-sqlite3`](https://github.com/WiseLibs/better-sqlite3) 13.1.1 and [Kysely](https://kysely.dev) 0.29.8
-([ADR-005](../../docs/adr/0005-database-sqlite-postgres.md)). License: AGPL-3.0-or-later.
+([ADR-005](../../docs/adr/0005-database-sqlite-postgres.md)). License: MIT.
 
 ```ts
 import { openSqliteStorage } from "@pptaken/storage-sqlite";

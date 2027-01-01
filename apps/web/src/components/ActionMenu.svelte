@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: MIT -->
 <!--
   A small "More" menu (menu button pattern): the button opens a list of actions; arrow keys move, Enter or Space
   runs, Escape or a click outside closes and focus returns to the button. Destructive items go last and say so.

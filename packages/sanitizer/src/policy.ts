@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // The sanitizer policy: every list here is an allowlist. Anything not listed is removed (deny by default).
 // Keep this file boring and reviewable: it is the security contract, documented in README.md.
 

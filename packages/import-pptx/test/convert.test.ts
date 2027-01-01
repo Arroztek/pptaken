@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Converter features on generated .pptx files. Every output also goes through the real schema and sanitizer, the
 // same path the server takes, and must come out without sanitizer warnings (the converter only writes what the
 // sanitizer keeps).

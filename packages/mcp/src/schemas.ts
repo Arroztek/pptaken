@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Input schemas of the MCP tools (architecture §5.3). Flat, snake_case, with descriptions and examples. They are
 // advertised in `tools/list` as JSON Schema and enforced by the tool handlers themselves (so that a failure is a
 // structured VALIDATION_ERROR with `path` and `hint`, not the SDK's plain-text message). The core validates again.

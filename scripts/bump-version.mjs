@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Sets the product version in every package.json that carries it, so a release starts from one consistent state.
 //
 //   node scripts/bump-version.mjs 0.2.0           # or 0.2.0-rc.1

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // The order of the question list, the same as `sortQuestions` in the core (answered last; votes or recency).
 
 export function sortQaQuestions<T extends { votes: number; answered: boolean; createdAt: string }>(

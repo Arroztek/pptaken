@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // ULID (https://github.com/ulid/spec): 48-bit millisecond timestamp + 80 random bits, Crockford base32, 26 chars.
 // Implemented here (about 60 lines) instead of adding a dependency; the random source is injected so the core
 // stays free of platform APIs.

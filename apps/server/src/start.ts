@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Embeddable start-up: builds the server, listens, and returns a handle that stops it cleanly. Used by `main.ts`
 // (the Docker image and source checkouts) and by the single-package npm distribution `pptaken` (packages/pptaken,
 // ADR-025), which brings its own command line. Listening errors (a busy port) are returned, never thrown later.

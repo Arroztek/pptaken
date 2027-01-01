@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Entry point of `npx pptaken`. Deliberately tiny, CommonJS and old-fashioned JavaScript (var, function, no
 // `import` syntax): it must parse on any Node.js version so that people with an old one get a readable message
 // instead of a syntax error from the real program, which is ESM and needs Node.js 22.

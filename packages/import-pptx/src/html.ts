@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Output helpers: escaping and number formatting. Every value written into HTML comes through here.
 
 /** Escapes text for an HTML text node or a double-quoted attribute; drops characters HTML cannot carry. */

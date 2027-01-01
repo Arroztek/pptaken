@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Bundled fonts: reads `fonts.css` of @pptaken/ui once at startup and turns each `@font-face` rule into the
 // validated `FontFaceSpec` the document builder needs. The file is part of our own package (trusted), but every
 // value still goes through the builder's validation before it reaches a document.

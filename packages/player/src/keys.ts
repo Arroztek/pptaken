@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // Keyboard mapping shared by the shell (parent page) and the runtime (inside the content iframe), so both sides
 // recognise exactly the same keys. This module has no imports: it is also compiled into the runtime bundle.
 

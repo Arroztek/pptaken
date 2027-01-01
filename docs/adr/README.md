@@ -15,7 +15,7 @@ An **ADR** (*Architecture Decision Record*) is a short note that records **what 
 | 0009 | [Agent authentication: API token + built-in OAuth 2.1 server](0009-agent-authentication.md) | accepted, amended by 0018 |
 | 0010 | [Monorepo and tooling](0010-monorepo-and-tooling.md) | accepted |
 | 0011 | [Packaging and distribution](0011-packaging-and-distribution.md) | accepted, amended by 0025 |
-| 0012 | [License: AGPL-3.0 for the application, Apache-2.0 for the format and client libraries; license-grant CLA](0012-license.md) | accepted |
+| 0012 | [License: AGPL-3.0 for the application, Apache-2.0 for the format and client libraries; license-grant CLA](0012-license.md) | replaced by 0029 |
 | 0013 | [Relationship between `pptaken` (public) and `pptaken-cloud` (private)](0013-pptaken-and-pptaken-cloud.md) | accepted |
 | 0014 | [Immutable revisions and soft delete](0014-immutable-revisions-soft-delete.md) | accepted |
 | 0015 | [Compiled audience modules with a common contract](0015-compiled-audience-modules.md) | accepted |
@@ -32,3 +32,4 @@ An **ADR** (*Architecture Decision Record*) is a short note that records **what 
 | 0026 | [Public links](0026-public-links.md) | accepted |
 | 0027 | [Audience questions](0027-audience-questions.md) | accepted |
 | 0028 | [Live quiz](0028-live-quiz.md) | accepted |
+| 0029 | [License: MIT for the whole repository](0029-relicense-mit.md) | accepted |

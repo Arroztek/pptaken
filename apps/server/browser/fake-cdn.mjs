@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // A fake third-party network for vendoring tests (ADR-022): a DNS that answers a public address for every host and
 // a transport that serves canned CDN responses (Google Fonts CSS, a real WOFF2 font, a jsDelivr redirect to a UMD
 // library, an image). Plugged in as `vendorNetwork`, so the REAL fetcher still runs every SSRF, size and content

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Configuration from environment variables (architecture §12), validated at startup with clear errors.
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";

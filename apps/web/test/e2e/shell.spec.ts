@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // The dashboard shell: sidebar landmarks, keyboard order, collapse to icons, the mobile drawer, contrast of the
 // navigation states, focused pages without a sidebar, and no sideways scrolling at 360, 768 and 1280 px.
 import type { Page } from "@playwright/test";

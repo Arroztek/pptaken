@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: MIT -->
 <!-- Change the owner password. Other sessions are signed out; optionally every OAuth application too (ADR-0018). -->
 <script lang="ts">
   import { Button, Notice, TextField } from "@pptaken/ui";

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Cover fixtures of the mock server (the grid view): the CSP of a cover document, as the real server sends it
 // (cover mode, docs/spec/player.md), and hand-made first slides with a few different looks. No script, no network.
 

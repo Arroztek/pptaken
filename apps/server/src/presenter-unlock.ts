@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Presenter password unlock (ADR-021): the short-lived token that lets a page WITHOUT an owner session run a deck's
 // approved author scripts, and the "view" grant that such a page needs to see the deck at all.
 //

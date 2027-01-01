@@ -2,7 +2,7 @@
 
 The minimal ZIP writer and the hardened ZIP reader shared by the `.pkn` archive ([`@pptaken/export`](../export))
 and the PowerPoint importer ([`@pptaken/import-pptx`](../import-pptx)). Node's `zlib` only. License:
-AGPL-3.0-or-later.
+MIT.
 
 | Function | |
 |---|---|

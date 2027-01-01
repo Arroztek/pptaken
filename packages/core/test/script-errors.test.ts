@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Script error visibility (ADR-023) in the core: the text cleaner, hints, the digest gate on reports, strict entry
 // validation, dedupe and counts, the per-digest cap, pruning when the code changes, clear (human only, audited),
 // purge, and the static script check on writes.

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // CSRF defence for the panel API (security §3.1, T13): on state-changing methods the request must carry the custom
 // header `X-PPTaken-CSRF: 1` (a cross-site form or image cannot set it, and setting it from another origin needs
 // a CORS preflight we never grant) and an `Origin` (or, when absent, `Referer`) equal to one of the expected

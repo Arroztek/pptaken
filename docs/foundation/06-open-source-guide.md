@@ -225,7 +225,7 @@ Precautions for layer 4, because it is easy to get wrong:
 
 **Legal and name**
 - [ ] License decided (ADR-012) and `LICENSE` files at the root and in each Apache-2.0 package.
-- [ ] SPDX header (`// SPDX-License-Identifier: AGPL-3.0-or-later`) in source files.
+- [ ] SPDX header (`// SPDX-License-Identifier: MIT`) in source files.
 - [ ] CLA drafted and bot configured (or DCO, per the decision).
 - [ ] GitHub organization, npm *scope* and domains reserved.
 - [ ] Trademark prior-art search done.

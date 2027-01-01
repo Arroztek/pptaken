@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // The presenter's side of audience questions (ADR-027, docs/spec/questions.md): owner session + CSRF.
 // Mounted at `/` before the panel API router, whose catch-all would otherwise answer these paths.
 import { checkCsrf } from "@pptaken/auth-local";

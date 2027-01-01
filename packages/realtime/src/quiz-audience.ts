@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // The player's side of the live quiz (ADR-028): join with the code, choose a nickname, follow the presenter and
 // answer. It draws nothing: every change calls `render` with the whole state (quiz-audience-view.ts draws it).
 //

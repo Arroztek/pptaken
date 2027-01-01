@@ -1,5 +1,7 @@
 # ADR-012 · License: AGPL-3.0 for the application, Apache-2.0 for the format and client libraries; license-grant CLA
 
+**Status:** replaced by [ADR-029](0029-relicense-mit.md). Kept as history.
+
 **Context.** *Open core* model: open core + paid cloud service. A jargon-free explanation of the options:
 
 | License | In one sentence | For the founder | For whoever contributes/uses |

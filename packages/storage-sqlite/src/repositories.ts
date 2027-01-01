@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Kysely implementations of the core's repository ports. Each function receives a Kysely instance bound either
 // to the shared connection (autocommit) or to the connection that holds an open transaction.
 import type {

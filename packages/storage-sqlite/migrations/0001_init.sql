@@ -1,4 +1,4 @@
--- SPDX-License-Identifier: AGPL-3.0-or-later
+-- SPDX-License-Identifier: MIT
 -- 0001_init: presentations, immutable revisions, assets, audit log and idempotency keys.
 --
 -- Portable SQL rules (a Postgres adapter will mirror this schema): simple types only (TEXT, INTEGER), JSON stored

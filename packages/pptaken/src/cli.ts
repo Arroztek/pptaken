@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // `npx pptaken`: the command line of the single-package npm distribution (ADR-025). It turns options into the
 // server's usual PPTAKEN_* settings with safe local defaults (127.0.0.1, a per-user data folder), starts the
 // server, prints a short friendly block, and stops cleanly on Ctrl+C. Loaded by bin/pptaken.cjs after the Node.js

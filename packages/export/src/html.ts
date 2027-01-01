@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Export to a single self-contained HTML file that works from `file://` (double click) without a server or a
 // network: an outer trusted page with an inline shell, and the deck document built by `@pptaken/player` inside a
 // sandboxed `<iframe srcdoc>`, with images and fonts inlined as `data:` URIs.

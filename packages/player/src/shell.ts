@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // The shell: the trusted side of the player, running in the app page. It owns the navigation state and the mode,
 // mounts the deck document in a sandboxed iframe (opaque origin) and drives it through the validated postMessage
 // protocol. No persistent chrome: a black host, the content, and on-demand layers (slide counter, key help).

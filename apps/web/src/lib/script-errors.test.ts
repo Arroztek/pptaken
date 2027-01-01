@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 import { describe, expect, it } from "vitest";
 import type { ScriptError } from "./api";
 import { agentSummary, hintText, plain, SUMMARY_MAX_ITEMS, slideLabel } from "./script-errors";

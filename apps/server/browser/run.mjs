@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Browser smoke test of the real server: start it (built dist) on a temp data dir with a separate content origin
 // (app on localhost, content on 127.0.0.1, same port), complete setup through the API, create the 20-slide deck
 // through MCP (plus a real image, shown as <img> and as a CSS background), then open /p/:deckId in Chromium,

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // MANUAL smoke test of the vendoring fetcher over the REAL network (ADR-022). Not part of the automated suites.
 // It performs two read-only GETs against public hosts (a Google Fonts css2 stylesheet and one font file it lists,
 // and a jsDelivr script behind a version-range redirect), through every check of the real fetcher, and prints what

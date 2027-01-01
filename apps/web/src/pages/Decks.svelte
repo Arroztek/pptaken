@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: MIT -->
 <!--
   /decks: the presentations, as a calm typeset list or as a grid of covers (the first slide as rendered; the choice is
   remembered in this browser, the list is the default). Each item: the title, one quiet line (slides · edited), at

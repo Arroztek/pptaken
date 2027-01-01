@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: MIT -->
 <!--
   The presenter's live control (ADR-028): what is happening, and one main button that always does the next thing.
   The button is the same element in every phase, so Enter or Space on it runs the whole quiz. While a question is

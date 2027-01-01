@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Static check of author scripts (interactive mode, ADR-023). A conservative, bounded scan with a real JavaScript
 // parser (acorn, MIT, pinned) that finds the mistakes a context-free agent makes most often, so the write result can
 // tell it right away instead of the owner discovering a silently static deck:

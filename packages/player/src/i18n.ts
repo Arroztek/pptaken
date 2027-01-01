@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // Texts of the player's own interface (key help overlay, presenter view), English first with Spanish. The
 // player is framework-free, so this is a plain dictionary; the app picks the locale and passes it in.
 

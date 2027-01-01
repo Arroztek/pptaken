@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Ingest-time vendoring and the HTML-artifact importer (ADR-022), pure parts.
 import { readFileSync } from "node:fs";
 import { embeddableScript, parseDeck, scriptProblem } from "@pptaken/schema";

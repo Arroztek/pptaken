@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Script error visibility (ADR-023): the owner's player reports author-script failures, the owner reads and clears
 // them in the panel, agents read them (bounded, sanitized, labelled untrusted) to fix their scripts.
 //

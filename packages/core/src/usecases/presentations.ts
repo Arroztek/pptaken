@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Presentation use cases: create, read, list, edit, trash, restore, purge.
 import {
   type AspectRatio,

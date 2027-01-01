@@ -28,7 +28,7 @@ FROM node:22-alpine
 # Static labels so local builds are linked to the repository too; the release workflow adds version, revision and
 # creation time (docker/metadata-action).
 LABEL org.opencontainers.image.source="https://github.com/Arroztek/pptaken" \
-      org.opencontainers.image.licenses="AGPL-3.0-or-later" \
+      org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.title="PPTaken" \
       org.opencontainers.image.description="Self-hosted presentation player driven by AI agents over MCP."
 ENV NODE_ENV=production \

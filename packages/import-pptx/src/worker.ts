@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Worker-thread entry of `convertPptxIsolated`: converts the bytes it is given and posts the result back. It has
 // no access to anything else the server holds (no database, no secrets: it gets an empty environment).
 import { parentPort, workerData } from "node:worker_threads";

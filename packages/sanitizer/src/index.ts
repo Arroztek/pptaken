@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // @pptaken/sanitizer: barrier 1 of the content trust model (ADR-001). Allowlist-based sanitizing of untrusted
 // slide HTML, inline SVG and CSS. Barriers 2 and 3 (sandboxed iframe, no-network CSP) must stay in place: this
 // package reduces risk, it does not replace isolation.

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Bundle-time replacement of apps/server/src/runtime-paths.ts (see scripts/build.mjs): inside the published package
 // every runtime file sits next to the bundle, so paths are resolved from this module's own location
 // (`<package>/dist/app/cli.js`) and never from the current directory, the monorepo layout or environment variables.

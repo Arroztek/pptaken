@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Ingest-time vendoring (ADR-022), core side: the orchestration over a fake fetcher (no network).
 
 import { readFileSync } from "node:fs";

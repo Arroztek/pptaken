@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // In-memory reference implementation of the core's `QuizStore` port (ADR-028). Returns copies.
 import type {
   QuizAnswerRecord,

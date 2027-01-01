@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // The ingest-time vendoring fetcher (ADR-022, threat T8 and T8b): the only component that fetches resources an
 // agent names. Every hop of a request gets the full SSRF check of `safe-fetch.ts` (https only, port 443, no
 // credentials, every resolved address public unicast, IPv4-mapped/NAT64/6to4/CGNAT/link-local/metadata refused) and

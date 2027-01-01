@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Runs the converter in a worker thread with V8 heap limits and a hard timeout, so a hostile file can neither
 // block the server's event loop nor exhaust its memory: the worker is terminated and the import fails cleanly.
 import { Worker } from "node:worker_threads";

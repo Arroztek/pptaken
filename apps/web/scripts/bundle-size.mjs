@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Report the gzip size of the JS and CSS each page loads (entry + its page chunk + their static imports)
 // from the Vite manifest, and fail the build if the welcome page exceeds its budget.
 import { readFileSync } from "node:fs";

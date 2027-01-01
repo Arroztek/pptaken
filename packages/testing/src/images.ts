@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Minimal, structurally valid image files built byte by byte (no image library), plus hostile variants.
 
 function concat(...parts: (Uint8Array | number[])[]): Uint8Array {

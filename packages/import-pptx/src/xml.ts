@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Safe XML parsing for the parts of a .pptx package. Every part is hostile:
 // - a part containing `<!DOCTYPE` or `<!ENTITY` is refused before parsing (no DTD, so no entity expansion, no
 //   "billion laughs", no external entities);

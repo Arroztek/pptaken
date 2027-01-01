@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 # Smoke test for a PPTaken image. Runs one container with the same hardening as docker/compose.yaml (read-only root
 # filesystem, tmpfs /tmp, all capabilities dropped, no-new-privileges, a throwaway named volume) and checks that it
 # starts, reports healthy and serves the essentials. Uses no secrets: the owner password is generated for this run.

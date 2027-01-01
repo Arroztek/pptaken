@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Builds the publishable `pptaken` package from the already built workspace (run `pnpm build` at the root; the
 // root script builds every other package first, then this one):
 //
@@ -7,7 +7,7 @@
 //   dist/migrations/      SQL migrations          dist/web/        the built web app (apps/web/dist)
 //   dist/fonts/           bundled fonts + OFL     dist/player/     player browser modules
 //   dist/realtime/        remote-control modules  dist/qr/qr.js    QR encoder served to phones
-//   LICENSE, LICENSE-APACHE-2.0.txt, THIRD-PARTY-NOTICES.md   (generated; the licence gate can stop the build)
+//   LICENSE, THIRD-PARTY-NOTICES.md   (generated; the licence gate can stop the build)
 //   npm-shrinkwrap.json   pins better-sqlite3 and its dependencies to the versions and hashes in pnpm-lock.yaml
 //
 // Native modules better-sqlite3 and sharp stay external.
@@ -346,11 +346,6 @@ const shrinkwrap = shrinkwrapFromPnpmLock(readFileSync(at("pnpm-lock.yaml"), "ut
   engines: pkg.engines,
 });
 writeFileSync(join(pkgDir, "npm-shrinkwrap.json"), `${JSON.stringify(shrinkwrap, null, 2)}\n`);
-const apache = readFileSync(at("packages/schema/LICENSE"), "utf8");
-for (const p of ["packages/player/LICENSE", "packages/realtime/LICENSE"]) {
-  if (readFileSync(at(p), "utf8") !== apache) fail(`${p} differs from packages/schema/LICENSE`);
-}
-writeFileSync(join(pkgDir, "LICENSE-APACHE-2.0.txt"), apache);
 
 // --- 4. Summary ----------------------------------------------------------------------------------------------------
 function sizeOf(path) {

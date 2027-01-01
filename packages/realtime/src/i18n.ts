@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // Texts of the remote-control interfaces (the pairing panel on the laptop, the phone page), English and Spanish.
 
 export type Locale = "en" | "es";

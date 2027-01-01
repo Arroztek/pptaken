@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // The audience page stays small (60 KB gzip for its JS and CSS) and the question views never write markup.
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";

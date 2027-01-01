@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: MIT -->
 <!-- /welcome, step 1: install code + owner password. -->
 <script lang="ts">
   import { Button, Notice, TextField } from "@pptaken/ui";

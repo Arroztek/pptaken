@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // The moderation drawer of the presenter window (ADR-027). qa-host.ts owns the state and calls the function returned
 // by `createHostView` on every change; this file only draws.
 //

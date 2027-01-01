@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Live sessions and remote pairing (phase F4, ADR-0017, security §5).
 //
 // - A live session is a presentation being presented: deck, revision, start and a hard 12 h expiry. Only the owner

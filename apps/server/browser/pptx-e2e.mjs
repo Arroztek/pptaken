@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // PowerPoint import smoke test: the REAL server and the REAL built web app in Chromium. The owner imports a generated
 // .pptx through the panel (dialog -> file picker), sees the results summary, opens the new deck from its link and the
 // player reaches the ready state with the picture loaded inside the sandboxed content frame.

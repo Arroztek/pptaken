@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // Spike S4 harness: does a service worker of the app origin see the requests of an opaque-origin sandboxed
 // content iframe, and does a `srcdoc` delivery keep working under the app page's CSP?
 //

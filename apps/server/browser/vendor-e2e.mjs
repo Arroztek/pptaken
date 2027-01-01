@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Ingest-time vendoring and the HTML importer end to end (ADR-022) in Chromium, Firefox and WebKit, against the REAL
 // server (built dist) with PPTAKEN_SCRIPTS=owner, app on localhost and content on 127.0.0.1 (temp data dir, random
 // port). The vendoring fetcher is the real one over a fake third-party network (fake-cdn.mjs): no request leaves

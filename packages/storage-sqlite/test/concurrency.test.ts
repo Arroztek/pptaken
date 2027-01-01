@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Two connections to the same database file (as two processes would have): writers serialize on the write lock
 // without blocking the event loop, and optimistic concurrency lets exactly one stale writer win.
 import { join } from "node:path";

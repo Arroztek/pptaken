@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // OAuth endpoints of the built-in authorization server (ADR-0018) and the RFC 9728 resource metadata:
 //   GET  /.well-known/oauth-protected-resource[/mcp]   resource metadata (always; authorization_servers when on)
 //   GET  /.well-known/oauth-authorization-server       RFC 8414 metadata (only when OAuth is on)

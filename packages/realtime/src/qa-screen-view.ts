@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // What the room sees (ADR-027): an overlay on the projector, on top of the slides (player page) or on the panel's
 // screen page (`/questions/<id>/screen`, for people presenting with another tool). qa-screen.ts owns the state and
 // calls the function returned by `createScreenView`; `null` removes the overlay.

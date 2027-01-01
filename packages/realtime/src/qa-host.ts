@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // The presenter's moderation logic (ADR-027), shared by the presenter window and the panel page: one questions
 // page, kept live. It draws nothing (qa-host-view.ts does). The owner's session cookie authorizes every request.
 

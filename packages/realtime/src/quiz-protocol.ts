@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // Frames and view shapes of the live quiz on `/ws/quiz` (ADR-028, docs/spec/quiz.md). Shared by the server and the
 // browser modules. Every `state` frame replaces the previous one, so there is nothing to resynchronise. Client
 // frames keep the 1 KB cap of `/ws`.

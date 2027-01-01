@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: AGPL-3.0-or-later */
+/* SPDX-License-Identifier: MIT */
 /* Page composition for the panel. Components come from @pptaken/ui/components.css; the layouts below
  * follow docs/brand/preview/preview.css (the approved reference screens), written with the same tokens.
  * Spacing between page parts comes only from the --ppt-rhythm-* tokens, through PageLayout and PageSection.

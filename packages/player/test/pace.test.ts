@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // Presenter clock and pace: pure functions driven by a fake clock.
 
 import { describe, expect, it } from "vitest";

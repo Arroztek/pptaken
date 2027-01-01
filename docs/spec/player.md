@@ -3,7 +3,7 @@
 The player shows a sanitized `pptaken.deck` in the browser: one slide at a time, revealable steps, scaling with a
 black letterbox, keyboard navigation and the position in the URL (F1); an overview grid, printing to PDF (one page
 per slide), a key help overlay and a presenter view with notes, next slide, clock and pace per section, kept in
-sync with the main window (F3). License: Apache-2.0. Design background:
+sync with the main window (F3). License: MIT. Design background:
 [ADR-001](../adr/0001-content-format.md) and [architecture §6](../foundation/02-architecture.md).
 
 It has these parts with clear trust boundaries:

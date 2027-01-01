@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // @pptaken/auth-local: authentication for self-hosted instances (security §3): the single owner and its install
 // code, password hashing and policy, panel sessions, API tokens, CSRF checks, rate limiting, signed tokens and the
 // instance secret, and the OAuth authorization server (ADR-0018). Storage goes through the `AuthStore` and

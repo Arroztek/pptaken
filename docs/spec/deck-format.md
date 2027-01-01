@@ -2,7 +2,7 @@
 
 The deck format is the contract between an agent that writes presentations and the player that shows them.
 The machine-readable definition is `@pptaken/schema` (Zod, with a generated JSON Schema at
-`@pptaken/schema/deck.schema.json`); this page explains it. License: Apache-2.0.
+`@pptaken/schema/deck.schema.json`); this page explains it. License: MIT.
 
 Design background: [ADR-001](../adr/0001-content-format.md).
 

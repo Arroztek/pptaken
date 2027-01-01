@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Export and import end to end on real SQLite + blob-fs: a deck with images created through MCP is exported in both
 // formats from one instance and imported into a second, fresh instance.
 import { createHash } from "node:crypto";
