@@ -8,6 +8,8 @@ changes; they are always listed under "Changed" or "Removed". See [`docs/releasi
 
 ## [Unreleased]
 
+## [0.3.1] - 2027-01-01
+
 ### Changed
 
 - **PPTaken is now released under the MIT License.** It replaces AGPL-3.0-or-later for the application and
@@ -126,7 +128,8 @@ import (including PowerPoint), interactive decks, the published Docker image and
   of an uncaught exception. Runtime file locations live in one module (`runtime-paths.ts`).
 - `scripts/bump-version.mjs` also sets the version of `packages/pptaken`.
 
-[Unreleased]: https://github.com/Arroztek/pptaken/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/Arroztek/pptaken/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/Arroztek/pptaken/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/Arroztek/pptaken/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/Arroztek/pptaken/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/Arroztek/pptaken/compare/v0.1.0...v0.2.0

@@ -22,7 +22,7 @@ npx pptaken
 It prints a block like this:
 
 ```text
-  PPTaken 0.3.0 is running.
+  PPTaken 0.3.1 is running.
   ----------------------------------------------------------------
   Open          http://localhost:8080
   Install code  CE7B-D8T4
@@ -104,7 +104,7 @@ starts PPTaken with an IPC channel can send the message `pptaken:shutdown`.
 ## Updating
 
 `npx pptaken@latest` (a bare `npx pptaken` may reuse a copy npx cached earlier). Pin a version with
-`npx pptaken@0.3.0`. Database migrations run at start after a backup copy, as with Docker; read the
+`npx pptaken@0.3.1`. Database migrations run at start after a backup copy, as with Docker; read the
 [changelog](../../CHANGELOG.md) before a minor update while PPTaken is below 1.0. Going back to an older version needs a
 backup made by that version.
 
