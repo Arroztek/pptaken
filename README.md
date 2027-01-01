@@ -75,7 +75,7 @@ docker compose -f docker/compose.yaml logs pptaken   # prints the install code
 ```
 
 Then open http://localhost:8080. Compose also builds a small private [Garage](docs/guides/images-and-storage.md)
-service for your files, so it needs Docker Compose 2.24.4 or newer. Pin a release with `PPTAKEN_VERSION=0.3.1`.
+service for your files, so it needs Docker Compose 2.24.4 or newer. Pin a release with `PPTAKEN_VERSION=0.3.2`.
 Update with `git pull`, then `docker compose -f docker/compose.yaml pull` and
 `docker compose -f docker/compose.yaml up -d --build`; add `-f docker/compose.standalone.yaml` when you started with it.
 Build the app from source by adding `-f docker/compose.build.yaml`. Behind Dokploy or Coolify use

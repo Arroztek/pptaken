@@ -1,7 +1,7 @@
 {
   "name": "pptaken-monorepo",
   "private": true,
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "PPTaken: self-hosted presentation player driven by AI agents over MCP.",
   "license": "MIT",
   "type": "module",
